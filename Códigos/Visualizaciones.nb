@@ -1,0 +1,1768 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     73785,       1760]
+NotebookOptionsPosition[     70628,       1702]
+NotebookOutlinePosition[     71029,       1718]
+CellTagsIndexPosition[     70986,       1715]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["Autoestados del Pozo Infinito 1D", "Text",
+ CellChangeTimes->{
+  3.9891865207632866`*^9},ExpressionUUID->"6fdf30f1-0d7b-6144-b22f-\
+bf954c89b996"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Plot", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"2", "/", "L"}], "]"}], " ", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"n", " ", "Pi", " ", 
+        RowBox[{"x", "/", "L"}]}], "]"}]}], ",", 
+     RowBox[{"{", 
+      RowBox[{"x", ",", "0", ",", "L"}], "}"}], ",", 
+     RowBox[{"PlotRange", "->", "All"}], ",", 
+     RowBox[{"Filling", "->", "Axis"}], ",", 
+     RowBox[{"PlotStyle", "->", 
+      RowBox[{"{", 
+       RowBox[{"Blue", ",", "Thick"}], "}"}]}], ",", 
+     RowBox[{"PlotLabel", "->", 
+      RowBox[{"Style", "[", 
+       RowBox[{
+        RowBox[{"Row", "[", 
+         RowBox[{"{", 
+          RowBox[{"\"\<\[Psi] = \>\"", ",", 
+           RowBox[{"NumberForm", "[", 
+            RowBox[{
+             RowBox[{"Sqrt", "[", 
+              RowBox[{"2", "/", "L"}], "]"}], ",", "3"}], "]"}], 
+           ",", "\"\< sin(\>\"", ",", "n", ",", "\"\<\[Pi]x/\>\"", ",", "L", 
+           ",", "\"\<)\>\""}], "}"}], "]"}], ",", "14"}], "]"}]}], ",", 
+     RowBox[{"AxesLabel", "->", 
+      RowBox[{"{", 
+       RowBox[{"\"\<x\>\"", ",", "\"\<\[Psi](x)\>\""}], "}"}]}], ",", 
+     RowBox[{"ImageSize", "->", 
+      RowBox[{"{", 
+       RowBox[{"500", ",", "300"}], "}"}]}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"n", ",", "1", ",", "\"\<Numero cuantico n\>\""}], "}"}], ",", 
+     "1", ",", "10", ",", "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"L", ",", "1", ",", "\"\<Largo del pozo L\>\""}], "}"}], ",", 
+     "0.5", ",", "5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9891856014660187`*^9, 3.9891856014660187`*^9}},
+ CellLabel->"In[34]:=",ExpressionUUID->"dc9e5990-ba6e-1942-b745-6a5660194305"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`L$$ = 0.56, $CellContext`n$$ = 5, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`n$$], 1, "Numero cuantico n"}, 1, 10, 1, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`L$$], 1, "Largo del pozo L"}, 0.5, 5, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    500., {147.13403309800196`, 152.86596690199804`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`L$$ = 1, $CellContext`n$$ = 1}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Plot[Sqrt[2/$CellContext`L$$] 
+        Sin[$CellContext`n$$ 
+          Pi ($CellContext`x/$CellContext`L$$)], {$CellContext`x, 
+         0, $CellContext`L$$}, PlotRange -> All, Filling -> Axis, 
+        PlotStyle -> {Blue, Thick}, PlotLabel -> Style[
+          Row[{"\[Psi] = ", 
+            NumberForm[
+             Sqrt[2/$CellContext`L$$], 3], " sin(", $CellContext`n$$, 
+            "\[Pi]x/", $CellContext`L$$, ")"}], 14], 
+        AxesLabel -> {"x", "\[Psi](x)"}, ImageSize -> {500, 300}], 
+      "Specifications" :> {{{$CellContext`n$$, 1, "Numero cuantico n"}, 1, 10,
+          1, Appearance -> 
+         "Labeled"}, {{$CellContext`L$$, 1, "Largo del pozo L"}, 0.5, 5, 
+         Appearance -> "Labeled"}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      542.5999999999999, {203.79487294175198`, 209.52680674574805`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9891856038610744`*^9},
+ CellLabel->"Out[34]=",ExpressionUUID->"abef2d1e-7319-8349-b20c-f7c243dd89f7"]
+}, Open  ]],
+
+Cell["Fermiones vs Bosones (Densidad 2D)", "Text",
+ CellChangeTimes->{
+  3.9891865092476044`*^9},ExpressionUUID->"b36470e1-bd90-024f-92b7-\
+c8353efeb124"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"psi1", ",", "densidad", ",", 
+       RowBox[{"L", "=", "1"}]}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"psi1", "[", 
+        RowBox[{"x_", ",", "n_"}], "]"}], ":=", 
+       RowBox[{
+        RowBox[{"Sqrt", "[", 
+         RowBox[{"2", "/", "L"}], "]"}], " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"n", " ", "Pi", " ", "x"}], "]"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"densidad", "[", 
+        RowBox[{"x1_", ",", "x2_"}], "]"}], ":=", 
+       RowBox[{"If", "[", 
+        RowBox[{"fermion", ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "/", "2"}], ")"}], 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"psi1", "[", 
+               RowBox[{"x1", ",", "n1"}], "]"}], " ", 
+              RowBox[{"psi1", "[", 
+               RowBox[{"x2", ",", "n2"}], "]"}]}], "-", 
+             RowBox[{
+              RowBox[{"psi1", "[", 
+               RowBox[{"x1", ",", "n2"}], "]"}], " ", 
+              RowBox[{"psi1", "[", 
+               RowBox[{"x2", ",", "n1"}], "]"}]}]}], ")"}], "^", "2"}]}], ",", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "/", "2"}], ")"}], 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"psi1", "[", 
+               RowBox[{"x1", ",", "n1"}], "]"}], " ", 
+              RowBox[{"psi1", "[", 
+               RowBox[{"x2", ",", "n2"}], "]"}]}], "+", 
+             RowBox[{
+              RowBox[{"psi1", "[", 
+               RowBox[{"x1", ",", "n2"}], "]"}], " ", 
+              RowBox[{"psi1", "[", 
+               RowBox[{"x2", ",", "n1"}], "]"}]}]}], ")"}], "^", "2"}]}]}], 
+        "]"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"DensityPlot", "[", 
+       RowBox[{
+        RowBox[{"densidad", "[", 
+         RowBox[{"x1", ",", "x2"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x1", ",", "0", ",", "1"}], "}"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x2", ",", "0", ",", "1"}], "}"}], ",", 
+        RowBox[{"ColorFunction", "->", "\"\<SunsetColors\>\""}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           RowBox[{"If", "[", 
+            RowBox[{
+            "fermion", ",", "\"\<Fermiones (antisimetrico)\>\"", 
+             ",", "\"\<Bosones (simetrico)\>\""}], "]"}], ",", "14", ",", 
+           "Bold"}], "]"}]}], ",", 
+        RowBox[{"AxesLabel", "->", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<\\!\\(\\*SubscriptBox[\\(x\\), \\(1\\)]\\)\>\"", 
+           ",", "\"\<\\!\\(\\*SubscriptBox[\\(x\\), \\(2\\)]\\)\>\""}], 
+          "}"}]}], ",", 
+        RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+        RowBox[{"ImageSize", "->", 
+         RowBox[{"{", 
+          RowBox[{"450", ",", "380"}], "}"}]}], ",", 
+        RowBox[{"Epilog", "->", 
+         RowBox[{"{", 
+          RowBox[{"Dashed", ",", "White", ",", "Thin", ",", 
+           RowBox[{"Line", "[", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{"0", ",", "0"}], "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "1"}], "}"}]}], "}"}], "]"}]}], "}"}]}]}], 
+       "]"}]}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "n1", ",", "1", 
+       ",", "\"\<\\!\\(\\*SubscriptBox[\\(n\\), \\(1\\)]\\)\>\""}], "}"}], ",",
+      "1", ",", "5", ",", "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "n2", ",", "2", 
+       ",", "\"\<\\!\\(\\*SubscriptBox[\\(n\\), \\(2\\)]\\)\>\""}], "}"}], ",",
+      "1", ",", "5", ",", "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"fermion", ",", "True", ",", "\"\<Tipo de particula\>\""}], 
+      "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"True", "->", "\"\<Fermion\>\""}], ",", 
+       RowBox[{"False", "->", "\"\<Boson\>\""}]}], "}"}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9891856327918644`*^9, 3.9891856327918644`*^9}},
+ CellLabel->"In[35]:=",ExpressionUUID->"42bdfa8a-f6d1-2342-a666-3c8c6fff6532"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`fermion$$ = True, $CellContext`n1$$ = 
+    4, $CellContext`n2$$ = 5, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`n1$$], 1, "\!\(\*SubscriptBox[\(n\), \(1\)]\)"}, 1, 
+      5, 1, ControlType -> Manipulator}, {{
+       Hold[$CellContext`n2$$], 2, "\!\(\*SubscriptBox[\(n\), \(2\)]\)"}, 1, 
+      5, 1, ControlType -> Manipulator}, {{
+       Hold[$CellContext`fermion$$], True, "Tipo de particula"}, {
+      True -> "Fermion", False -> "Boson"}, ControlType -> SetterBar}}, 
+    Typeset`size$$ = {
+    497.1191041857652, {192.13403309800196`, 197.86596690199804`}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`fermion$$ = True, $CellContext`n1$$ = 
+        1, $CellContext`n2$$ = 2}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`psi1$, $CellContext`densidad$, $CellContext`L$ = 
+         1}, $CellContext`psi1$[
+           Pattern[$CellContext`x$, 
+            Blank[]], 
+           Pattern[$CellContext`n$, 
+            Blank[]]] := 
+         Sqrt[2/$CellContext`L$] 
+          Sin[$CellContext`n$ Pi $CellContext`x$]; $CellContext`densidad$[
+           Pattern[$CellContext`x1$, 
+            Blank[]], 
+           Pattern[$CellContext`x2$, 
+            Blank[]]] := 
+         If[$CellContext`fermion$$, (1/
+            2) ($CellContext`psi1$[$CellContext`x1$, $CellContext`n1$$] \
+$CellContext`psi1$[$CellContext`x2$, $CellContext`n2$$] - \
+$CellContext`psi1$[$CellContext`x1$, $CellContext`n2$$] \
+$CellContext`psi1$[$CellContext`x2$, $CellContext`n1$$])^2, (1/
+            2) ($CellContext`psi1$[$CellContext`x1$, $CellContext`n1$$] \
+$CellContext`psi1$[$CellContext`x2$, $CellContext`n2$$] + \
+$CellContext`psi1$[$CellContext`x1$, $CellContext`n2$$] \
+$CellContext`psi1$[$CellContext`x2$, $CellContext`n1$$])^2]; DensityPlot[
+          $CellContext`densidad$[$CellContext`x1, $CellContext`x2], \
+{$CellContext`x1, 0, 1}, {$CellContext`x2, 0, 1}, ColorFunction -> 
+          "SunsetColors", PlotLabel -> Style[
+            
+            If[$CellContext`fermion$$, "Fermiones (antisimetrico)", 
+             "Bosones (simetrico)"], 14, Bold], 
+          AxesLabel -> {
+           "\!\(\*SubscriptBox[\(x\), \(1\)]\)", 
+            "\!\(\*SubscriptBox[\(x\), \(2\)]\)"}, PlotLegends -> Automatic, 
+          ImageSize -> {450, 380}, Epilog -> {Dashed, White, Thin, 
+            Line[{{0, 0}, {1, 1}}]}]], 
+      "Specifications" :> {{{$CellContext`n1$$, 1, 
+          "\!\(\*SubscriptBox[\(n\), \(1\)]\)"}, 1, 5, 1, Appearance -> 
+         "Labeled"}, {{$CellContext`n2$$, 2, 
+          "\!\(\*SubscriptBox[\(n\), \(2\)]\)"}, 1, 5, 1, Appearance -> 
+         "Labeled"}, {{$CellContext`fermion$$, True, "Tipo de particula"}, {
+         True -> "Fermion", False -> "Boson"}}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      539.7191041857651, {262.580224504252, 268.31215830824806`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9891856340481853`*^9},
+ CellLabel->"Out[35]=",ExpressionUUID->"5a9c1671-02d4-8445-a3b7-83f4a2f9e9d3"]
+}, Open  ]],
+
+Cell["Determinante de Slater", "Text",
+ CellChangeTimes->{
+  3.9891864943651924`*^9},ExpressionUUID->"74db4341-4f2b-644a-a718-\
+bf0247f61ccb"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"psi", ",", 
+       RowBox[{"L", "=", "1"}]}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"psi", "[", 
+        RowBox[{"x1_", ",", "x2_"}], "]"}], ":=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "/", 
+          RowBox[{"Sqrt", "[", "2", "]"}]}], ")"}], 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"Sqrt", "[", 
+            RowBox[{"2", "/", "L"}], "]"}], " ", 
+           RowBox[{"Sin", "[", 
+            RowBox[{"n1", " ", "Pi", " ", "x1"}], "]"}], " ", 
+           RowBox[{"Sqrt", "[", 
+            RowBox[{"2", "/", "L"}], "]"}], " ", 
+           RowBox[{"Sin", "[", 
+            RowBox[{"n2", " ", "Pi", " ", "x2"}], "]"}]}], "-", 
+          RowBox[{
+           RowBox[{"Sqrt", "[", 
+            RowBox[{"2", "/", "L"}], "]"}], " ", 
+           RowBox[{"Sin", "[", 
+            RowBox[{"n2", " ", "Pi", " ", "x1"}], "]"}], " ", 
+           RowBox[{"Sqrt", "[", 
+            RowBox[{"2", "/", "L"}], "]"}], " ", 
+           RowBox[{"Sin", "[", 
+            RowBox[{"n1", " ", "x2"}], "]"}]}]}], ")"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"DensityPlot", "[", 
+          RowBox[{
+           RowBox[{"psi", "[", 
+            RowBox[{"x1", ",", "x2"}], "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x1", ",", "0", ",", "1"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x2", ",", "0", ",", "1"}], "}"}], ",", 
+           RowBox[{"ColorFunction", "->", "\"\<TemperatureMap\>\""}], ",", 
+           RowBox[{
+           "PlotLabel", 
+            "->", "\"\<\[Psi](\\!\\(\\*SubscriptBox[\\(x\\), \
+\\(1\\)]\\),\\!\\(\\*SubscriptBox[\\(x\\), \\(2\\)]\\))\>\""}], ",", 
+           RowBox[{"ImageSize", "->", "300"}], ",", 
+           RowBox[{"PlotLegends", "->", "Automatic"}]}], "]"}], ",", 
+         RowBox[{"DensityPlot", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"psi", "[", 
+             RowBox[{"x1", ",", "x2"}], "]"}], "^", "2"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x1", ",", "0", ",", "1"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x2", ",", "0", ",", "1"}], "}"}], ",", 
+           RowBox[{"ColorFunction", "->", "\"\<SunsetColors\>\""}], ",", 
+           RowBox[{
+           "PlotLabel", 
+            "->", "\"\<|\[Psi]|\\!\\(\\*SuperscriptBox[\\( \\), \\(2\\)]\\)\>\
+\""}], ",", 
+           RowBox[{"ImageSize", "->", "300"}], ",", 
+           RowBox[{"PlotLegends", "->", "Automatic"}]}], "]"}]}], "}"}], 
+       "]"}]}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"n1", ",", "1", ",", "\"\<n1\>\""}], "}"}], ",", "1", ",", "5", 
+     ",", "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"n2", ",", "2", ",", "\"\<n2\>\""}], "}"}], ",", "1", ",", "5", 
+     ",", "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9891856905343304`*^9, 3.9891856905353336`*^9}, 
+   3.9891862456300907`*^9},
+ CellLabel->"In[58]:=",ExpressionUUID->"38f1f16e-ae77-4641-9cc9-9d9789ba6159"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`n1$$ = 5, $CellContext`n2$$ = 2, 
+    Typeset`show$$ = True, Typeset`bookmarkList$$ = {}, 
+    Typeset`bookmarkMode$$ = "Menu", Typeset`animator$$, Typeset`animvar$$ = 
+    1, Typeset`name$$ = "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`n1$$], 1, "n1"}, 1, 5, 1, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`n2$$], 2, "n2"}, 1, 5, 1, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    637.8666666666667, {162.10069976466863`, 167.8326335686647}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`n1$$ = 1, $CellContext`n2$$ = 2}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`psi$, $CellContext`L$ = 1}, $CellContext`psi$[
+           Pattern[$CellContext`x1$, 
+            Blank[]], 
+           Pattern[$CellContext`x2$, 
+            Blank[]]] := (1/Sqrt[2]) (
+           Sqrt[2/$CellContext`L$] Sin[$CellContext`n1$$ Pi $CellContext`x1$] 
+            Sqrt[2/$CellContext`L$] 
+            Sin[$CellContext`n2$$ Pi $CellContext`x2$] - 
+           Sqrt[2/$CellContext`L$] Sin[$CellContext`n2$$ Pi $CellContext`x1$] 
+           Sqrt[2/$CellContext`L$] Sin[$CellContext`n1$$ $CellContext`x2$]); 
+        GraphicsRow[{
+           DensityPlot[
+            $CellContext`psi$[$CellContext`x1, $CellContext`x2], \
+{$CellContext`x1, 0, 1}, {$CellContext`x2, 0, 1}, ColorFunction -> 
+            "TemperatureMap", PlotLabel -> 
+            "\[Psi](\!\(\*SubscriptBox[\(x\), \(1\)]\),\!\(\*SubscriptBox[\(x\
+\), \(2\)]\))", ImageSize -> 300, PlotLegends -> Automatic], 
+           
+           DensityPlot[$CellContext`psi$[$CellContext`x1, $CellContext`x2]^2, \
+{$CellContext`x1, 0, 1}, {$CellContext`x2, 0, 1}, ColorFunction -> 
+            "SunsetColors", PlotLabel -> 
+            "|\[Psi]|\!\(\*SuperscriptBox[\( \), \(2\)]\)", ImageSize -> 300, 
+            PlotLegends -> Automatic]}]], 
+      "Specifications" :> {{{$CellContext`n1$$, 1, "n1"}, 1, 5, 1, Appearance -> 
+         "Labeled"}, {{$CellContext`n2$$, 2, "n2"}, 1, 5, 1, Appearance -> 
+         "Labeled"}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      680.4666666666666, {218.76153960841864`, 224.49347341241472`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.989185691467573*^9, 3.9891862469442463`*^9},
+ CellLabel->"Out[58]=",ExpressionUUID->"c6360e5b-0ba8-2343-8f8f-73c55c7fb837"]
+}, Open  ]],
+
+Cell[" N Fermiones en Pozo Infinito", "Text",
+ CellChangeTimes->{
+  3.9891864770620594`*^9},ExpressionUUID->"425843c9-b1b1-9041-943d-\
+9433dbb05688"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"rho", ",", 
+       RowBox[{"L", "=", "1"}]}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"rho", "[", 
+        RowBox[{"x_", ",", "Npart_"}], "]"}], ":=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "/", "Npart"}], ")"}], " ", 
+        RowBox[{"Sum", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Sqrt", "[", 
+              RowBox[{"2", "/", "L"}], "]"}], " ", 
+             RowBox[{"Sin", "[", 
+              RowBox[{"n", " ", "Pi", " ", "x"}], "]"}]}], ")"}], "^", "2"}], 
+          ",", 
+          RowBox[{"{", 
+           RowBox[{"n", ",", "1", ",", "Npart"}], "}"}]}], "]"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Plot", "[", 
+       RowBox[{
+        RowBox[{"rho", "[", 
+         RowBox[{"x", ",", "Npart"}], "]"}], ",", 
+        RowBox[{"{", 
+         RowBox[{"x", ",", "0", ",", "L"}], "}"}], ",", 
+        RowBox[{"PlotRange", "->", 
+         RowBox[{"{", 
+          RowBox[{"All", ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "2.5"}], "}"}]}], "}"}]}], ",", 
+        RowBox[{"Filling", "->", "Axis"}], ",", 
+        RowBox[{"PlotStyle", "->", 
+         RowBox[{"{", 
+          RowBox[{"Purple", ",", "Thick"}], "}"}]}], ",", 
+        RowBox[{"PlotLabel", "->", 
+         RowBox[{"Style", "[", 
+          RowBox[{
+           RowBox[{"Row", "[", 
+            RowBox[{"{", 
+             
+             RowBox[{"\"\<Densidad para \>\"", ",", "Npart", 
+              ",", "\"\< fermiones\>\""}], "}"}], "]"}], ",", "14"}], "]"}]}],
+         ",", 
+        RowBox[{"AxesLabel", "->", 
+         RowBox[{"{", 
+          RowBox[{"\"\<x/L\>\"", ",", "\"\<\[Rho](x)/N\>\""}], "}"}]}], ",", 
+        RowBox[{"Epilog", "->", 
+         RowBox[{"{", 
+          RowBox[{"Dashed", ",", "Gray", ",", "Thin", ",", 
+           RowBox[{"Line", "[", 
+            RowBox[{"{", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{"0", ",", "1"}], "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "0"}], "}"}]}], "}"}], "]"}]}], "}"}]}], ",", 
+        RowBox[{"ImageSize", "->", 
+         RowBox[{"{", 
+          RowBox[{"500", ",", "320"}], "}"}]}]}], "]"}]}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"Npart", ",", "1", ",", "\"\<Numero de fermiones N\>\""}], 
+      "}"}], ",", "1", ",", "8", ",", "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9891864324541225`*^9, 3.9891864324541225`*^9}},
+ CellLabel->"In[60]:=",ExpressionUUID->"d746c342-b389-da4e-a991-92340aef6085"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`Npart$$ = 4, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`Npart$$], 1, "Numero de fermiones N"}, 1, 8, 1, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    500., {157.13403309800196`, 162.86596690199804`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`Npart$$ = 1}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`rho$, $CellContext`L$ = 1}, $CellContext`rho$[
+           Pattern[$CellContext`x$, 
+            Blank[]], 
+           Pattern[$CellContext`Npart$, 
+            Blank[]]] := (1/$CellContext`Npart$) 
+          Sum[(Sqrt[2/$CellContext`L$] 
+             Sin[$CellContext`n Pi $CellContext`x$])^2, {$CellContext`n, 
+             1, $CellContext`Npart$}]; Plot[
+          $CellContext`rho$[$CellContext`x, $CellContext`Npart$$], \
+{$CellContext`x, 0, $CellContext`L$}, PlotRange -> {All, {0, 2.5}}, Filling -> 
+          Axis, PlotStyle -> {Purple, Thick}, PlotLabel -> Style[
+            Row[{"Densidad para ", $CellContext`Npart$$, " fermiones"}], 14], 
+          AxesLabel -> {"x/L", "\[Rho](x)/N"}, Epilog -> {Dashed, Gray, Thin, 
+            Line[{{0, 1}, {1, 0}}]}, ImageSize -> {500, 320}]], 
+      "Specifications" :> {{{$CellContext`Npart$$, 1, 
+          "Numero de fermiones N"}, 1, 8, 1, Appearance -> "Labeled"}}, 
+      "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      542.5999999999999, {199.99487294175196`, 205.72680674574804`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.989186433528322*^9},
+ CellLabel->"Out[60]=",ExpressionUUID->"7a8213e0-ae68-574e-8844-ba94e1b36d2e"]
+}, Open  ]],
+
+Cell["Perturbacion No Degenerada", "Text",
+ CellChangeTimes->{
+  3.9891865396710777`*^9},ExpressionUUID->"6fcd0a33-2c51-a84d-bd25-\
+85098b856dbc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"E0", ",", "dE1", ",", 
+       RowBox[{"L", "=", "1"}], ",", "x"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"E0", "[", "n_", "]"}], ":=", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"n", " ", "Pi"}], ")"}], "^", "2"}], "/", "2"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"x", "=", 
+       RowBox[{"Subdivide", "[", 
+        RowBox[{"0", ",", "L", ",", "200"}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"dE1", "[", "n_", "]"}], ":=", 
+       RowBox[{"lambda", "*", 
+        RowBox[{"Total", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Sqrt", "[", "2", "]"}], " ", 
+             RowBox[{"Sin", "[", 
+              RowBox[{"n", " ", "Pi", " ", "x"}], "]"}]}], ")"}], "^", "2"}], 
+          "*", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"x", "/", "L"}], "-", "0.5"}], ")"}]}], "]"}], "*", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"x", "[", 
+           RowBox[{"[", "2", "]"}], "]"}], "/", "L"}], ")"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"BarChart", "[", 
+          RowBox[{
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{"E0", "[", "n", "]"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"n", ",", "1", ",", "6"}], "}"}]}], "]"}], ",", 
+           RowBox[{"ChartLabels", "->", 
+            RowBox[{"{", 
+             
+             RowBox[{"\"\<n=1\>\"", ",", "\"\<n=2\>\"", ",", "\"\<n=3\>\"", 
+              ",", "\"\<n=4\>\"", ",", "\"\<n=5\>\"", ",", "\"\<n=6\>\""}], 
+             "}"}]}], ",", 
+           RowBox[{"ChartStyle", "->", "LightBlue"}], ",", 
+           RowBox[{
+           "PlotLabel", 
+            "->", "\"\<\\!\\(\\*SuperscriptBox[\\(E\\), \\((0)\\)]\\)\>\""}], 
+           ",", 
+           RowBox[{"ImageSize", "->", "220"}]}], "]"}], ",", 
+         RowBox[{"BarChart", "[", 
+          RowBox[{
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"E0", "[", "n", "]"}], "+", 
+              RowBox[{"dE1", "[", "n", "]"}]}], ",", 
+             RowBox[{"{", 
+              RowBox[{"n", ",", "1", ",", "6"}], "}"}]}], "]"}], ",", 
+           RowBox[{"ChartLabels", "->", 
+            RowBox[{"{", 
+             
+             RowBox[{"\"\<n=1\>\"", ",", "\"\<n=2\>\"", ",", "\"\<n=3\>\"", 
+              ",", "\"\<n=4\>\"", ",", "\"\<n=5\>\"", ",", "\"\<n=6\>\""}], 
+             "}"}]}], ",", 
+           RowBox[{"ChartStyle", "->", "LightOrange"}], ",", 
+           RowBox[{"PlotLabel", "->", 
+            RowBox[{"Row", "[", 
+             RowBox[{"{", 
+              
+              RowBox[{"\"\<E\\!\\(\\*SuperscriptBox[\\( \\), \\((0)\\)]\\) + \
+\[Lambda]E\\!\\(\\*SuperscriptBox[\\( \\), \\((1)\\)]\\)  (\[Lambda] = \>\"", 
+               ",", "lambda", ",", "\"\<)\>\""}], "}"}], "]"}]}], ",", 
+           RowBox[{"ImageSize", "->", "220"}]}], "]"}]}], "}"}], "]"}]}]}], 
+    "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"lambda", ",", "0.5", ",", "\"\<Intensidad \[Lambda]\>\""}], 
+      "}"}], ",", "0", ",", "2", ",", "0.05", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.98918654581184*^9, 3.98918654581184*^9}},
+ CellLabel->"In[61]:=",ExpressionUUID->"813a3d70-0c4f-6244-b490-3ea76b1c1bb3"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`lambda$$ = 0.9, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`lambda$$], 0.5, "Intensidad \[Lambda]"}, 0, 2, 0.05, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    469.3333333333333, {75.45001309765522, 81.18194690165129}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`lambda$$ = 0.5}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`E0$, $CellContext`dE1$, $CellContext`L$ = 
+         1, $CellContext`x$}, $CellContext`E0$[
+           Pattern[$CellContext`n, 
+            Blank[]]] := ($CellContext`n Pi)^2/2; $CellContext`x$ = 
+         Subdivide[0, $CellContext`L$, 200]; $CellContext`dE1$[
+           Pattern[$CellContext`n$, 
+            Blank[]]] := $CellContext`lambda$$ 
+          Total[(Sqrt[2] 
+              Sin[$CellContext`n$ 
+                Pi $CellContext`x$])^2 ($CellContext`x$/$CellContext`L$ - 
+             0.5)] (Part[$CellContext`x$, 2]/$CellContext`L$); GraphicsRow[{
+           BarChart[
+            Table[
+             $CellContext`E0$[$CellContext`n], {$CellContext`n, 1, 6}], 
+            ChartLabels -> {"n=1", "n=2", "n=3", "n=4", "n=5", "n=6"}, 
+            ChartStyle -> LightBlue, PlotLabel -> 
+            "\!\(\*SuperscriptBox[\(E\), \((0)\)]\)", ImageSize -> 220], 
+           BarChart[
+            
+            Table[$CellContext`E0$[$CellContext`n] + \
+$CellContext`dE1$[$CellContext`n], {$CellContext`n, 1, 6}], 
+            ChartLabels -> {"n=1", "n=2", "n=3", "n=4", "n=5", "n=6"}, 
+            ChartStyle -> LightOrange, PlotLabel -> 
+            Row[{"E\!\(\*SuperscriptBox[\( \), \((0)\)]\) + \
+\[Lambda]E\!\(\*SuperscriptBox[\( \), \((1)\)]\)  (\[Lambda] = ", \
+$CellContext`lambda$$, ")"}], ImageSize -> 220]}]], 
+      "Specifications" :> {{{$CellContext`lambda$$, 0.5, 
+          "Intensidad \[Lambda]"}, 0, 2, 0.05, Appearance -> "Labeled"}}, 
+      "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      511.9333333333333, {118.31085294140522`, 124.04278674540129`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9891865471584435`*^9},
+ CellLabel->"Out[61]=",ExpressionUUID->"ca50fea7-2a87-3947-9c6e-836ecdf8a19d"]
+}, Open  ]],
+
+Cell["Perturbacion Degenerada (Pozo 2D)", "Text",
+ CellChangeTimes->{
+  3.9891865765289745`*^9},ExpressionUUID->"9f98c30f-c9c4-884f-8610-\
+7ff4e05c8968"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "psi12", ",", "psi21", ",", "Vmat", ",", "evals", ",", "evecs", ",", 
+       "psiP", ",", "psiM"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"psi12", "[", 
+        RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+       RowBox[{"2", " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"Pi", " ", "x"}], "]"}], " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"2", " ", "Pi", " ", "y"}], "]"}]}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"psi21", "[", 
+        RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+       RowBox[{"2", " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"2", " ", "Pi", " ", "x"}], "]"}], " ", 
+        RowBox[{"Sin", "[", 
+         RowBox[{"Pi", " ", "y"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"V", "[", 
+        RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+       RowBox[{"V0", "*", "x", "*", "y"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"Vmat", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"NIntegrate", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"psi12", "[", 
+                RowBox[{"x", ",", "y"}], "]"}], ",", 
+               RowBox[{"psi21", "[", 
+                RowBox[{"x", ",", "y"}], "]"}]}], "}"}], "[", 
+             RowBox[{"[", "i", "]"}], "]"}], "*", 
+            RowBox[{"V", "[", 
+             RowBox[{"x", ",", "y"}], "]"}], "*", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"psi12", "[", 
+                RowBox[{"x", ",", "y"}], "]"}], ",", 
+               RowBox[{"psi21", "[", 
+                RowBox[{"x", ",", "y"}], "]"}]}], "}"}], "[", 
+             RowBox[{"[", "j", "]"}], "]"}]}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x", ",", "0", ",", "1"}], "}"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"y", ",", "0", ",", "1"}], "}"}]}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"i", ",", "1", ",", "2"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"j", ",", "1", ",", "2"}], "}"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"evals", ",", "evecs"}], "}"}], "=", 
+       RowBox[{"Eigensystem", "[", "Vmat", "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"psiP", "[", 
+        RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"evecs", "[", 
+          RowBox[{"[", 
+           RowBox[{"1", ",", "1"}], "]"}], "]"}], "*", 
+         RowBox[{"psi12", "[", 
+          RowBox[{"x", ",", "y"}], "]"}]}], "+", 
+        RowBox[{
+         RowBox[{"evecs", "[", 
+          RowBox[{"[", 
+           RowBox[{"2", ",", "1"}], "]"}], "]"}], "*", 
+         RowBox[{"psi21", "[", 
+          RowBox[{"x", ",", "y"}], "]"}]}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"psiM", "[", 
+        RowBox[{"x_", ",", "y_"}], "]"}], ":=", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"evecs", "[", 
+          RowBox[{"[", 
+           RowBox[{"1", ",", "2"}], "]"}], "]"}], "*", 
+         RowBox[{"psi12", "[", 
+          RowBox[{"x", ",", "y"}], "]"}]}], "+", 
+        RowBox[{
+         RowBox[{"evecs", "[", 
+          RowBox[{"[", 
+           RowBox[{"2", ",", "2"}], "]"}], "]"}], "*", 
+         RowBox[{"psi21", "[", 
+          RowBox[{"x", ",", "y"}], "]"}]}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"GraphicsGrid", "[", 
+       RowBox[{"{", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"DensityPlot", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"psi12", "[", 
+              RowBox[{"x", ",", "y"}], "]"}], "^", "2"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"x", ",", "0", ",", "1"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+            RowBox[{
+            "PlotLabel", 
+             "->", "\"\<|\\!\\(\\*SubscriptBox[\\(\\[Psi\\), \\(12\\)]\\)|\\!\
+\\(\\*SuperscriptBox[\\( \\), \\(2\\)]\\)\>\""}], ",", 
+            RowBox[{"ColorFunction", "->", "\"\<SunsetColors\>\""}], ",", 
+            RowBox[{"ImageSize", "->", "200"}]}], "]"}], ",", 
+          RowBox[{"DensityPlot", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"psiP", "[", 
+              RowBox[{"x", ",", "y"}], "]"}], "^", "2"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"x", ",", "0", ",", "1"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+            RowBox[{"PlotLabel", "->", 
+             RowBox[{"Row", "[", 
+              RowBox[{"{", 
+               RowBox[{"\"\<E+ = \>\"", ",", 
+                RowBox[{"NumberForm", "[", 
+                 RowBox[{
+                  RowBox[{"5", "+", 
+                   RowBox[{"evals", "[", 
+                    RowBox[{"[", "1", "]"}], "]"}]}], ",", "3"}], "]"}]}], 
+               "}"}], "]"}]}], ",", 
+            RowBox[{"ColorFunction", "->", "\"\<SunsetColors\>\""}], ",", 
+            RowBox[{"ImageSize", "->", "200"}]}], "]"}], ",", 
+          RowBox[{"DensityPlot", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"psiM", "[", 
+              RowBox[{"x", ",", "y"}], "]"}], "^", "2"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"x", ",", "0", ",", "1"}], "}"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"y", ",", "0", ",", "1"}], "}"}], ",", 
+            RowBox[{"PlotLabel", "->", 
+             RowBox[{"Row", "[", 
+              RowBox[{"{", 
+               RowBox[{"\"\<E- = \>\"", ",", 
+                RowBox[{"NumberForm", "[", 
+                 RowBox[{
+                  RowBox[{"5", "+", 
+                   RowBox[{"evals", "[", 
+                    RowBox[{"[", "2", "]"}], "]"}]}], ",", "3"}], "]"}]}], 
+               "}"}], "]"}]}], ",", 
+            RowBox[{"ColorFunction", "->", "\"\<SunsetColors\>\""}], ",", 
+            RowBox[{"ImageSize", "->", "200"}]}], "]"}]}], "}"}], "}"}], 
+       "]"}]}]}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "V0", ",", "2.0", 
+       ",", "\"\<Amplitud \\!\\(\\*SubscriptBox[\\(V\\), \\(0\\)]\\)\>\""}], 
+      "}"}], ",", "0", ",", "10", ",", "0.5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.989186578926409*^9, 3.989186578926409*^9}},
+ CellLabel->"In[62]:=",ExpressionUUID->"b6a73bc4-00cf-464e-b4ea-b43bbea32b2b"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`V0$$ = 8., Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`V0$$], 2., 
+       "Amplitud \!\(\*SubscriptBox[\(V\), \(0\)]\)"}, 0, 10, 0.5, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    600., {102.29074973595614`, 108.02268353995221`}}, Typeset`update$$ = 0, 
+    Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`V0$$ = 2.}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`psi12$, $CellContext`psi21$, $CellContext`Vmat$, \
+$CellContext`evals$, $CellContext`evecs$, $CellContext`psiP$, \
+$CellContext`psiM$}, $CellContext`psi12$[
+           Pattern[$CellContext`x, 
+            Blank[]], 
+           Pattern[$CellContext`y, 
+            Blank[]]] := 
+         2 Sin[Pi $CellContext`x] 
+          Sin[2 Pi $CellContext`y]; $CellContext`psi21$[
+           Pattern[$CellContext`x, 
+            Blank[]], 
+           Pattern[$CellContext`y, 
+            Blank[]]] := 
+         2 Sin[2 Pi $CellContext`x] Sin[Pi $CellContext`y]; $CellContext`V[
+           Pattern[$CellContext`x$, 
+            Blank[]], 
+           Pattern[$CellContext`y$, 
+            
+            Blank[]]] := $CellContext`V0$$ $CellContext`x$ $CellContext`y$; \
+$CellContext`Vmat$ = Table[
+           NIntegrate[Part[{
+               $CellContext`psi12$[$CellContext`x, $CellContext`y], 
+               $CellContext`psi21$[$CellContext`x, $CellContext`y]}, \
+$CellContext`i] $CellContext`V[$CellContext`x, $CellContext`y] Part[{
+               $CellContext`psi12$[$CellContext`x, $CellContext`y], 
+               $CellContext`psi21$[$CellContext`x, $CellContext`y]}, \
+$CellContext`j], {$CellContext`x, 0, 1}, {$CellContext`y, 0, 
+             1}], {$CellContext`i, 1, 2}, {$CellContext`j, 1, 
+            2}]; {$CellContext`evals$, $CellContext`evecs$} = 
+         Eigensystem[$CellContext`Vmat$]; $CellContext`psiP$[
+           Pattern[$CellContext`x$, 
+            Blank[]], 
+           Pattern[$CellContext`y$, 
+            Blank[]]] := 
+         Part[$CellContext`evecs$, 1, 
+             1] $CellContext`psi12$[$CellContext`x$, $CellContext`y$] + 
+          Part[$CellContext`evecs$, 2, 
+             1] $CellContext`psi21$[$CellContext`x$, $CellContext`y$]; \
+$CellContext`psiM$[
+           Pattern[$CellContext`x$, 
+            Blank[]], 
+           Pattern[$CellContext`y$, 
+            Blank[]]] := 
+         Part[$CellContext`evecs$, 1, 
+             2] $CellContext`psi12$[$CellContext`x$, $CellContext`y$] + 
+          Part[$CellContext`evecs$, 2, 
+             2] $CellContext`psi21$[$CellContext`x$, $CellContext`y$]; 
+        GraphicsGrid[{{
+            
+            DensityPlot[$CellContext`psi12$[$CellContext`x, \
+$CellContext`y]^2, {$CellContext`x, 0, 1}, {$CellContext`y, 0, 1}, PlotLabel -> 
+             "|\!\(\*SubscriptBox[\(\\[Psi\\), \
+\(12\)]\)|\!\(\*SuperscriptBox[\( \), \(2\)]\)", ColorFunction -> 
+             "SunsetColors", ImageSize -> 200], 
+            
+            DensityPlot[$CellContext`psiP$[$CellContext`x, $CellContext`y]^2, \
+{$CellContext`x, 0, 1}, {$CellContext`y, 0, 1}, PlotLabel -> Row[{"E+ = ", 
+                NumberForm[5 + Part[$CellContext`evals$, 1], 3]}], 
+             ColorFunction -> "SunsetColors", ImageSize -> 200], 
+            
+            DensityPlot[$CellContext`psiM$[$CellContext`x, $CellContext`y]^2, \
+{$CellContext`x, 0, 1}, {$CellContext`y, 0, 1}, PlotLabel -> Row[{"E- = ", 
+                NumberForm[5 + Part[$CellContext`evals$, 2], 3]}], 
+             ColorFunction -> "SunsetColors", ImageSize -> 200]}}]], 
+      "Specifications" :> {{{$CellContext`V0$$, 2., 
+          "Amplitud \!\(\*SubscriptBox[\(V\), \(0\)]\)"}, 0, 10, 0.5, 
+         Appearance -> "Labeled"}}, "Options" :> {}, "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      642.5999999999999, {145.15158957970613`, 150.8835233837022}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9891865801287785`*^9},
+ CellLabel->"Out[62]=",ExpressionUUID->"e80af543-a96f-ba43-b568-e7ec746185c3"]
+}, Open  ]],
+
+Cell["Metodo Variacional", "Text",
+ CellChangeTimes->{
+  3.9891866309011*^9},ExpressionUUID->"debc6bfe-bbc6-de42-bade-666d0eba2a60"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Eexact", "=", "0.5"}], ",", "Etrial"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Etrial", "[", "a_", "]"}], ":=", 
+       RowBox[{
+        RowBox[{"a", "/", "2"}], "+", 
+        RowBox[{"1", "/", 
+         RowBox[{"(", 
+          RowBox[{"8", " ", "a"}], ")"}]}]}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Plot", "[", 
+          RowBox[{
+           RowBox[{"Etrial", "[", "a", "]"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"a", ",", "0.1", ",", "4"}], "}"}], ",", 
+           RowBox[{"PlotRange", "->", "All"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{"{", 
+             RowBox[{"Blue", ",", "Thick"}], "}"}]}], ",", 
+           RowBox[{"Epilog", "->", 
+            RowBox[{"{", 
+             RowBox[{"Red", ",", "Dashed", ",", 
+              RowBox[{"InfiniteLine", "[", 
+               RowBox[{
+                RowBox[{"{", 
+                 RowBox[{"0", ",", "Eexact"}], "}"}], ",", 
+                RowBox[{"{", 
+                 RowBox[{"1", ",", "0"}], "}"}]}], "]"}], ",", 
+              RowBox[{"PointSize", "[", "Large", "]"}], ",", "Blue", ",", 
+              RowBox[{"Point", "[", 
+               RowBox[{"{", 
+                RowBox[{"alpha", ",", 
+                 RowBox[{"Etrial", "[", "alpha", "]"}]}], "}"}], "]"}]}], 
+             "}"}]}], ",", 
+           RowBox[{"AxesLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<\[Alpha]\>\"", ",", "\"\<E(\[Alpha])\>\""}], 
+             "}"}]}], ",", 
+           RowBox[{"PlotLabel", "->", 
+            RowBox[{"Row", "[", 
+             RowBox[{"{", 
+              RowBox[{"\"\<E = \>\"", ",", 
+               RowBox[{"NumberForm", "[", 
+                RowBox[{
+                 RowBox[{"Etrial", "[", "alpha", "]"}], ",", "4"}], "]"}]}], 
+              "}"}], "]"}]}], ",", 
+           RowBox[{"ImageSize", "->", "280"}]}], "]"}], ",", 
+         RowBox[{"Show", "[", 
+          RowBox[{
+           RowBox[{"Plot", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{"2", " ", 
+                 RowBox[{"alpha", "/", "Pi"}]}], ")"}], "^", 
+               RowBox[{"(", 
+                RowBox[{"1", "/", "2"}], ")"}]}], " ", 
+              RowBox[{"Exp", "[", 
+               RowBox[{
+                RowBox[{"-", "alpha"}], " ", 
+                RowBox[{"x", "^", "2"}]}], "]"}]}], ",", 
+             RowBox[{"{", 
+              RowBox[{"x", ",", "0", ",", "4"}], "}"}], ",", 
+             RowBox[{"PlotStyle", "->", 
+              RowBox[{"{", 
+               RowBox[{"Blue", ",", "Thick"}], "}"}]}], ",", 
+             RowBox[{"Filling", "->", "Axis"}]}], "]"}], ",", 
+           RowBox[{"Plot", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{"1", "/", "Pi"}], ")"}], "^", 
+               RowBox[{"(", 
+                RowBox[{"1", "/", "4"}], ")"}]}], " ", 
+              RowBox[{"Exp", "[", 
+               RowBox[{
+                RowBox[{"-", "0.5"}], " ", 
+                RowBox[{"x", "^", "2"}]}], "]"}]}], ",", 
+             RowBox[{"{", 
+              RowBox[{"x", ",", "0", ",", "4"}], "}"}], ",", 
+             RowBox[{"PlotStyle", "->", 
+              RowBox[{"{", 
+               RowBox[{"Red", ",", "Dashed"}], "}"}]}]}], "]"}], ",", 
+           RowBox[{"AxesLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<x\>\"", ",", "\"\<\[Psi](x)\>\""}], "}"}]}], ",", 
+           RowBox[{"PlotLabel", "->", "\"\<Funcion de onda\>\""}], ",", 
+           RowBox[{"PlotLegends", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<Variacional\>\"", ",", "\"\<Exacto\>\""}], "}"}]}], 
+           ",", 
+           RowBox[{"ImageSize", "->", "280"}]}], "]"}]}], "}"}], "]"}]}]}], 
+    "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"alpha", ",", "0.5", ",", "\"\<Parametro \[Alpha]\>\""}], "}"}],
+      ",", "0.1", ",", "4", ",", "0.05", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9891874321064644`*^9, 3.9891874321064644`*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"96002353-8745-a346-ac8e-786847ceca42"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`alpha$$ = 0.4, Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`alpha$$], 0.5, "Parametro \[Alpha]"}, 0.1, 4, 0.05, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    597.3333333333334, {103.76123542218141`, 109.49316922617749`}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`alpha$$ = 0.5}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`Eexact$ = 
+         0.5, $CellContext`Etrial$}, $CellContext`Etrial$[
+           Pattern[$CellContext`a, 
+            Blank[]]] := $CellContext`a/2 + 1/(8 $CellContext`a); GraphicsRow[{
+           Plot[
+            $CellContext`Etrial$[$CellContext`a], {$CellContext`a, 0.1, 4}, 
+            PlotRange -> All, PlotStyle -> {Blue, Thick}, 
+            Epilog -> {Red, Dashed, 
+              InfiniteLine[{0, $CellContext`Eexact$}, {1, 0}], 
+              PointSize[Large], Blue, 
+              Point[{$CellContext`alpha$$, 
+                $CellContext`Etrial$[$CellContext`alpha$$]}]}, 
+            AxesLabel -> {"\[Alpha]", "E(\[Alpha])"}, PlotLabel -> 
+            Row[{"E = ", 
+               NumberForm[
+                $CellContext`Etrial$[$CellContext`alpha$$], 4]}], ImageSize -> 
+            280], 
+           Show[
+            
+            Plot[(2 ($CellContext`alpha$$/Pi))^(1/2) 
+             Exp[(-$CellContext`alpha$$) $CellContext`x^2], {$CellContext`x, 
+              0, 4}, PlotStyle -> {Blue, Thick}, Filling -> Axis], 
+            
+            Plot[(1/Pi)^(1/4) 
+             Exp[(-0.5) $CellContext`x^2], {$CellContext`x, 0, 4}, 
+             PlotStyle -> {Red, Dashed}], AxesLabel -> {"x", "\[Psi](x)"}, 
+            PlotLabel -> "Funcion de onda", 
+            PlotLegends -> {"Variacional", "Exacto"}, ImageSize -> 280]}]], 
+      "Specifications" :> {{{$CellContext`alpha$$, 0.5, "Parametro \[Alpha]"},
+          0.1, 4, 0.05, Appearance -> "Labeled"}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      639.9333333333333, {146.62207526593141`, 152.35400906992749`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9891874353134727`*^9},
+ CellLabel->"Out[1]=",ExpressionUUID->"05435de2-4fbf-f546-b71d-e7bbe283ee39"]
+}, Open  ]],
+
+Cell["WKB Pozo Triangular", "Text",
+ CellChangeTimes->{
+  3.989187617731037*^9},ExpressionUUID->"d20fa09b-1ce9-e34e-bfca-\
+24275f4a8c31"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"EWKB", ",", "Eairy", ",", 
+       RowBox[{"nmax", "=", "8"}]}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"EWKB", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"3", " ", "Pi", " ", "F", " ", 
+            RowBox[{
+             RowBox[{"(", 
+              RowBox[{"n", "-", "0.25"}], ")"}], "/", 
+             RowBox[{"(", 
+              RowBox[{"2", " ", 
+               RowBox[{"Sqrt", "[", "2", "]"}]}], ")"}]}]}], ")"}], "^", 
+          RowBox[{"(", 
+           RowBox[{"2", "/", "3"}], ")"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"n", ",", "1", ",", "nmax"}], "}"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"Eairy", "=", 
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"F", "^", 
+             RowBox[{"(", 
+              RowBox[{"2", "/", "3"}], ")"}]}], "/", 
+            RowBox[{"Sqrt", "[", "2", "]"}]}], ")"}], "*", 
+          RowBox[{"(", 
+           RowBox[{"-", 
+            RowBox[{"AiryAiZero", "[", "n", "]"}]}], ")"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"n", ",", "1", ",", "nmax"}], "}"}]}], "]"}]}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Show", "[", 
+          RowBox[{
+           RowBox[{"Plot", "[", 
+            RowBox[{
+             RowBox[{"F", " ", "x"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"x", ",", "0", ",", "3"}], "}"}], ",", 
+             RowBox[{"PlotStyle", "->", 
+              RowBox[{"{", 
+               RowBox[{"Blue", ",", "Thick"}], "}"}]}], ",", 
+             RowBox[{"Filling", "->", "Axis"}], ",", 
+             RowBox[{"PlotRange", "->", 
+              RowBox[{"{", 
+               RowBox[{"All", ",", 
+                RowBox[{"{", 
+                 RowBox[{"0", ",", "8"}], "}"}]}], "}"}]}], ",", 
+             RowBox[{"PlotLabel", "->", "\"\<V(x) = Fx\>\""}]}], "]"}], ",", 
+           RowBox[{"Graphics", "[", 
+            RowBox[{"Table", "[", 
+             RowBox[{
+              RowBox[{"{", 
+               RowBox[{
+                RowBox[{"ColorData", "[", 
+                 RowBox[{"\"\<Rainbow\>\"", ",", 
+                  RowBox[{"i", "/", "nmax"}]}], "]"}], ",", "Dashed", ",", 
+                RowBox[{"Line", "[", 
+                 RowBox[{"{", 
+                  RowBox[{
+                   RowBox[{"{", 
+                    RowBox[{"0", ",", 
+                    RowBox[{"EWKB", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}]}], "}"}], ",", 
+                   RowBox[{"{", 
+                    RowBox[{"3", ",", 
+                    RowBox[{"EWKB", "[", 
+                    RowBox[{"[", "i", "]"}], "]"}]}], "}"}]}], "}"}], "]"}]}],
+                "}"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"i", ",", "1", ",", "nmax"}], "}"}]}], "]"}], "]"}]}], 
+          "]"}], ",", 
+         RowBox[{"BarChart", "[", 
+          RowBox[{
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"EWKB", "[", 
+                RowBox[{"[", "n", "]"}], "]"}], ",", 
+               RowBox[{"Eairy", "[", 
+                RowBox[{"[", "n", "]"}], "]"}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"n", ",", "1", ",", "nmax"}], "}"}]}], "]"}], ",", 
+           RowBox[{"ChartLabels", "->", 
+            RowBox[{"Table", "[", 
+             RowBox[{
+              RowBox[{"\"\<n=\>\"", "<>", 
+               RowBox[{"ToString", "[", "n", "]"}]}], ",", 
+              RowBox[{"{", 
+               RowBox[{"n", ",", "1", ",", "nmax"}], "}"}]}], "]"}]}], ",", 
+           RowBox[{"ChartLegends", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<WKB\>\"", ",", "\"\<Airy (exacto)\>\""}], "}"}]}], ",", 
+           RowBox[{"PlotLabel", "->", "\"\<Comparacion de energias\>\""}], ",", 
+           RowBox[{"ImageSize", "->", "350"}]}], "]"}]}], "}"}], "]"}]}]}], 
+    "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"F", ",", "2.0", ",", "\"\<Fuerza del campo F\>\""}], "}"}], ",",
+      "0.5", ",", "5", ",", "0.5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9891876211266136`*^9, 3.989187621127617*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"3629edfc-dfd8-394f-a576-56fa3cd3ffbe"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`F$$ = 1., Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`F$$], 2., "Fuerza del campo F"}, 0.5, 5, 0.5, 
+      ControlType -> Manipulator}}, Typeset`size$$ = {
+    639.3422446406053, {126.12375567051143`, 131.8556894745075}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, "Variables" :> {$CellContext`F$$ = 2.}, 
+      "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`EWKB$, $CellContext`Eairy$, $CellContext`nmax$ = 
+         8}, $CellContext`EWKB$ = 
+         Table[(3 Pi $CellContext`F$$ (($CellContext`n - 0.25)/(2 Sqrt[2])))^(
+            2/3), {$CellContext`n, 
+            1, $CellContext`nmax$}]; $CellContext`Eairy$ = 
+         Table[($CellContext`F$$^(2/3)/Sqrt[2]) (-
+            AiryAiZero[$CellContext`n]), {$CellContext`n, 
+            1, $CellContext`nmax$}]; GraphicsRow[{
+           Show[
+            
+            Plot[$CellContext`F$$ $CellContext`x, {$CellContext`x, 0, 3}, 
+             PlotStyle -> {Blue, Thick}, Filling -> Axis, 
+             PlotRange -> {All, {0, 8}}, PlotLabel -> "V(x) = Fx"], 
+            Graphics[
+             Table[{
+               ColorData["Rainbow", $CellContext`i/$CellContext`nmax$], 
+               Dashed, 
+               Line[{{0, 
+                  Part[$CellContext`EWKB$, $CellContext`i]}, {3, 
+                  
+                  Part[$CellContext`EWKB$, $CellContext`i]}}]}, \
+{$CellContext`i, 1, $CellContext`nmax$}]]], 
+           BarChart[
+            Table[{
+              Part[$CellContext`EWKB$, $CellContext`n], 
+              Part[$CellContext`Eairy$, $CellContext`n]}, {$CellContext`n, 
+              1, $CellContext`nmax$}], ChartLabels -> 
+            Table["n=" <> 
+              ToString[$CellContext`n], {$CellContext`n, 
+               1, $CellContext`nmax$}], 
+            ChartLegends -> {"WKB", "Airy (exacto)"}, PlotLabel -> 
+            "Comparacion de energias", ImageSize -> 350]}]], 
+      "Specifications" :> {{{$CellContext`F$$, 2., "Fuerza del campo F"}, 0.5,
+          5, 0.5, Appearance -> "Labeled"}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      681.9422446406052, {168.98459551426143`, 174.7165293182575}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.989187622161852*^9},
+ CellLabel->"Out[2]=",ExpressionUUID->"ae576f91-e1e1-e34b-a138-2960cf587970"]
+}, Open  ]],
+
+Cell["Tunel Cuantico WKB", "Text",
+ CellChangeTimes->{
+  3.989187727735136*^9},ExpressionUUID->"d3f13480-0ac4-6b44-a23c-\
+35f640b16e47"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Manipulate", "[", 
+  RowBox[{
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", "Tval", "}"}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Tval", "[", "Ee_", "]"}], ":=", 
+       RowBox[{"Module", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"xt", ",", "p", ",", "xvals"}], "}"}], ",", 
+         RowBox[{
+          RowBox[{"xt", "=", 
+           RowBox[{"a", " ", 
+            RowBox[{"(", 
+             RowBox[{"1", "-", 
+              RowBox[{"Ee", "/", "V0"}]}], ")"}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"xvals", "=", 
+           RowBox[{"Subdivide", "[", 
+            RowBox[{"0", ",", "xt", ",", "100"}], "]"}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"p", "=", 
+           RowBox[{"Sqrt", "[", 
+            RowBox[{"2", "*", 
+             RowBox[{"Max", "[", 
+              RowBox[{
+               RowBox[{"V0", " ", 
+                RowBox[{"(", 
+                 RowBox[{"1", "-", 
+                  RowBox[{"xvals", "/", "a"}]}], ")"}]}], "-", "Ee"}], 
+              "]"}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"Exp", "[", 
+           RowBox[{
+            RowBox[{"-", "2"}], " ", 
+            RowBox[{"Total", "[", 
+             RowBox[{"ConstantArray", "[", 
+              RowBox[{"p", ",", 
+               RowBox[{"Length", "[", "xvals", "]"}]}], "]"}], "]"}], "*", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"xvals", "[", 
+               RowBox[{"[", "2", "]"}], "]"}], "-", 
+              RowBox[{"xvals", "[", 
+               RowBox[{"[", "1", "]"}], "]"}]}], ")"}]}], "]"}]}]}], "]"}]}], 
+      ";", "\[IndentingNewLine]", 
+      RowBox[{"GraphicsRow", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"Plot", "[", 
+          RowBox[{
+           RowBox[{"V0", " ", 
+            RowBox[{"(", 
+             RowBox[{"1", "-", 
+              RowBox[{"x", "/", "a"}]}], ")"}]}], ",", 
+           RowBox[{"{", 
+            RowBox[{"x", ",", "0", ",", "a"}], "}"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{"{", 
+             RowBox[{"Blue", ",", "Thick"}], "}"}]}], ",", 
+           RowBox[{"Filling", "->", "Axis"}], ",", 
+           RowBox[{"PlotRange", "->", 
+            RowBox[{"{", 
+             RowBox[{"All", ",", 
+              RowBox[{"{", 
+               RowBox[{"0", ",", "V0"}], "}"}]}], "}"}]}], ",", 
+           RowBox[{"PlotLabel", "->", 
+            RowBox[{"Row", "[", 
+             RowBox[{"{", 
+              
+              RowBox[{"\"\<Barrera: V0 = \>\"", ",", "V0", 
+               ",", "\"\<, a = \>\"", ",", "a"}], "}"}], "]"}]}], ",", 
+           RowBox[{"AxesLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<x\>\"", ",", "\"\<V(x)\>\""}], "}"}]}], ",", 
+           RowBox[{"ImageSize", "->", "280"}]}], "]"}], ",", 
+         RowBox[{"ListLinePlot", "[", 
+          RowBox[{
+           RowBox[{"Table", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"e", " ", "V0"}], ",", 
+               RowBox[{"Tval", "[", 
+                RowBox[{"e", " ", "V0"}], "]"}]}], "}"}], ",", 
+             RowBox[{"{", 
+              RowBox[{"e", ",", "0.05", ",", "0.95", ",", "0.05"}], "}"}]}], 
+            "]"}], ",", 
+           RowBox[{"PlotStyle", "->", 
+            RowBox[{"{", 
+             RowBox[{"Red", ",", "Thick"}], "}"}]}], ",", 
+           RowBox[{"PlotLabel", "->", "\"\<T(E) - Transmision WKB\>\""}], ",", 
+           RowBox[{"AxesLabel", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<E\>\"", ",", "\"\<T(E)\>\""}], "}"}]}], ",", 
+           RowBox[{"Joined", "->", "True"}], ",", 
+           RowBox[{"PlotMarkers", "->", 
+            RowBox[{"{", 
+             RowBox[{"\"\<\[FilledCircle]\>\"", ",", "6"}], "}"}]}], ",", 
+           RowBox[{"ImageSize", "->", "280"}]}], "]"}]}], "}"}], "]"}]}]}], 
+    "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "V0", ",", "5.0", 
+       ",", "\"\<Altura \\!\\(\\*SubscriptBox[\\(V\\), \\(0\\)]\\)\>\""}], 
+      "}"}], ",", "1", ",", "10", ",", "0.5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"a", ",", "2.0", ",", "\"\<Ancho a\>\""}], "}"}], ",", "0.5", ",",
+      "5", ",", "0.5", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"F", ",", "5.0", ",", "\"\<Fuerza F\>\""}], "}"}], ",", "1", ",",
+      "15", ",", "1", ",", 
+     RowBox[{"Appearance", "->", "\"\<Labeled\>\""}]}], "}"}]}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9891877326938477`*^9, 3.9891877326938477`*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"ea3d0f83-0362-d447-93d7-fc61f8b4b79f"],
+
+Cell[BoxData[
+ TagBox[
+  StyleBox[
+   DynamicModuleBox[{$CellContext`a$$ = 3.5, $CellContext`F$$ = 
+    12, $CellContext`V0$$ = 9., Typeset`show$$ = True, 
+    Typeset`bookmarkList$$ = {}, Typeset`bookmarkMode$$ = "Menu", 
+    Typeset`animator$$, Typeset`animvar$$ = 1, Typeset`name$$ = 
+    "\"sin t\[IAcute]tulo\"", Typeset`specs$$ = {{{
+       Hold[$CellContext`V0$$], 5., 
+       "Altura \!\(\*SubscriptBox[\(V\), \(0\)]\)"}, 1, 10, 0.5, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`a$$], 2., "Ancho a"}, 0.5, 5, 0.5, ControlType -> 
+      Manipulator}, {{
+       Hold[$CellContext`F$$], 5., "Fuerza F"}, 1, 15, 1, ControlType -> 
+      Manipulator}}, Typeset`size$$ = {
+    597.3333333333334, {110.14377953282289`, 115.87571333681896`}}, 
+    Typeset`update$$ = 0, Typeset`initDone$$, Typeset`skipInitDone$$ = True, 
+    Typeset`keyframeActionsQ$$ = False, Typeset`keyframeList$$ = {}}, 
+    DynamicBox[Manipulate`ManipulateBoxes[
+     1, StandardForm, 
+      "Variables" :> {$CellContext`a$$ = 2., $CellContext`F$$ = 
+        5., $CellContext`V0$$ = 5.}, "ControllerVariables" :> {}, 
+      "OtherVariables" :> {
+       Typeset`show$$, Typeset`bookmarkList$$, Typeset`bookmarkMode$$, 
+        Typeset`animator$$, Typeset`animvar$$, Typeset`name$$, 
+        Typeset`specs$$, Typeset`size$$, Typeset`update$$, Typeset`initDone$$,
+         Typeset`skipInitDone$$, Typeset`keyframeActionsQ$$, 
+        Typeset`keyframeList$$}, "Body" :> 
+      Module[{$CellContext`Tval$}, $CellContext`Tval$[
+           Pattern[$CellContext`Ee$, 
+            Blank[]]] := 
+         Module[{$CellContext`xt$, $CellContext`p$, $CellContext`xvals$}, \
+$CellContext`xt$ = $CellContext`a$$ (
+              1 - $CellContext`Ee$/$CellContext`V0$$); $CellContext`xvals$ = 
+            Subdivide[0, $CellContext`xt$, 100]; $CellContext`p$ = 
+            Sqrt[2 Max[$CellContext`V0$$ (
+                  1 - $CellContext`xvals$/$CellContext`a$$) - \
+$CellContext`Ee$]]; Exp[(-2) Total[
+               ConstantArray[$CellContext`p$, 
+                Length[$CellContext`xvals$]]] (Part[$CellContext`xvals$, 2] - 
+              Part[$CellContext`xvals$, 1])]]; GraphicsRow[{
+           
+           Plot[$CellContext`V0$$ (
+             1 - $CellContext`x/$CellContext`a$$), {$CellContext`x, 
+             0, $CellContext`a$$}, PlotStyle -> {Blue, Thick}, Filling -> 
+            Axis, PlotRange -> {All, {0, $CellContext`V0$$}}, PlotLabel -> 
+            Row[{"Barrera: V0 = ", $CellContext`V0$$, 
+               ", a = ", $CellContext`a$$}], AxesLabel -> {"x", "V(x)"}, 
+            ImageSize -> 280], 
+           ListLinePlot[
+            Table[{$CellContext`e $CellContext`V0$$, 
+              $CellContext`Tval$[$CellContext`e $CellContext`V0$$]}, \
+{$CellContext`e, 0.05, 0.95, 0.05}], PlotStyle -> {Red, Thick}, PlotLabel -> 
+            "T(E) - Transmision WKB", AxesLabel -> {"E", "T(E)"}, Joined -> 
+            True, PlotMarkers -> {"\[FilledCircle]", 6}, ImageSize -> 280]}]],
+       "Specifications" :> {{{$CellContext`V0$$, 5., 
+          "Altura \!\(\*SubscriptBox[\(V\), \(0\)]\)"}, 1, 10, 0.5, 
+         Appearance -> "Labeled"}, {{$CellContext`a$$, 2., "Ancho a"}, 0.5, 5,
+          0.5, Appearance -> "Labeled"}, {{$CellContext`F$$, 5., "Fuerza F"}, 
+         1, 15, 1, Appearance -> "Labeled"}}, "Options" :> {}, 
+      "DefaultOptions" :> {}],
+     ImageSizeCache->{
+      639.9333333333333, {180.60461937657288`, 186.33655318056896`}},
+     SingleEvaluation->True],
+    Deinitialization:>None,
+    DynamicModuleValues:>{},
+    SynchronousInitialization->True,
+    UndoTrackedVariables:>{Typeset`show$$, Typeset`bookmarkMode$$},
+    UnsavedVariables:>{Typeset`initDone$$},
+    UntrackedVariables:>{Typeset`size$$}], "Manipulate",
+   Deployed->True,
+   StripOnInput->False],
+  Manipulate`InterpretManipulate[1]]], "Output",
+ CellChangeTimes->{3.9891877337206745`*^9},
+ CellLabel->"Out[3]=",ExpressionUUID->"f5944922-1281-f346-9ccb-0b24a016ee98"]
+}, Open  ]]
+},
+WindowSize->{718.5, 729.75},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+FrontEndVersion->"14.3 para Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"404259ef-2334-0445-ae46-a268812d86ba"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 152, 3, 33, "Text",ExpressionUUID->"6fdf30f1-0d7b-6144-b22f-bf954c89b996"],
+Cell[CellGroupData[{
+Cell[731, 27, 1910, 50, 254, "Input",ExpressionUUID->"dc9e5990-ba6e-1942-b745-6a5660194305"],
+Cell[2644, 79, 2622, 51, 430, "Output",ExpressionUUID->"abef2d1e-7319-8349-b20c-f7c243dd89f7"]
+}, Open  ]],
+Cell[5281, 133, 154, 3, 33, "Text",ExpressionUUID->"b36470e1-bd90-024f-92b7-c8353efeb124"],
+Cell[CellGroupData[{
+Cell[5460, 140, 4424, 121, 433, "Input",ExpressionUUID->"42bdfa8a-f6d1-2342-a666-3c8c6fff6532"],
+Cell[9887, 263, 4147, 80, 547, "Output",ExpressionUUID->"5a9c1671-02d4-8445-a3b7-83f4a2f9e9d3"]
+}, Open  ]],
+Cell[14049, 346, 142, 3, 33, "Text",ExpressionUUID->"74db4341-4f2b-644a-a718-bf0247f61ccb"],
+Cell[CellGroupData[{
+Cell[14216, 353, 3347, 87, 469, "Input",ExpressionUUID->"38f1f16e-ae77-4641-9cc9-9d9789ba6159"],
+Cell[17566, 442, 3322, 63, 460, "Output",ExpressionUUID->"c6360e5b-0ba8-2343-8f8f-73c55c7fb837"]
+}, Open  ]],
+Cell[20903, 508, 149, 3, 33, "Text",ExpressionUUID->"425843c9-b1b1-9041-943d-9433dbb05688"],
+Cell[CellGroupData[{
+Cell[21077, 515, 2768, 76, 325, "Input",ExpressionUUID->"d746c342-b389-da4e-a991-92340aef6085"],
+Cell[23848, 593, 2715, 51, 422, "Output",ExpressionUUID->"7a8213e0-ae68-574e-8844-ba94e1b36d2e"]
+}, Open  ]],
+Cell[26578, 647, 146, 3, 33, "Text",ExpressionUUID->"6fcd0a33-2c51-a84d-bd25-85098b856dbc"],
+Cell[CellGroupData[{
+Cell[26749, 654, 3626, 95, 520, "Input",ExpressionUUID->"813a3d70-0c4f-6244-b490-3ea76b1c1bb3"],
+Cell[30378, 751, 3273, 63, 259, "Output",ExpressionUUID->"ca50fea7-2a87-3947-9c6e-836ecdf8a19d"]
+}, Open  ]],
+Cell[33666, 817, 153, 3, 33, "Text",ExpressionUUID->"9f98c30f-c9c4-884f-8610-7ff4e05c8968"],
+Cell[CellGroupData[{
+Cell[33844, 824, 6658, 173, 705, "Input",ExpressionUUID->"b6a73bc4-00cf-464e-b4ea-b43bbea32b2b"],
+Cell[40505, 999, 5055, 102, 313, "Output",ExpressionUUID->"e80af543-a96f-ba43-b568-e7ec746185c3"]
+}, Open  ]],
+Cell[45575, 1104, 132, 2, 33, "Text",ExpressionUUID->"debc6bfe-bbc6-de42-bade-666d0eba2a60"],
+Cell[CellGroupData[{
+Cell[45732, 1110, 4439, 112, 430, "Input",ExpressionUUID->"96002353-8745-a346-ac8e-786847ceca42"],
+Cell[50174, 1224, 3292, 65, 315, "Output",ExpressionUUID->"05435de2-4fbf-f546-b71d-e7bbe283ee39"]
+}, Open  ]],
+Cell[53481, 1292, 137, 3, 33, "Text",ExpressionUUID->"d20fa09b-1ce9-e34e-bfca-24275f4a8c31"],
+Cell[CellGroupData[{
+Cell[53643, 1299, 4578, 118, 466, "Input",ExpressionUUID->"3629edfc-dfd8-394f-a576-56fa3cd3ffbe"],
+Cell[58224, 1419, 3418, 69, 360, "Output",ExpressionUUID->"ae576f91-e1e1-e34b-a138-2960cf587970"]
+}, Open  ]],
+Cell[61657, 1491, 136, 3, 33, "Text",ExpressionUUID->"d3f13480-0ac4-6b44-a23c-35f640b16e47"],
+Cell[CellGroupData[{
+Cell[61818, 1498, 4834, 125, 536, "Input",ExpressionUUID->"ea3d0f83-0362-d447-93d7-fc61f8b4b79f"],
+Cell[66655, 1625, 3957, 74, 383, "Output",ExpressionUUID->"f5944922-1281-f346-9ccb-0b24a016ee98"]
+}, Open  ]]
+}
+]
+*)
+
