@@ -1,0 +1,17 @@
+Teoría de Perturbaciones dependiente del tiempo
+
+Esquemas de la Mecánica Cuántica (Schrödinger, Heisenberg e Interacción)
+
+Probabilidades de Transición. Perturbación Constante.
+
+Probabilidades de Transición. Perturbación Armónica.
+
+Aproximación Súbita y Adiabática
+
+Interacción de Átomos con Radiación
+
+Oscilaciones de Neutrinos.
+
+Espectroscopia Hadónica.
+
+Mecánica Cuántica Supersimétrica.

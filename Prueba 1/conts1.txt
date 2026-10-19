@@ -1,0 +1,17 @@
+Momentum Angular
+
+Ecuación de Schrodinger 3D
+
+Efecto de campos magnéticos sobre potenciales centrales
+
+Efecto Zeeman y estados de Landau
+
+Momentum Angular Orbital y Rotaciones en mecánica Cuántica
+
+Formalismo General de Momentum Angular
+
+Representación Matricial de Momentum Angular y Rotaciones
+
+Adición de Momentum Angular
+
+Operadores Tensoriales y Teorema de Wigner-Eckart
