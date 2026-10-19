@@ -1,0 +1,116 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Tensores irreducibles y Wigner-Eckart: visualizaciones", "Title"],
+Cell["Acompa\:00f1a la gu\:00eda de estudio (Sakurai Sec. 3.11, Zettili Sec. 7.4). Eval\:00faa primero la secci\:00f3n 0 (definiciones); despu\:00e9s cada secci\:00f3n es independiente. Convenci\:00f3n: fase de Condon-Shortley; matrices d de Sakurai, d[j,m',m](b) = <j m'| exp(-i Jy b/hbar) |j m>.", "Text"],
+Cell["0. Definiciones", "Section"],
+Cell["ClearAll[cg, wd, yReal, gaunt, jzMat, jpMat, jxMat, jyMat, gj, mList];
+mList[j_] := Range[j, -j, -1];
+(* Clebsch-Gordan seguro: devuelve 0 fuera de las reglas de selecci\:00f3n *)
+cg[j1_, m1_, j2_, m2_, j_, m_] := If[m1 + m2 == m && Abs[j1 - j2] <= j <= j1 + j2 && Abs[m1] <= j1 && Abs[m2] <= j2 && Abs[m] <= j && IntegerQ[j1 + j2 + j],
+   Quiet[ClebschGordan[{j1, m1}, {j2, m2}, {j, m}]], 0];
+(* matriz d de Wigner, Sakurai ec. 3.5.50 *)
+wd[j_, mp_, m_, b_] := Sum[(-1)^(k - m + mp) Sqrt[(j + m)! (j - m)! (j + mp)! (j - mp)!]/((j + m - k)! k! (j - k - mp)! (k - m + mp)!) Cos[b/2]^(2 j - 2 k + m - mp) Sin[b/2]^(2 k - m + mp), {k, Max[0, m - mp], Min[j + m, j - mp]}];
+(* arm\:00f3nicos reales (orbitales px, dxy, ...) *)
+yReal[l_, m_, th_, ph_] := Which[m > 0, Sqrt[2] (-1)^m Re[SphericalHarmonicY[l, m, th, ph]], m < 0, Sqrt[2] (-1)^m Im[SphericalHarmonicY[l, -m, th, ph]], True, Re[SphericalHarmonicY[l, 0, th, ph]]];
+(* integral de tres arm\:00f3nicos, exacta *)
+gaunt[lp_, mp_, k_, q_, l_, m_] := Integrate[(-1)^mp SphericalHarmonicY[lp, -mp, t, p] SphericalHarmonicY[k, q, t, p] SphericalHarmonicY[l, m, t, p] Sin[t], {t, 0, Pi}, {p, 0, 2 Pi}];
+(* matrices de momento angular en la base m = j, j-1, ..., -j (hbar = 1) *)
+jzMat[j_] := DiagonalMatrix[mList[j]];
+jpMat[j_] := Table[If[mList[j][[r]] == mList[j][[c]] + 1, Sqrt[j (j + 1) - mList[j][[c]] (mList[j][[c]] + 1)], 0], {r, 2 j + 1}, {c, 2 j + 1}];
+jxMat[j_] := (jpMat[j] + Transpose[jpMat[j]])/2;
+jyMat[j_] := (jpMat[j] - Transpose[jpMat[j]])/(2 I);
+gj[l_, j_, s_: 1/2] := 1 + (j (j + 1) + s (s + 1) - l (l + 1))/(2 j (j + 1));
+azul = RGBColor[0.16, 0.39, 0.79]; rojo = RGBColor[0.78, 0.25, 0.23];", "Input"],
+Cell["(* chequeo: wd coincide con MatrixExp para j = 1 y j = 3/2 *)
+Table[Simplify[Table[wd[j, mp, m, b], {mp, mList[j]}, {m, mList[j]}] - FullSimplify[ExpToTrig[MatrixExp[-I b jyMat[j]]]], b \\[Element] Reals], {j, {1, 3/2}}]", "Input"],
+Cell["(* d^(1) de Sakurai *)
+MatrixForm[Simplify[Table[wd[1, mp, m, b], {mp, {1, 0, -1}}, {m, {1, 0, -1}}]]]", "Input"],
+Cell["1. Arm\:00f3nicos esf\:00e9ricos como tensores de rango l", "Section"],
+Cell["Radio = |Y| (orbital real). Azul: positivo, rojo: negativo. r^l Y_l^m es un polinomio homog\:00e9neo de grado l en x, y, z.", "Text"],
+Cell["Manipulate[With[{mm = Clip[m, {-l, l}]},
+  SphericalPlot3D[Abs[yReal[l, mm, th, ph]], {th, 0, Pi}, {ph, 0, 2 Pi},
+   ColorFunction -> Function[{x, y, z, t, p, r}, If[yReal[l, mm, t, p] >= 0, azul, rojo]],
+   ColorFunctionScaling -> False, Mesh -> None, PlotPoints -> 45, Boxed -> False, Axes -> False,
+   PlotRange -> All, ImageSize -> 380, PlotLabel -> Row[{\"l = \", l, \",  m = \", mm}]]],
+ {{l, 2, \"l\"}, 0, 5, 1, Appearance -> \"Labeled\"}, {{m, 0, \"m\"}, -5, 5, 1, Appearance -> \"Labeled\"}]", "Input"],
+Cell["(* forma cartesiana de r^l Y_l^m para l <= 2 *)
+TableForm[Table[{l, m, FullSimplify[r^l SphericalHarmonicY[l, m, ArcCos[z/r], ArcTan[x, y]] /. r -> Sqrt[x^2 + y^2 + z^2], {x, y, z} \\[Element] Reals]}, {l, 0, 2}, {m, -l, l}] // Flatten[#, 1] &, TableHeadings -> {None, {\"l\", \"m\", \"r^l Y\"}}]", "Input"],
+Cell["2. Coeficientes de Clebsch-Gordan", "Section"],
+Cell["Matriz de cambio de base |m1 m2> -> |J M>, ordenada por M: diagonal por bloques y ortogonal.", "Text"],
+Cell["cgMatrix[j1_, j2_] := Module[{cols, rows},
+   cols = Flatten[Table[If[Abs[M - m1] <= j2, {m1, M - m1}, Nothing], {M, mList[j1 + j2]}, {m1, mList[j1]}], 1];
+   rows = Flatten[Table[If[Abs[M] <= J, {J, M}, Nothing], {M, mList[j1 + j2]}, {J, Range[j1 + j2, Abs[j1 - j2], -1]}], 1];
+   {Table[cg[j1, c[[1]], j2, c[[2]], r[[1]], r[[2]]], {r, rows}, {c, cols}], rows, cols}];
+Manipulate[Module[{C, rows, cols}, {C, rows, cols} = cgMatrix[j1, j2];
+  Column[{MatrixPlot[C, ColorFunction -> (Blend[{rojo, GrayLevel[0.93], azul}, (# + 1)/2] &), ColorFunctionScaling -> False,
+     FrameTicks -> {{Transpose[{Range[Length[rows]], Row[#, \",\"] & /@ rows}], None}, {Transpose[{Range[Length[cols]], Rotate[Row[#, \",\"], Pi/2] & /@ cols}], None}},
+     ImageSize -> 420, PlotLabel -> Row[{j1, \" \\[CircleTimes] \", j2, \"   (C.C^T == 1: \", Simplify[C.Transpose[C]] == IdentityMatrix[Length[C]], \")\"}]],
+    Grid[Prepend[Table[{Row[{\"|\", r[[1]], \",\", r[[2]], \">\"}], Row[Riffle[Select[Table[If[cg[j1, c[[1]], j2, c[[2]], r[[1]], r[[2]]] =!= 0, Row[{cg[j1, c[[1]], j2, c[[2]], r[[1]], r[[2]]], \" |\", c[[1]], \",\", c[[2]], \">\"}], Nothing], {c, cols}], # =!= Nothing &], \" + \"]]}, {r, rows}], {\"|J,M>\", \"desarrollo\"}], Alignment -> Left, Frame -> All]}]],
+ {{j1, 1, \"j1\"}, {0, 1/2, 1, 3/2, 2}}, {{j2, 1/2, \"j2\"}, {1/2, 1, 3/2, 2}}]", "Input"],
+Cell["3. Teorema de Wigner-Eckart con arm\:00f3nicos esf\:00e9ricos", "Section"],
+Cell["Se calculan <l' m'| Y_k^q |l m> con Integrate (sin usar el teorema). El cociente integral / CG resulta el mismo n\:00famero para todos los elementos no nulos: el elemento reducido (convenci\:00f3n de Zettili).", "Text"],
+Cell["weTable[l_, k_, lp_] := Flatten[Table[If[mp == m + q && cg[l, m, k, q, lp, mp] =!= 0,
+     {mp, q, m, gaunt[lp, mp, k, q, l, m], cg[l, m, k, q, lp, mp]}, Nothing], {q, -k, k}, {mp, mList[lp]}, {m, mList[l]}], 2];
+datos = weTable[2, 2, 2];
+TableForm[Append[#, Simplify[#[[4]]/#[[5]]]] & /@ datos, TableHeadings -> {None, {\"m'\", \"q\", \"m\", \"integral\", \"CG\", \"integral/CG\"}}]", "Input"],
+Cell["(* el cociente es constante y coincide con la f\:00f3rmula de Zettili 7.404 *)
+{Union[Simplify[#[[4]]/#[[5]]] & /@ datos], Simplify[Sqrt[(2*2 + 1) (2*2 + 1)/(4 Pi (2*2 + 1))] cg[2, 0, 2, 0, 2, 0]]}", "Input"],
+Cell["(* paneles por q: patr\:00f3n = coeficientes de Clebsch-Gordan *)
+Manipulate[Row[Table[MatrixPlot[Table[If[mp == m + q, N[cg[l, m, k, q, lp, mp]], 0], {mp, mList[lp]}, {m, mList[l]}],
+     ColorFunction -> (Blend[{rojo, GrayLevel[0.93], azul}, (# + 1)/2] &), ColorFunctionScaling -> False, ImageSize -> 120,
+     PlotLabel -> Row[{\"q = \", q}], FrameTicks -> None], {q, k, -k, -1}], \" \"],
+ {{l, 1, \"l (ket)\"}, 0, 3, 1, Appearance -> \"Labeled\"}, {{k, 1, \"k\"}, 0, 3, 1, Appearance -> \"Labeled\"}, {{lp, 2, \"l' (bra)\"}, 0, 4, 1, Appearance -> \"Labeled\"}]", "Input"],
+Cell["(* Zettili Prob. 7.7, Ej. 7.18, 7.25, 7.26 *)
+{gaunt[2, 0, 1, 0, 1, 0], Sqrt[8 Pi/15] gaunt[1, 1, 2, 2, 1, -1], Sqrt[8 Pi/15] gaunt[2, -1, 2, -2, 2, 1], gaunt[1, 0, 1, 0, 2, 0]/cg[2, 0, 1, 0, 1, 0]}", "Input"],
+Cell["4. Rotar un multipleto (Sakurai 3.20 y 3.25)", "Section"],
+Cell["Manipulate[With[{m = If[Abs[mm] <= j && IntegerQ[j - mm], mm, j]}, Row[{
+   BarChart[Table[wd[j, mp, m, b Degree]^2, {mp, mList[j]}], ChartLabels -> mList[j], PlotRange -> {0, 1}, ImageSize -> 300,
+    ChartStyle -> azul, PlotLabel -> Row[{\"|d(\", j, \")_{m',\", m, \"}|^2,  beta = \", b, \"\\[Degree]\"}]],
+   If[IntegerQ[j], SphericalPlot3D[Abs[Sum[wd[j, mp, m, b Degree] SphericalHarmonicY[j, mp, th, ph], {mp, mList[j]}]]^2, {th, 0, Pi}, {ph, 0, 2 Pi},
+     Mesh -> None, PlotPoints -> 35, PlotStyle -> azul, Boxed -> False, Axes -> False, ImageSize -> 260, PlotLabel -> \"densidad rotada\"], \"\"]}]],
+ {{j, 2, \"j\"}, {1/2, 1, 3/2, 2, 5/2, 3}}, {{mm, 0, \"m\"}, -3, 3, 1/2}, {{b, 60, \"beta (grados)\"}, 0, 180, 1, Appearance -> \"Labeled\"}]", "Input"],
+Cell["(Elige m compatible con j: m entre -j y j, entero si j es entero.)", "Text"],
+Cell["(* Sakurai 3.20: P(m') = (4 Pi/5) |Y_2^m'(b,0)|^2 *)
+Simplify[Table[wd[2, mp, 0, b]^2 - 4 Pi/5 Abs[SphericalHarmonicY[2, mp, b, 0]]^2, {mp, -2, 2}], 0 < b < Pi]", "Input"],
+Cell["(* Sakurai 3.25(b) = Zettili 7.19, para varios j *)
+Table[Simplify[TrigReduce[Sum[m^2 wd[j, mp, m, b]^2, {m, mList[j]}] - (j (j + 1)/2 Sin[b]^2 + mp^2 (3 Cos[b]^2 - 1)/2)]], {j, {1/2, 1, 3/2, 2}}, {mp, mList[j]}]", "Input"],
+Cell["5. Teorema de proyecci\:00f3n: modelo vectorial y Zeeman", "Section"],
+Cell["Manipulate[With[{j = If[Abs[jj - l] == 1/2, jj, l + 1/2]}, With[{mj = If[Abs[mjj] <= j, mjj, j]}, Module[{Jm = Sqrt[j (j + 1)], Lm = Sqrt[l (l + 1)], Sm = Sqrt[3/4], cJ, sJ, cLJ, J, u, e1, e2, L, S, Spar},
+  cJ = mj/Jm; sJ = Sqrt[1 - cJ^2]; cLJ = (Jm^2 + Lm^2 - Sm^2)/(2 Jm Lm);
+  J = N[{Jm sJ Cos[0.3 t], Jm sJ Sin[0.3 t], Jm cJ}]; u = Normalize[J];
+  e1 = Normalize[Cross[u, {0, 0, 1}]]; e2 = Cross[u, e1];
+  L = Lm cLJ u + Lm Sqrt[1 - cLJ^2] (Cos[2 t] e1 + Sin[2 t] e2); S = J - L; Spar = (S.u) u;
+  Row[{Graphics3D[{Thickness[0.006], Black, Arrow[Tube[{{0, 0, 0}, J}, 0.03]], azul, Arrow[Tube[{{0, 0, 0}, L}, 0.03]], rojo, Arrow[Tube[{L, J}, 0.03]],
+      Dashed, Line[{{0, 0, 0}, Spar}], Gray, Dotted, Line[{{0, 0, -0.3}, {0, 0, Jm + 0.5}}],
+      Text[Style[\"J\", 14], 1.1 J], Text[Style[\"L\", 14, azul], 1.1 L], Text[Style[\"B\", 12, Gray], {0, 0, Jm + 0.65}]},
+     PlotRange -> {{-Jm, Jm}, {-Jm, Jm}, {-0.4, Jm + 0.7}}, Boxed -> False, ImageSize -> 300, ViewPoint -> {2.5, -2, 1}],
+    Column[{Row[{\"g_j = \", gj[l, j]}], Row[{\"<S_z>/hbar = m_j (J.S)/j(j+1) = \", mj (j (j + 1) + 3/4 - l (l + 1))/(2 j (j + 1))}],
+      Row[{\"Delta E = g_j m_j mu_B B = \", gj[l, j] mj, \" mu_B B\"}]}]}]]]],
+ {{l, 1, \"l\"}, {1, 2, 3}}, {{jj, 3/2, \"j\"}, {1/2, 3/2, 5/2, 7/2}}, {{mjj, 1/2, \"m_j\"}, -7/2, 7/2, 1}, {t, 0, 40, AnimationRunning -> False}]", "Input"],
+Cell["Elige j = l +- 1/2 y m_j entre -j y j.", "Text"],
+Cell["(* chequeo cu\:00e1ntico de <S_z> con CG: estado |l=1, s=1/2; j=3/2, m=1/2> *)
+With[{l = 1, j = 3/2, m = 1/2}, {Sum[cg[l, m - ms, 1/2, ms, j, m]^2 ms, {ms, {1/2, -1/2}}], m (j (j + 1) + 3/4 - l (l + 1))/(2 j (j + 1))}]", "Input"],
+Cell["zeeman[l_] := Plot[Evaluate[Flatten[Table[{0.5 + gj[l, l + 1/2] mj B}, {mj, mList[l + 1/2]}]~Join~Table[{-0.5 + gj[l, l - 1/2] mj B}, {mj, mList[l - 1/2]}]]], {B, 0, 0.4},
+   PlotStyle -> Join[Table[azul, 2 l + 2], Table[rojo, 2 l]], Frame -> True, FrameLabel -> {\"mu_B B\", \"E\"}, ImageSize -> 300,
+   PlotLabel -> Row[{\"l = \", l, \":  g = \", gj[l, l + 1/2], \" , \", gj[l, l - 1/2]}]];
+Row[{zeeman[1], zeeman[2]}]", "Input"],
+Cell["6. Perturbaciones cuadrupolares", "Section"],
+Cell["Nivel 2p del hidr\:00f3geno (Zettili 9.10, Sakurai 5.9)", "Subsection"],
+Cell["hp = Table[gaunt[1, mp, 2, 2, 1, m] Q2 + gaunt[1, mp, 2, 0, 1, m] Q0 + gaunt[1, mp, 2, -2, 1, m] Q2, {mp, {1, 0, -1}}, {m, {1, 0, -1}}];
+MatrixForm[30 a0^2 hp]", "Input"],
+Cell["Eigensystem[hp]", "Input"],
+Cell["Manipulate[NumberLinePlot[N[Eigenvalues[hp /. {Q0 -> q0, Q2 -> q2}]], {e, -1, 1}, ImageSize -> 400, PlotStyle -> PointSize[0.03],
+  PlotLabel -> \"Energ\:00edas 2p / (30 a0^2)\"], {{q0, 1}, -2, 2}, {{q2, 0.5}, -2, 2}]", "Input"],
+Cell["(* Sakurai 5.9: V = lambda (x^2 - y^2), angular *)
+v59 = Table[Sqrt[8 Pi/15] (gaunt[1, mp, 2, 2, 1, m] + gaunt[1, mp, 2, -2, 1, m]), {mp, {1, 0, -1}}, {m, {1, 0, -1}}];
+{MatrixForm[v59], Eigensystem[v59]}", "Input"],
+Cell["N\:00facleo de esp\:00edn 3/2 (Sakurai 3.33)", "Subsection"],
+Cell["s = 3/2; Sz = jzMat[s]; Sx = jxMat[s]; Sy = jyMat[s]; Sp = jpMat[s]; Sm = Transpose[Sp]; S2 = s (s + 1) IdentityMatrix[4];
+hInt = eQ/(2 s (s - 1)) (fxx Sx.Sx + fyy Sy.Sy + fzz Sz.Sz) /. fzz -> -fxx - fyy;
+(* comprobar la forma A(3Sz^2 - S^2) + B(S+^2 + S-^2) con A = eQ fzz/3, B = eQ (fxx - fyy)/6 *)
+Simplify[hInt - ((eQ (-fxx - fyy)/3) (3 Sz.Sz - S2) + (eQ (fxx - fyy)/6) (Sp.Sp + Sm.Sm))]", "Input"],
+Cell["Eigenvalues[A (3 Sz.Sz - S2) + B (Sp.Sp + Sm.Sm)]", "Input"],
+Cell["Plot[Evaluate[{Sqrt[9 + 12 x^2], -Sqrt[9 + 12 x^2]}], {x, -2, 2}, PlotStyle -> {{azul, Thickness[0.012]}, {rojo, Thickness[0.012]}},
+ Frame -> True, FrameLabel -> {\"B/A\", \"E/(A hbar^2)\"}, PlotLabel -> \"cada nivel es doble (Kramers)\", ImageSize -> 350]", "Input"]
+}, WindowSize -> {1100, 900}, StyleDefinitions -> "Default.nb"]

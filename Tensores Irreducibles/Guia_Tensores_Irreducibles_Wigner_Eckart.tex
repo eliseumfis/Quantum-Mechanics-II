@@ -1,0 +1,1183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue]{hyperref}
+
+% ---------- idioma (sin babel-spanish) ----------
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+% ---------- notación ----------
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\braket}[2]{\left\langle #1\,\middle|\,#2\right\rangle}
+\newcommand{\mel}[3]{\left\langle #1\,\middle|\,#2\,\middle|\,#3\right\rangle}
+\newcommand{\rme}[3]{\left\langle #1\,\middle\|\,#2\,\middle\|\,#3\right\rangle}
+\newcommand{\cg}[6]{\langle #1\,#2;\,#3\,#4\,|\,#5\,#6\rangle}
+\newcommand{\T}[2]{T^{(#1)}_{#2}}
+\newcommand{\D}[3]{\mathcal{D}^{(#1)}_{#2#3}}
+\newcommand{\dd}[3]{d^{(#1)}_{#2#3}}
+\newcommand{\vJ}{\mathbf{J}}
+\newcommand{\vL}{\mathbf{L}}
+\newcommand{\vS}{\mathbf{S}}
+\newcommand{\vV}{\mathbf{V}}
+\newcommand{\vr}{\mathbf{r}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\hb}{\hbar}
+\newcommand{\sak}{\textsc{Sakurai}}
+\newcommand{\zet}{\textsc{Zettili}}
+
+% ---------- cajas ----------
+\tcbset{enhanced,breakable,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt,fonttitle=\bfseries}
+\newtcolorbox{teo}[1][]{colback=NavyBlue!4,colframe=NavyBlue!70!black,title={#1}}
+\newtcolorbox{defi}[1][]{colback=Gray!6,colframe=Gray!70!black,title={#1}}
+\newtcolorbox{receta}[1][]{colback=ForestGreen!5,colframe=ForestGreen!70!black,title={#1}}
+\newtcolorbox{ojo}[1][]{colback=BrickRed!4,colframe=BrickRed!80!black,title={#1}}
+\newtcolorbox{fuente}{colback=Goldenrod!8,colframe=Goldenrod!80!black,boxrule=0.4pt}
+\newtcolorbox{enun}[1][]{colback=Plum!5,colframe=Plum!70!black,unbreakable,title={#1}}
+
+\newcounter{ej}
+\newcommand{\ejercicio}[2]{\Needspace{12\baselineskip}\refstepcounter{ej}\subsection*{Ejercicio \theej\quad #1}\addcontentsline{toc}{subsection}{Ej.\ \theej\ -- #1}\noindent{\small\textit{Fuente: #2}}\par\smallskip}
+\newcommand{\sol}{\par\medskip\noindent\textbf{Solución.}\ }
+\newcommand{\clave}[1]{\par\smallskip\noindent\colorbox{ForestGreen!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Idea clave:} #1}}\par}
+
+% ---------- estilo ----------
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Tensores irreducibles y Wigner--Eckart}
+\fancyhead[R]{\small Guía de estudio -- MC II}
+\fancyfoot[C]{\thepage}
+\titleformat{\section}{\Large\bfseries\color{NavyBlue!80!black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\Huge\bfseries Tensores Irreducibles\\[4pt] y Teorema de Wigner--Eckart\par}
+\vspace{0.6cm}
+{\Large Guía de estudio detallada\par}
+\vspace{0.4cm}
+{\large Operadores tensoriales esféricos $\cdot$ Wigner--Eckart $\cdot$ Teorema de proyección\\
+Coeficientes de Clebsch--Gordan $\cdot$ Armónicos esféricos $\cdot$ Reglas de selección\par}
+\vspace{1.2cm}
+\begin{tcolorbox}[colback=white,colframe=NavyBlue!70!black,width=0.82\textwidth]
+\textbf{Bibliografía base}
+\begin{itemize}
+\item J.\,J.\ Sakurai \& J.\ Napolitano, \emph{Modern Quantum Mechanics}, 2.ª ed.: Secs.\ 3.5--3.8 y \textbf{3.11 (Tensor Operators)}; problemas del Cap.\ 3 y 5 (numeración de la 2.ª ed., la misma del solucionario de tu carpeta \texttt{Bibliografías}).
+\item N.\ Zettili, \emph{Quantum Mechanics: Concepts and Applications}, 2.ª ed.: Secs.\ 7.3 y \textbf{7.4 (Scalar, Vector and Tensor Operators)}, pp.\ 419--434; Problemas resueltos 7.7, 7.8, 9.10; Ejercicios 7.17--7.26.
+\end{itemize}
+\end{tcolorbox}
+\vspace{0.8cm}
+{\large Mecánica Cuántica II -- Licenciatura en Física\par}
+\vfill
+{\small Todos los resultados numéricos de los ejercicios fueron verificados simbólicamente (integración directa de armónicos esféricos y coeficientes de Clebsch--Gordan con \texttt{sympy}).\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Cómo usar esta guía}
+
+La guía está organizada en tres bloques:
+\begin{enumerate}
+\item \textbf{Teoría} (Secs.~\ref{sec:herramientas}--\ref{sec:conexion}): herramientas previas (rotaciones, Clebsch--Gordan, armónicos esféricos), operadores escalares/vectoriales, tensores cartesianos y esféricos, teorema de Wigner--Eckart, teorema de proyección y la conexión CG\,$\leftrightarrow$\,$Y_{lm}$\,$\leftrightarrow$\,Wigner--Eckart. Cada resultado importante incluye su demostración o un bosquejo.
+\item \textbf{Recetario} (Sec.~\ref{sec:reglas}): reglas, estrategias, lista de verificación y errores frecuentes para resolver problemas.
+\item \textbf{Ejercicios} (Secs.~\ref{sec:ejz}--\ref{sec:prop}): problemas de Zettili y Sakurai resueltos paso a paso, más ejercicios propuestos con respuesta.
+\end{enumerate}
+
+\subsection{Mapa de referencias}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{4.6cm}>{\raggedright}p{4.9cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+\textbf{Tema} & \textbf{Sakurai (2.ª ed.)} & \textbf{Zettili (2.ª ed.)}\\\midrule
+Matrices de rotación $\mathcal{D}^{(j)}$ & Sec.\ 3.5 & Sec.\ 7.2 \\
+$Y_l^m$ y su relación con $\mathcal{D}^{(l)}_{m0}$ & Sec.\ 3.6 & Secs.\ 5.7, 7.2 (ec.\ 7.73) \\
+Clebsch--Gordan, serie CG, integral de tres $Y$ & Sec.\ 3.8 (ec.\ 3.8.73) & Sec.\ 7.3 (ecs.\ 7.240--7.244) \\
+Operadores vectoriales & Sec.\ 3.11 & Secs.\ 7.4.1--7.4.2 \\
+Tensores cartesianos y su reducción & Sec.\ 3.11 (ec.\ 3.11.13) & Sec.\ 7.4.3.1 (ecs.\ 7.301--7.304) \\
+Tensores esféricos, conmutadores & Sec.\ 3.11 (ec.\ 3.11.22) & Sec.\ 7.4.3.2 (ecs.\ 7.305--7.318) \\
+Producto de tensores & Sec.\ 3.11 (ec.\ 3.11.27) & (vía Problemas) \\
+Wigner--Eckart & Sec.\ 3.11 (ec.\ 3.11.31) & Sec.\ 7.4.4 (ec.\ 7.324) \\
+Teorema de proyección & Sec.\ 3.11 & ecs.\ 7.330--7.337 \\
+Aplicaciones (Zeeman, Stark, reglas dipolares) & Caps.\ 5 y 4 & Caps.\ 9 (ec.\ 9.105) y 10 (ec.\ 10.128) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Convenciones (¡lee esto antes de mezclar libros!)}\label{sec:conv}
+
+\begin{ojo}[La diferencia más importante entre Sakurai y Zettili]
+Ambos libros usan el mismo coeficiente de Clebsch--Gordan, pero \textbf{definen distinto el elemento de matriz reducido}:
+\begin{align*}
+\textbf{Sakurai:}&\quad \mel{\alpha' j' m'}{\T{k}{q}}{\alpha j m}=\cg{j}{k}{m}{q}{j'}{m'}\,\frac{\rme{\alpha' j'}{T^{(k)}}{\alpha j}_{\text{S}}}{\sqrt{2j+1}},\\[3pt]
+\textbf{Zettili:}&\quad \mel{j' m'}{\T{k}{q}}{j m}=\cg{j}{k}{m}{q}{j'}{m'}\,\rme{j'}{T^{(k)}}{j}_{\text{Z}}.
+\end{align*}
+Por lo tanto
+\[
+\boxed{\rme{j'}{T^{(k)}}{j}_{\text{S}}=\sqrt{2j+1}\;\rme{j'}{T^{(k)}}{j}_{\text{Z}}}
+\]
+Una tercera convención (Edmonds, símbolos $3j$) es
+\[
+\mel{j'm'}{\T{k}{q}}{jm}=(-1)^{j'-m'}\begin{pmatrix} j'&k&j\\-m'&q&m\end{pmatrix}\rme{j'}{T^{(k)}}{j}_{\text{E}},
+\]
+\[
+\rme{j'}{T}{j}_{\text{E}}=\sqrt{2j'+1}\,\rme{j'}{T}{j}_{\text{Z}}.
+\]
+
+\textbf{Consecuencia práctica:} los \emph{cocientes} entre elementos de matriz (y todo resultado expresado en función de una cantidad física medida, como el momento cuadrupolar $Q$) \textbf{no dependen de la convención}. Los valores numéricos de $\rme{\,}{\,}{\,}$ sí.
+\end{ojo}
+
+\textbf{Notación de Clebsch--Gordan.} Escribimos $\cg{j_1}{j_2}{m_1}{m_2}{j}{m}\equiv\langle j_1 m_1; j_2 m_2|jm\rangle$. Sakurai escribe $\langle j_1 j_2;m_1m_2|j_1j_2;jm\rangle$ (idéntico). Usamos la fase de Condon--Shortley: todos los CG son reales y $\cg{j_1}{j_2}{j_1}{(j-j_1)}{j}{j}>0$.
+
+\textbf{Componentes esféricas} de un vector $\vV$:
+\[
+V_{+1}=-\frac{V_x+iV_y}{\sqrt2},\qquad V_0=V_z,\qquad V_{-1}=+\frac{V_x-iV_y}{\sqrt2}.
+\]
+(¡Ojo con el signo menos en $V_{+1}$! Es el mismo signo de Condon--Shortley de $Y_1^1$.)
+
+%======================================================================
+\section{Herramientas previas}\label{sec:herramientas}
+%======================================================================
+
+\subsection{Rotaciones y matrices de Wigner}
+
+Una rotación $R$ (ángulos de Euler $\alpha,\beta,\gamma$) actúa sobre los kets mediante
+\[
+\mathcal{D}(R)=e^{-iJ_z\alpha/\hb}\,e^{-iJ_y\beta/\hb}\,e^{-iJ_z\gamma/\hb},\qquad
+\mathcal{D}(R)\ket{jm}=\sum_{m'}\ket{jm'}\,\D{j}{m'}{m}(R),
+\]
+con $\D{j}{m'}{m}(\alpha,\beta,\gamma)=\mel{jm'}{\mathcal{D}(R)}{jm}=e^{-i(m'\alpha+m\gamma)}\dd{j}{m'}{m}(\beta)$ y $\dd{j}{m'}{m}(\beta)=\mel{jm'}{e^{-iJ_y\beta/\hb}}{jm}$.
+El punto clave es que \textbf{una rotación no mezcla distintos $j$}: los $2j+1$ kets $\{\ket{jm}\}$ forman una \emph{representación irreducible} de dimensión $2j+1$.
+
+\begin{center}
+\small
+$d^{(1/2)}(\beta)=\begin{pmatrix}\cos\frac\beta2 & -\sin\frac\beta2\\[2pt] \sin\frac\beta2&\cos\frac\beta2\end{pmatrix},\qquad
+d^{(1)}(\beta)=\begin{pmatrix}\frac{1+\cos\beta}{2} & -\frac{\sin\beta}{\sqrt2} & \frac{1-\cos\beta}{2}\\[3pt]
+\frac{\sin\beta}{\sqrt2} & \cos\beta & -\frac{\sin\beta}{\sqrt2}\\[3pt]
+\frac{1-\cos\beta}{2} & \frac{\sin\beta}{\sqrt2} & \frac{1+\cos\beta}{2}\end{pmatrix}$\\[3pt]
+(filas $m'=+,\,0,\,-$; columnas $m=+,\,0,\,-$).
+\end{center}
+
+Propiedades útiles: $\dd{j}{m'}{m}(-\beta)=\dd{j}{m}{m'}(\beta)$, \ $\dd{j}{m'}{m}(\beta)=(-1)^{m-m'}\dd{j}{m}{m'}(\beta)$, \ $\D{j}{m'}{m}(R^{-1})=\D{j\,*}{m}{m'}(R)$.
+
+\subsection{Coeficientes de Clebsch--Gordan}
+
+Al acoplar $\vJ=\vJ_1+\vJ_2$:
+\[
+\ket{j_1j_2;jm}=\sum_{m_1,m_2}\ket{j_1m_1;j_2m_2}\,\cg{j_1}{j_2}{m_1}{m_2}{j}{m}.
+\]
+
+\begin{defi}[Propiedades que se usan todo el tiempo]
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Selección:} $\cg{j_1}{j_2}{m_1}{m_2}{j}{m}=0$ salvo que $m=m_1+m_2$ \ y \ $|j_1-j_2|\le j\le j_1+j_2$ (desigualdad triangular).
+\item \textbf{Ortogonalidad:}
+\[
+\sum_{m_1m_2}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}\cg{j_1}{j_2}{m_1}{m_2}{j'}{m'}=\delta_{jj'}\delta_{mm'},
+\]
+\[
+\sum_{jm}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}\cg{j_1}{j_2}{m_1'}{m_2'}{j}{m}=\delta_{m_1m_1'}\delta_{m_2m_2'}.
+\]
+\item \textbf{Simetrías:}
+\[
+\cg{j_2}{j_1}{m_2}{m_1}{j}{m}=(-1)^{j_1+j_2-j}\cg{j_1}{j_2}{m_1}{m_2}{j}{m},
+\]
+\[
+\cg{j_1}{j_2}{-m_1}{-m_2}{j}{-m}=(-1)^{j_1+j_2-j}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}.
+\]
+\item \textbf{Paridad del caso $m_i=0$:} $\cg{l_1}{l_2}{0}{0}{l}{0}=0$ si $l_1+l_2+l$ es impar.
+\item \textbf{Recursión} (de aplicar $J_\pm=J_{1\pm}+J_{2\pm}$):
+\begin{multline*}
+\sqrt{(j\mp m)(j\pm m+1)}\,\cg{j_1}{j_2}{m_1}{m_2}{j}{m\pm1}\\
+=\sqrt{(j_1\mp m_1+1)(j_1\pm m_1)}\,\cg{j_1}{j_2}{m_1\mp1}{m_2}{j}{m}\\
++\sqrt{(j_2\mp m_2+1)(j_2\pm m_2)}\,\cg{j_1}{j_2}{m_1}{m_2\mp1}{j}{m}.
+\end{multline*}
+Esta recursión es \emph{la misma} que satisfacen los elementos de matriz de un tensor esférico: ése es el corazón del teorema de Wigner--Eckart (Zettili, ecs.\ 7.322--7.323).
+\end{enumerate}
+\end{defi}
+
+\paragraph{Fórmulas cerradas más usadas} (todas verificadas):
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{ll}
+\toprule
+$\cg{j}{\tfrac12}{m\mp\frac12}{\pm\frac12}{j+\frac12}{m}=\sqrt{\dfrac{j\pm m+\frac12}{2j+1}}$ &
+$\cg{j}{\tfrac12}{m\mp\frac12}{\pm\frac12}{j-\frac12}{m}=\mp\sqrt{\dfrac{j\mp m+\frac12}{2j+1}}$\\
+$\cg{j}{1}{m}{0}{j+1}{m}=\sqrt{\dfrac{(j-m+1)(j+m+1)}{(2j+1)(j+1)}}$ &
+$\cg{j}{1}{m\mp1}{\pm1}{j+1}{m}=\sqrt{\dfrac{(j\pm m)(j\pm m+1)}{(2j+1)(2j+2)}}$\\
+$\cg{j}{1}{m}{0}{j}{m}=\dfrac{m}{\sqrt{j(j+1)}}$ &
+$\cg{j}{1}{m\mp1}{\pm1}{j}{m}=\mp\sqrt{\dfrac{(j\pm m)(j\mp m+1)}{2j(j+1)}}$\\
+$\cg{j}{1}{m}{0}{j-1}{m}=-\sqrt{\dfrac{(j-m)(j+m)}{j(2j+1)}}$ &
+$\cg{j}{1}{m\mp1}{\pm1}{j-1}{m}=\sqrt{\dfrac{(j\mp m)(j\mp m+1)}{2j(2j+1)}}$\\
+$\cg{j}{2}{m}{0}{j}{m}=\dfrac{3m^2-j(j+1)}{\sqrt{(2j-1)j(j+1)(2j+3)}}$ &
+$\cg{j}{2}{j}{-2}{j}{j-2}=\sqrt{\dfrac{6}{(j+1)(2j+3)}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+En particular $\cg{j}{2}{j}{0}{j}{j}=\sqrt{\dfrac{j(2j-1)}{(j+1)(2j+3)}}$, que \textbf{se anula para $j=0$ y $j=\tfrac12$}.
+
+\begin{ojo}[Errata en Zettili]
+La pista del Ejercicio 7.21 de Zettili escribe $\cg{j}{2}{m}{0}{j}{m}=(-1)^{j-m}[3m^2-j(j+1)]/\sqrt{\cdots}$. El factor $(-1)^{j-m}$ \textbf{sobra}: la fórmula correcta es la de la tabla (así aparece, sin la fase, en la pista del Ejercicio 7.25). Verificado para $j=1,\tfrac32,2,\tfrac52,3$.
+\end{ojo}
+
+\paragraph{Serie de Clebsch--Gordan.} Como $\ket{j_1m_1;j_2m_2}$ rota con $\mathcal{D}^{(j_1)}\otimes\mathcal{D}^{(j_2)}$ y $\ket{jm}$ con $\mathcal{D}^{(j)}$,
+\begin{equation}\label{eq:serieCG}
+\D{j_1}{m_1}{m_1'}(R)\,\D{j_2}{m_2}{m_2'}(R)=\sum_{j,m,m'}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}\cg{j_1}{j_2}{m_1'}{m_2'}{j}{m'}\,\D{j}{m}{m'}(R).
+\end{equation}
+Es la versión ``matricial'' de $j_1\otimes j_2=|j_1-j_2|\oplus\cdots\oplus(j_1+j_2)$ y la usaremos para demostrar el teorema del producto de tensores y la integral de tres armónicos.
+
+\subsection{Armónicos esféricos}
+
+\[
+Y_l^m(\theta,\varphi)=(-1)^m\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,e^{im\varphi}\quad(m\ge0),\qquad Y_l^{-m}=(-1)^m\,Y_l^{m\,*}.
+\]
+(Zettili escribe $Y_{lm}$; es lo mismo). Propiedades: $\int Y_{l'}^{m'*}Y_l^m\,d\Omega=\delta_{ll'}\delta_{mm'}$; paridad $Y_l^m(-\hat n)=(-1)^lY_l^m(\hat n)$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{lll}
+\toprule
+$l$ & en ángulos & en coordenadas cartesianas ($r^lY_l^m$)\\\midrule
+0 & $Y_0^0=\dfrac{1}{\sqrt{4\pi}}$ & \\
+1 & $Y_1^0=\sqrt{\dfrac{3}{4\pi}}\cos\theta$, \ $Y_1^{\pm1}=\mp\sqrt{\dfrac{3}{8\pi}}\sin\theta\,e^{\pm i\varphi}$ & $rY_1^0=\sqrt{\tfrac{3}{4\pi}}\,z$,\ \ $rY_1^{\pm1}=\mp\sqrt{\tfrac{3}{8\pi}}(x\pm iy)$\\
+2 & $Y_2^0=\sqrt{\dfrac{5}{16\pi}}(3\cos^2\theta-1)$ & $r^2Y_2^0=\sqrt{\tfrac{5}{16\pi}}(3z^2-r^2)$\\
+  & $Y_2^{\pm1}=\mp\sqrt{\dfrac{15}{8\pi}}\sin\theta\cos\theta\,e^{\pm i\varphi}$ & $r^2Y_2^{\pm1}=\mp\sqrt{\tfrac{15}{8\pi}}(x\pm iy)z$\\
+  & $Y_2^{\pm2}=\sqrt{\dfrac{15}{32\pi}}\sin^2\theta\,e^{\pm2i\varphi}$ & $r^2Y_2^{\pm2}=\sqrt{\tfrac{15}{32\pi}}(x\pm iy)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Inversiones útiles} (se usan en casi todos los ejercicios; verificadas):
+\begin{align*}
+x&=r\sqrt{\tfrac{2\pi}{3}}\left(Y_1^{-1}-Y_1^{1}\right),\qquad
+y=ir\sqrt{\tfrac{2\pi}{3}}\left(Y_1^{-1}+Y_1^{1}\right),\qquad
+z=r\sqrt{\tfrac{4\pi}{3}}\,Y_1^0,\\
+xz&=r^2\sqrt{\tfrac{2\pi}{15}}\left(Y_2^{-1}-Y_2^{1}\right),\quad
+yz=ir^2\sqrt{\tfrac{2\pi}{15}}\left(Y_2^{-1}+Y_2^{1}\right),\quad
+xy=ir^2\sqrt{\tfrac{2\pi}{15}}\left(Y_2^{-2}-Y_2^{2}\right),\\
+x^2-y^2&=r^2\sqrt{\tfrac{8\pi}{15}}\left(Y_2^{2}+Y_2^{-2}\right),\qquad
+3z^2-r^2=r^2\sqrt{\tfrac{16\pi}{5}}\,Y_2^0,\qquad
+\cos^2\theta=\tfrac13+\tfrac43\sqrt{\tfrac{\pi}{5}}\,Y_2^0 .
+\end{align*}
+
+\paragraph{Relación con las matrices de rotación.} Rotar $\hat z$ hasta $\hat n=(\beta,\alpha)$ y proyectar sobre $\ket{lm}$ da
+\begin{equation}\label{eq:DY}
+\D{l}{m}{0}(\alpha,\beta,\gamma)=\sqrt{\frac{4\pi}{2l+1}}\;Y_l^{m\,*}(\theta=\beta,\varphi=\alpha),\qquad \D{l}{0}{0}(\beta)=P_l(\cos\beta).
+\end{equation}
+(Sakurai Sec.\ 3.6; Zettili ec.\ 7.242.) De aquí sale el \textbf{teorema de adición}:
+\[
+P_l(\cos\gamma)=\frac{4\pi}{2l+1}\sum_{m=-l}^{l}Y_l^{m*}(\theta',\varphi')\,Y_l^m(\theta,\varphi),\qquad \cos\gamma=\hat n\cdot\hat n'.
+\]
+
+\begin{teo}[Producto de dos armónicos e integral de tres (Gaunt)]
+Poniendo $m_1'=m_2'=0$ en la serie CG \eqref{eq:serieCG} y usando \eqref{eq:DY}:
+\begin{equation}\label{eq:YY}
+Y_{l_1}^{m_1}Y_{l_2}^{m_2}=\sum_{l,m}\sqrt{\frac{(2l_1+1)(2l_2+1)}{4\pi(2l+1)}}\;\cg{l_1}{l_2}{0}{0}{l}{0}\,\cg{l_1}{l_2}{m_1}{m_2}{l}{m}\;Y_l^m .
+\end{equation}
+Multiplicando por $Y_l^{m*}$ e integrando (Sakurai ec.\ 3.8.73; Zettili ec.\ 7.244):
+\begin{equation}\label{eq:gaunt}
+\boxed{\int d\Omega\;Y_l^{m*}\,Y_{l_1}^{m_1}\,Y_{l_2}^{m_2}=\sqrt{\frac{(2l_1+1)(2l_2+1)}{4\pi(2l+1)}}\;\cg{l_1}{l_2}{0}{0}{l}{0}\,\cg{l_1}{l_2}{m_1}{m_2}{l}{m}}
+\end{equation}
+Reglas de selección que se leen directamente: $m=m_1+m_2$, triángulo $|l_1-l_2|\le l\le l_1+l_2$, y $l_1+l_2+l$ \textbf{par} (paridad).
+\end{teo}
+
+%======================================================================
+\section{Operadores escalares y vectoriales}
+%======================================================================
+
+\begin{defi}[Definición por rotaciones y por conmutadores]
+Bajo una rotación los operadores se transforman como $A\to\mathcal{D}^\dagger(R)\,A\,\mathcal{D}(R)$.
+\begin{itemize}
+\item \textbf{Escalar:} $\mathcal{D}^\dagger S\mathcal{D}=S$ $\iff$ $[J_i,S]=0$. Ej.: $H$ central, $\vL^2$, $\vL\cdot\vS$, $\vr\cdot\mathbf p$.
+\item \textbf{Vector:} $\mathcal{D}^\dagger(R)\,V_i\,\mathcal{D}(R)=\sum_jR_{ij}V_j$ $\iff$ $[V_i,J_j]=i\hb\,\varepsilon_{ijk}V_k$. Ej.: $\vr,\mathbf p,\vL,\vS,\vJ$, $\boldsymbol\mu$.
+\end{itemize}
+La equivalencia se ve con una rotación infinitesimal $\mathcal{D}=1-i\epsilon\,\hat n\cdot\vJ/\hb$: \ $\mathcal{D}^\dagger V_i\mathcal{D}=V_i+\frac{i\epsilon}{\hb}[\hat n\cdot\vJ,V_i]$, que debe igualar $V_i+\epsilon(\hat n\times\vV)_i$.
+\end{defi}
+
+\paragraph{Componentes esféricas.} Con $V_{\pm1}=\mp(V_x\pm iV_y)/\sqrt2$, $V_0=V_z$, las relaciones de conmutación toman la forma (Zettili ecs.\ 7.298--7.299):
+\[
+[J_z,V_q]=\hb q\,V_q,\qquad [J_\pm,V_q]=\hb\sqrt{(1\mp q)(2\pm q)}\;V_{q\pm1}.
+\]
+Son \emph{exactamente} las relaciones $J_z\ket{1q}=\hb q\ket{1q}$, $J_\pm\ket{1q}=\hb\sqrt{(1\mp q)(2\pm q)}\ket{1,q\pm1}$: \textbf{un vector es un objeto de ``espín 1''}. Productos en componentes esféricas:
+\[
+\mathbf U\cdot\vV=\sum_q(-1)^qU_qV_{-q}=U_0V_0-U_{+1}V_{-1}-U_{-1}V_{+1},\qquad
+V_q^\dagger=(-1)^qV_{-q}\ \ (\text{si } V_i \text{ hermítico}).
+\]
+Además $V_q=\sqrt{4\pi/3}\;|\vV|\,Y_1^q(\hat V)$ cuando $\vV$ es un vector ``ordinario'' como $\vr$: $r_q=\sqrt{4\pi/3}\,r\,Y_1^q(\theta,\varphi)$.
+
+%======================================================================
+\section{Tensores cartesianos y su reducción}
+%======================================================================
+
+Un tensor cartesiano de rango 2, p.\ ej.\ $T_{ij}=U_iV_j$, tiene $3^2=9$ componentes y se transforma como $T_{ij}\to\sum_{kl}R_{ik}R_{jl}T_{kl}$. \textbf{No es irreducible}: se descompone en partes que no se mezclan bajo rotaciones (Sakurai ec.\ 3.11.13; Zettili ecs.\ 7.301--7.304):
+\begin{equation}\label{eq:cart}
+U_iV_j=\underbrace{\frac{\mathbf U\cdot\vV}{3}\,\delta_{ij}}_{\text{1 comp. (escalar)}}
++\underbrace{\frac{U_iV_j-U_jV_i}{2}}_{\text{3 comp. }(\mathbf U\times\vV)}
++\underbrace{\left(\frac{U_iV_j+U_jV_i}{2}-\frac{\mathbf U\cdot\vV}{3}\delta_{ij}\right)}_{\text{5 comp. simétrico sin traza}} .
+\end{equation}
+El conteo $9=1+3+5$ es el mismo que $1\otimes1=0\oplus1\oplus2$. En general, un tensor de rango $k$ contiene siempre una parte irreducible de $2k+1$ componentes (simétrica y sin trazas).
+
+\begin{teo}[Las mismas tres piezas en forma esférica (Sakurai, Prob.\ 3.30)]
+Usando CG con $k_1=k_2=1$, $\T{k}{q}=\sum_{q_1q_2}\cg{1}{1}{q_1}{q_2}{k}{q}U_{q_1}V_{q_2}$:
+\begin{align*}
+\T{0}{0}&=-\frac{\mathbf U\cdot\vV}{\sqrt3},\qquad \T{1}{q}=\frac{i}{\sqrt2}\,(\mathbf U\times\vV)_q,\\
+\T{2}{\pm2}&=U_{\pm1}V_{\pm1}=\tfrac12(U_x\pm iU_y)(V_x\pm iV_y),\\
+\T{2}{\pm1}&=\tfrac{1}{\sqrt2}\left(U_{\pm1}V_0+U_0V_{\pm1}\right)=\mp\tfrac12\big[(U_x\pm iU_y)V_z+U_z(V_x\pm iV_y)\big],\\
+\T{2}{0}&=\tfrac{1}{\sqrt6}\left(U_{+1}V_{-1}+2U_0V_0+U_{-1}V_{+1}\right)=\tfrac{1}{\sqrt6}\left(2U_zV_z-U_xV_x-U_yV_y\right).
+\end{align*}
+Con $\mathbf U=\vV=\vr$: \ $\T{2}{\pm2}=\tfrac12(x\pm iy)^2$, \ $\T{2}{\pm1}=\mp(x\pm iy)z$, \ $\T{2}{0}=\tfrac{1}{\sqrt6}(3z^2-r^2)$, es decir
+\[
+\boxed{\T{2}{q}(\vr,\vr)=\sqrt{\tfrac{8\pi}{15}}\;r^2\,Y_2^q(\theta,\varphi)}
+\]
+\end{teo}
+
+\begin{receta}[Traductor rápido: cuadráticas cartesianas $\to$ rango 2 (con $T_q\equiv\T{2}{q}(\vr,\vr)$)]
+\[
+x^2-y^2=T_2+T_{-2},\quad xy=\frac{T_2-T_{-2}}{2i},\quad xz=\frac{T_{-1}-T_{1}}{2},\quad yz=\frac{i(T_{-1}+T_{1})}{2},\quad 3z^2-r^2=\sqrt6\,T_0 .
+\]
+Y para las diagonales:
+\[
+z^2=\tfrac{r^2}{3}+\tfrac{\sqrt6}{3}T_0,\qquad x^2=\tfrac{r^2}{3}-\tfrac{\sqrt6}{6}T_0+\tfrac12(T_2+T_{-2}),\qquad y^2=\tfrac{r^2}{3}-\tfrac{\sqrt6}{6}T_0-\tfrac12(T_2+T_{-2}).
+\]
+\end{receta}
+
+%======================================================================
+\section{Operadores tensoriales esféricos irreducibles}
+%======================================================================
+
+\begin{defi}[Definición (Sakurai ec.\ 3.11.22; Zettili ec.\ 7.318)]
+Un \textbf{tensor esférico irreducible de rango $k$} es un conjunto de $2k+1$ operadores $\T{k}{q}$, $q=-k,\dots,k$, que bajo rotaciones se transforman como los kets $\ket{kq}$:
+\[
+\mathcal{D}^\dagger(R)\,\T{k}{q}\,\mathcal{D}(R)=\sum_{q'=-k}^{k}\mathcal{D}^{(k)*}_{qq'}(R)\;\T{k}{q'}.
+\]
+Equivalentemente (condiciones de Racah):
+\[
+\boxed{[J_z,\T{k}{q}]=\hb q\,\T{k}{q},\qquad [J_\pm,\T{k}{q}]=\hb\sqrt{(k\mp q)(k\pm q+1)}\;\T{k}{q\pm1}}
+\]
+o, en forma compacta, $[\hat n\cdot\vJ,\T{k}{q}]=\sum_{q'}\T{k}{q'}\mel{kq'}{\hat n\cdot\vJ}{kq}$ (Zettili ec.\ 7.315).
+\end{defi}
+
+\paragraph{Demostración de la equivalencia.} Tomamos $R$ infinitesimal: $\mathcal{D}=1-i\epsilon\,\hat n\cdot\vJ/\hb$. El lado izquierdo es $\T{k}{q}+\frac{i\epsilon}{\hb}[\hat n\cdot\vJ,\T{k}{q}]$. En el lado derecho, $\mathcal{D}^{(k)*}_{qq'}=\delta_{qq'}+\frac{i\epsilon}{\hb}\mel{kq}{\hat n\cdot\vJ}{kq'}^*=\delta_{qq'}+\frac{i\epsilon}{\hb}\mel{kq'}{\hat n\cdot\vJ}{kq}$ (hermiticidad). Igualando los términos de orden $\epsilon$ se obtiene la forma compacta; tomando $\hat n=\hat z$ y $\hat n\cdot\vJ\to J_\pm$ (combinando $x$ e $y$) salen las dos relaciones de Racah. Como las rotaciones finitas se construyen componiendo infinitesimales, la implicación inversa también vale. $\square$
+
+\paragraph{Criterio de Casimir} (Zettili Ej.\ 7.22):
+$\sum_{i=x,y,z}[J_i,[J_i,\T{k}{q}]]=k(k+1)\hb^2\,\T{k}{q}$. Es una prueba rápida del rango de un operador.
+
+\subsection{Cómo se construyen tensores esféricos}
+
+\begin{enumerate}
+\item \textbf{A partir de armónicos esféricos} (Sakurai ec.\ 3.11.16): si $\vV$ es un vector, $\T{k}{q}=Y_k^q(\vV)$ ---el polinomio $r^kY_k^q$ con $\vr\to\vV$--- es un tensor de rango $k$. Ejemplos: $Y_1^q(\vV)=\sqrt{3/4\pi}\,V_q$; \ $Y_2^{\pm2}(\vV)=\sqrt{15/32\pi}\,(V_x\pm iV_y)^2$. Así $r^kY_k^q(\theta,\varphi)$ es un tensor de rango $k$ (funciona como operador multiplicativo).
+\item \textbf{Producto de tensores} (siguiente teorema).
+\item \textbf{Reducción de tensores cartesianos} (Sec.\ anterior).
+\end{enumerate}
+
+\begin{teo}[Teorema del producto (Sakurai ec.\ 3.11.27)]
+Si $X^{(k_1)}_{q_1}$ y $Z^{(k_2)}_{q_2}$ son tensores irreducibles de rangos $k_1$ y $k_2$, entonces
+\[
+\T{k}{q}=\sum_{q_1,q_2}\cg{k_1}{k_2}{q_1}{q_2}{k}{q}\;X^{(k_1)}_{q_1}Z^{(k_2)}_{q_2}
+\]
+es un tensor irreducible de rango $k$, para cada $k=|k_1-k_2|,\dots,k_1+k_2$.
+\end{teo}
+\textit{Demostración.} $\mathcal{D}^\dagger X_{q_1}Z_{q_2}\mathcal{D}=(\mathcal{D}^\dagger X_{q_1}\mathcal{D})(\mathcal{D}^\dagger Z_{q_2}\mathcal{D})=\sum_{q_1'q_2'}\mathcal{D}^{(k_1)*}_{q_1q_1'}\mathcal{D}^{(k_2)*}_{q_2q_2'}X_{q_1'}Z_{q_2'}$. Se usa la serie CG \eqref{eq:serieCG} (conjugada) para $\mathcal{D}^{(k_1)*}\mathcal{D}^{(k_2)*}$, se multiplica por $\cg{k_1}{k_2}{q_1}{q_2}{k}{q}$ y se suma sobre $q_1,q_2$; la ortogonalidad de los CG deja $\sum_{q'}\mathcal{D}^{(k)*}_{qq'}\sum_{q_1'q_2'}\cg{k_1}{k_2}{q_1'}{q_2'}{k}{q'}X_{q_1'}Z_{q_2'}=\sum_{q'}\mathcal{D}^{(k)*}_{qq'}\T{k}{q'}$. $\square$
+
+\textbf{Moraleja:} \emph{los tensores se acoplan exactamente como los momentos angulares}, con los mismos CG. Por eso $U_iV_j$ ($1\otimes1$) contiene rangos $0,1,2$.
+
+\subsection{Otras propiedades}
+\begin{itemize}
+\item \textbf{Hermiticidad:} si las componentes cartesianas son hermíticas, $\big(\T{k}{q}\big)^\dagger=(-1)^q\,\T{k}{-q}$ (como $Y_k^{q*}=(-1)^qY_k^{-q}$).
+\item \textbf{Paridad:} $r^kY_k^q$ tiene paridad $(-1)^k$. Los operadores ``eléctricos'' de rango $k$ ($\vr$, $3z^2-r^2$,\dots) tienen paridad $(-1)^k$; $\vL,\vS,\vJ$ son vectores \emph{axiales} (paridad $+$).
+\item \textbf{Ejemplo con $\vJ$:} $J_z^2=\frac13\vJ^2+\sqrt{\tfrac23}\;\T{2}{0}(\vJ,\vJ)$, con $\T{2}{0}(\vJ,\vJ)=\frac{3J_z^2-\vJ^2}{\sqrt6}$. Útil para rotar $J_z^2$ (Sakurai Prob.\ 3.25 / Zettili Ej.\ 7.19).
+\end{itemize}
+
+%======================================================================
+\section{El teorema de Wigner--Eckart}\label{sec:WE}
+%======================================================================
+
+\begin{teo}[Teorema de Wigner--Eckart]
+Sea $\T{k}{q}$ un tensor esférico irreducible de rango $k$ y $\ket{\alpha jm}$ autoestados de $\vJ^2,J_z$ ($\alpha$: otros números cuánticos). Entonces
+\[
+\boxed{\mel{\alpha' j' m'}{\T{k}{q}}{\alpha j m}=\cg{j}{k}{m}{q}{j'}{m'}\;\frac{\rme{\alpha' j'}{T^{(k)}}{\alpha j}}{\sqrt{2j+1}}}\qquad\text{(Sakurai, ec.\ 3.11.31)}
+\]
+donde el \textbf{elemento de matriz reducido} $\rme{\alpha'j'}{T^{(k)}}{\alpha j}$ \textbf{no depende de} $m,m',q$. (Zettili ec.\ 7.324 omite el $1/\sqrt{2j+1}$; ver Sec.~\ref{sec:conv}.)
+\end{teo}
+
+\paragraph{Lectura física.} El elemento de matriz se factoriza en
+\begin{itemize}
+\item una parte \emph{geométrica} (CG): depende sólo de la orientación ($m,q,m'$) y de los $j$;
+\item una parte \emph{dinámica} (reducido): depende del operador y de los estados ($\alpha,\alpha',j,j'$), no de la orientación.
+\end{itemize}
+En la práctica: \textbf{de los $(2j+1)(2k+1)(2j'+1)$ elementos de matriz posibles, basta calcular UNO no nulo}; todos los demás se obtienen con cocientes de CG.
+
+\subsection{Demostración (dos caminos)}
+
+\textbf{(a) Vía recursión (Sakurai; Zettili ecs.\ 7.319--7.323).} Tomando elementos de matriz de $[J_z,T_q]=\hb qT_q$:
+$(m'-m-q)\mel{j'm'}{T_q}{jm}=0$, así que $m'=m+q$. Tomando elementos de matriz de $[J_\pm,T_q]=\hb\sqrt{(k\mp q)(k\pm q+1)}T_{q\pm1}$ entre $\bra{\alpha'j'm'}$ y $\ket{\alpha jm}$ y usando $J_\pm$ sobre bra y ket:
+\begin{multline*}
+\sqrt{(j'\pm m')(j'\mp m'+1)}\,\mel{j',m'\mp1}{T_q}{jm}\\
+=\sqrt{(j\mp m)(j\pm m+1)}\,\mel{j'm'}{T_q}{j,m\pm1}+\sqrt{(k\mp q)(k\pm q+1)}\,\mel{j'm'}{T_{q\pm1}}{jm}.
+\end{multline*}
+Esta es \emph{la misma} relación lineal homogénea que satisfacen los CG $\cg{j}{k}{m}{q}{j'}{m'}$ (recursión de la Sec.\ 2.2 con $j_1\to j$, $j_2\to k$, $j\to j'$). Un sistema lineal homogéneo que determina todas las incógnitas en función de una sola implica que ambas soluciones son proporcionales, con una constante que sólo puede depender de lo que la recursión no toca: $\alpha,\alpha',j,j',k$. Esa constante es el elemento reducido. $\square$
+
+\textbf{(b) Vía transformación de estados.} $\T{k}{q}\ket{\alpha jm}$ se transforma como $\ket{kq}\otimes\ket{jm}$:
+\[
+\mathcal{D}\,T_q\ket{jm}=(\mathcal{D}T_q\mathcal{D}^\dagger)\,\mathcal{D}\ket{jm}=\sum_{q',m''}\mathcal{D}^{(k)}_{q'q}\,\mathcal{D}^{(j)}_{m''m}\;T_{q'}\ket{jm''}.
+\] Por tanto la combinación $\ket{\tau\tilde j\tilde m}\equiv\sum_{q,m}\cg{j}{k}{m}{q}{\tilde j}{\tilde m}\,\T{k}{q}\ket{\alpha jm}$ se transforma como $\ket{\tilde j\tilde m}$, e invirtiendo con ortogonalidad, $\T{k}{q}\ket{\alpha jm}=\sum_{\tilde j\tilde m}\cg{j}{k}{m}{q}{\tilde j}{\tilde m}\ket{\tau\tilde j\tilde m}$. Proyectando sobre $\bra{\alpha'j'm'}$: $\braket{\alpha'j'm'}{\tau\tilde j\tilde m}\propto\delta_{j'\tilde j}\delta_{m'\tilde m}$, con una constante independiente de $m'$ (dos multipletos irreducibles sólo se ``solapan'' de forma proporcional a la identidad ---lema de Schur---; explícitamente, aplicando $J_\pm$ se ve que el solapamiento no cambia con $m'$). Queda $\mel{\alpha'j'm'}{T_q}{\alpha jm}=\cg{j}{k}{m}{q}{j'}{m'}\times(\text{cte.})$. $\square$
+
+\subsection{Consecuencias inmediatas: reglas de selección}
+
+\begin{teo}[Reglas de selección para $\mel{\alpha'j'm'}{\T{k}{q}}{\alpha jm}$]
+\begin{enumerate}
+\item $m'=m+q$ \quad (Sakurai ec.\ 3.11.28).
+\item $|j-k|\le j'\le j+k$ \quad (triángulo).
+\item Si además $\T{k}{q}$ tiene paridad $\pi_T$ y los estados paridad definida: $\pi'\,\pi_T\,\pi=+1$. Para estados orbitales $\ket{nlm}$ y $T\sim r^kY_k$: $l+k+l'$ par.
+\end{enumerate}
+\end{teo}
+
+\paragraph{Casos particulares.}
+\begin{itemize}
+\item \textbf{Escalar} ($k=0$): $\mel{\alpha'j'm'}{S}{\alpha jm}=\delta_{jj'}\delta_{mm'}\,\frac{\rme{\alpha'j}{S}{\alpha j}}{\sqrt{2j+1}}$. Un escalar no cambia $j$ ni $m$ y su valor esperado no depende de $m$ (Zettili ec.\ 7.325).
+\item \textbf{Vector} ($k=1$): $\Delta j=0,\pm1$ (pero $0\not\to0$), $\Delta m=0,\pm1$. Una partícula de $j=0$ no puede tener momento dipolar: $\cg{0}{1}{0}{q}{0}{0}=0$.
+\item \textbf{Rango 2} (cuadrupolo): $\Delta j=0,\pm1,\pm2$, con $j+j'\ge2$. Un estado de $j=0$ o $j=\tfrac12$ \textbf{no tiene momento cuadrupolar}: $\cg{\frac12}{2}{m}{q}{\frac12}{m'}=0$ (Zettili, p.\ 432).
+\item En general, un estado $\ket{jm}$ puede tener valor esperado no nulo de $\T{k}{0}$ sólo si $k\le 2j$.
+\end{itemize}
+
+\subsection{Elementos reducidos que conviene saber de memoria}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{lcc}
+\toprule
+Operador & Sakurai: $\rme{j'}{T}{j}_{\rm S}$ & Zettili: $\rme{j'}{T}{j}_{\rm Z}$\\\midrule
+$\vJ$ ($j'=j$) & $\hb\sqrt{j(j+1)(2j+1)}$ & $\hb\sqrt{j(j+1)}$\\
+$Y_k$ (entre $l$ y $l'$) & $(2l+1)\sqrt{\dfrac{2k+1}{4\pi(2l'+1)}}\,\cg{l}{k}{0}{0}{l'}{0}$ & $\sqrt{\dfrac{(2l+1)(2k+1)}{4\pi(2l'+1)}}\,\cg{l}{k}{0}{0}{l'}{0}$\\
+$r_q=\sqrt{\frac{4\pi}{3}}rY_1^q$ & $\displaystyle\frac{2l+1}{\sqrt{2l'+1}}\cg{l}{1}{0}{0}{l'}{0}\,I_{n'l',nl}$ & $\displaystyle\sqrt{\frac{2l+1}{2l'+1}}\cg{l}{1}{0}{0}{l'}{0}\,I_{n'l',nl}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+con $I_{n'l',nl}=\int_0^\infty r^3R^*_{n'l'}R_{nl}\,dr$. Obtención del reducido de $\vJ$ (Zettili ec.\ 7.329):
+\[
+\mel{jm}{J_0}{jm}=\hb m=\cg{j}{1}{m}{0}{j}{m}\frac{\rme{j}{J}{j}}{\sqrt{2j+1}},\qquad \cg{j}{1}{m}{0}{j}{m}=\frac{m}{\sqrt{j(j+1)}} .
+\]
+
+\begin{receta}[Cómo obtener un elemento reducido]
+\begin{enumerate}
+\item Elegir el elemento de matriz \textbf{más fácil} no nulo: normalmente $q=0$ y $m=m'=0$ (orbital) o $m=m'=j$ (estado ``estirado'').
+\item Calcularlo directamente (integral de $Y$'s, álgebra de $J_\pm$, fórmula conocida).
+\item Dividir por el CG correspondiente (y multiplicar por $\sqrt{2j+1}$ si usas Sakurai).
+\item \textbf{Chequeo:} calcular un segundo elemento de dos maneras (directa y con WE).
+\end{enumerate}
+\end{receta}
+
+%======================================================================
+\section{El teorema de proyección}\label{sec:proy}
+%======================================================================
+
+\begin{teo}[Teorema de proyección (Sakurai Sec.\ 3.11; Zettili ec.\ 7.335)]
+Para un operador vectorial $\vV$ y elementos de matriz \textbf{diagonales en $j$}:
+\[
+\boxed{\mel{\alpha' jm'}{V_q}{\alpha jm}=\frac{\mel{\alpha'jm}{\vJ\cdot\vV}{\alpha jm}}{\hb^2\,j(j+1)}\;\mel{jm'}{J_q}{jm}}
+\]
+(el numerador no depende de $m$). Dentro de un multipleto de $j$ fijo, \textbf{todo vector actúa como su proyección sobre $\vJ$}:
+$\vV\;\doteq\;\dfrac{\langle\vJ\cdot\vV\rangle}{\hb^2j(j+1)}\,\vJ$.
+\end{teo}
+
+\paragraph{Demostración.} Escribimos $\vJ\cdot\vV=J_0V_0-J_{+1}V_{-1}-J_{-1}V_{+1}=J_zV_0+\frac{1}{\sqrt2}J_+V_{-1}-\frac{1}{\sqrt2}J_-V_{+1}$. Haciendo actuar $J_z,J_\pm$ hacia la izquierda sobre $\bra{\alpha'jm}$:
+\begin{multline*}
+\mel{\alpha'jm}{\vJ\cdot\vV}{\alpha jm}=m\hb\,\mel{\alpha'jm}{V_0}{\alpha jm}+\tfrac{\hb}{\sqrt2}\sqrt{(j+m)(j-m+1)}\,\mel{\alpha'j,m-1}{V_{-1}}{\alpha jm}\\
+-\tfrac{\hb}{\sqrt2}\sqrt{(j-m)(j+m+1)}\,\mel{\alpha'j,m+1}{V_{+1}}{\alpha jm}.
+\end{multline*}
+Por Wigner--Eckart los tres términos son (números que dependen de $j,m$)$\times\rme{\alpha'j}{V}{\alpha j}$, luego
+$\mel{\alpha'jm}{\vJ\cdot\vV}{\alpha jm}=c_j\,\rme{\alpha'j}{V}{\alpha j}$; como $\vJ\cdot\vV$ es escalar, $c_j$ no depende de $m$. \emph{La misma} cuenta con $\vV\to\vJ$ da $\mel{jm}{\vJ^2}{jm}=\hb^2j(j+1)=c_j\rme{j}{J}{j}$ con el \emph{mismo} $c_j$. Por otro lado, WE da $\mel{\alpha'jm'}{V_q}{\alpha jm}/\mel{jm'}{J_q}{jm}=\rme{\alpha'j}{V}{\alpha j}/\rme{j}{J}{j}$. Combinando las tres igualdades se obtiene el teorema. $\square$
+
+\paragraph{Aplicaciones clásicas.}
+\begin{itemize}
+\item \textbf{$\langle S_z\rangle$ en un estado acoplado} $\ket{l s j m}$ (Zettili ec.\ 7.337): con $\vJ\cdot\vS=\frac12(\vJ^2+\vS^2-\vL^2)$,
+\[
+\mel{lsjm}{S_z}{lsjm}=\hb m\,\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)} .
+\]
+Ej.: $l=1,s=\tfrac12,j=\tfrac32,m=\tfrac12$: $\langle S_z\rangle=\hb\cdot\tfrac12\cdot\tfrac{15/4+3/4-2}{15/2}=\hb/6$. Directo: $\ket{\tfrac32\tfrac12}=\sqrt{\tfrac23}\ket{0,\uparrow}+\sqrt{\tfrac13}\ket{1,\downarrow}$ da $\tfrac23\cdot\tfrac{\hb}{2}-\tfrac13\cdot\tfrac{\hb}{2}=\tfrac{\hb}{6}$ \checkmark.
+\item \textbf{Factor de Landé} (efecto Zeeman débil, Zettili ecs.\ 9.104--9.107): $\boldsymbol\mu=-\frac{\mu_B}{\hb}(\vL+2\vS)=-\frac{\mu_B}{\hb}(\vJ+\vS)$, así
+\[
+\Delta E=\mu_BB\,g_j\,m_j,\qquad g_j=1+\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)} .
+\]
+$^2P_{3/2}$: $g=4/3$; \ $^2P_{1/2}$: $g=2/3$; \ $^2D_{3/2}$: $g=4/5$; \ $^2D_{5/2}$: $g=6/5$.
+\end{itemize}
+
+\begin{ojo}[Límites del teorema de proyección]
+Sólo vale para \textbf{$j'=j$} (mismo multipleto). Para $j'\neq j$ ($\vJ$ no conecta multipletos distintos) hay que usar Wigner--Eckart con el elemento reducido propio. Tampoco sirve para tensores de rango $\neq1$ (aunque existe la versión análoga para rango 2: dentro de un multipleto, todo tensor de rango 2 es proporcional a $\T{2}{q}(\vJ,\vJ)$; esto justifica el Hamiltoniano cuadrupolar del Prob.\ 3.33 de Sakurai).
+\end{ojo}
+
+%======================================================================
+\section{La conexión CG $\leftrightarrow$ armónicos esféricos $\leftrightarrow$ Wigner--Eckart}\label{sec:conexion}
+%======================================================================
+
+La integral de Gaunt \eqref{eq:gaunt} \emph{es} el teorema de Wigner--Eckart para el tensor $Y_k^q$:
+\[
+\mel{l'm'}{Y_k^q}{lm}=\int d\Omega\,Y_{l'}^{m'*}Y_k^qY_l^m
+=\underbrace{\cg{l}{k}{m}{q}{l'}{m'}}_{\text{geometría}}\;\underbrace{\sqrt{\frac{(2l+1)(2k+1)}{4\pi(2l'+1)}}\cg{l}{k}{0}{0}{l'}{0}}_{\rme{l'}{Y_k}{l}_{\rm Z}}
+\]
+(Zettili ecs.\ 7.401--7.404).
+Observa cómo aparecen \textbf{dos} CG: el de WE (con $m$'s) y uno con todos los $m=0$, que contiene la regla de paridad.
+
+\begin{teo}[Dipolo eléctrico: elementos angulares (Zettili ecs.\ 7.409--7.414)]
+Con $r_q=\sqrt{4\pi/3}\,rY_1^q$ y $\mel{n'l'm'}{r_q}{nlm}=\sqrt{4\pi/3}\,I_{n'l',nl}\mel{l'm'}{Y_1^q}{lm}$, los únicos no nulos son $l'=l\pm1$, $m'=m+q$:
+\begin{align*}
+\mel{l+1,m+1}{Y_1^1}{lm}&=\sqrt{\tfrac{3(l+m+1)(l+m+2)}{8\pi(2l+1)(2l+3)}}, &
+\mel{l-1,m+1}{Y_1^1}{lm}&=-\sqrt{\tfrac{3(l-m)(l-m-1)}{8\pi(2l-1)(2l+1)}},\\
+\mel{l+1,m}{Y_1^0}{lm}&=\sqrt{\tfrac{3[(l+1)^2-m^2]}{4\pi(2l+1)(2l+3)}}, &
+\mel{l-1,m}{Y_1^0}{lm}&=\sqrt{\tfrac{3(l^2-m^2)}{4\pi(2l-1)(2l+1)}},\\
+\mel{l+1,m-1}{Y_1^{-1}}{lm}&=\sqrt{\tfrac{3(l-m+1)(l-m+2)}{8\pi(2l+1)(2l+3)}}, &
+\mel{l-1,m-1}{Y_1^{-1}}{lm}&=-\sqrt{\tfrac{3(l+m)(l+m-1)}{8\pi(2l-1)(2l+1)}}.
+\end{align*}
+Reglas dipolares: $\Delta l=\pm1$, $\Delta m=0,\pm1$ (Zettili ecs.\ 10.129--10.130).
+\end{teo}
+
+\paragraph{Elementos diagonales de $Y_2^0$ y $Y_2^{\pm2}$} (útiles para perturbaciones cuadrupolares; Zettili ecs.\ 9.384--9.385):
+\begin{gather*}
+\mel{lm}{Y_2^0}{lm}=\sqrt{\frac{5}{4\pi}}\;\frac{l(l+1)-3m^2}{(2l-1)(2l+3)},\\
+\mel{l,m+2}{Y_2^{2}}{lm}=-\sqrt{\frac{15}{8\pi}}\;\frac{\sqrt{(l-m-1)(l-m)(l+m+1)(l+m+2)}}{(2l-1)(2l+3)}.
+\end{gather*}
+Por ejemplo, para $l=1$: $\mel{1,\pm1}{Y_2^0}{1,\pm1}=-\frac{1}{2\sqrt{5\pi}}$, $\mel{1,0}{Y_2^0}{1,0}=\frac{1}{\sqrt{5\pi}}$, $\mel{1,1}{Y_2^2}{1,-1}=-\sqrt{\frac{3}{10\pi}}$.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm and 1.6cm, every node/.style={font=\small}, box/.style={draw,rounded corners,fill=NavyBlue!6,align=center,minimum width=3.1cm,minimum height=0.9cm}]
+\node[box] (rot) {Rotaciones\\$\mathcal{D}^{(j)}(R)$};
+\node[box,right=of rot] (cg) {Clebsch--Gordan\\serie CG};
+\node[box,right=of cg] (Y) {Armónicos\\$Y_l^m\propto\mathcal{D}^{(l)*}_{m0}$};
+\node[box,below=of cg] (T) {Tensor esférico $\T{k}{q}$\\se transforma como $\ket{kq}$};
+\node[box,below=of T,fill=ForestGreen!8] (WE) {Wigner--Eckart\\$\langle j'm'|T_q|jm\rangle=\text{CG}\times\text{reducido}$};
+\node[box,left=of WE,fill=ForestGreen!8] (P) {Proyección\\($k=1$, $j'=j$)};
+\node[box,fill=ForestGreen!8] (G) at (Y |- WE) {Gaunt: $\int Y^*YY$\\= WE para $Y_k$};
+\draw[-{Stealth}] (rot) -- (cg);
+\draw[-{Stealth}] (rot) -- (T);
+\draw[-{Stealth}] (cg) -- (Y);
+\draw[-{Stealth}] (cg) -- (T);
+\draw[-{Stealth}] (T) -- (WE);
+\draw[-{Stealth}] (WE) -- (P);
+\draw[-{Stealth}] (WE) -- (G);
+\draw[-{Stealth}] (Y) -- (G);
+\end{tikzpicture}
+\end{center}
+
+%======================================================================
+\section{Reglas y estrategias para resolver problemas}\label{sec:reglas}
+%======================================================================
+
+\begin{receta}[Algoritmo general (\,``los 7 pasos''\,)]
+\begin{enumerate}[label=\textbf{Paso \arabic*.},leftmargin=4.2em]
+\item \textbf{Identificar los estados.} ¿Qué es $j$ (o $l$), qué es $m$? ¿Son estados acoplados $\ket{lsjm}$ o desacoplados $\ket{l m_l; s m_s}$? ¿Tienen paridad definida?
+\item \textbf{Identificar el rango del operador.} Reescribir el operador en \emph{componentes esféricas}: $V_{\pm1},V_0$ para vectores; para funciones de $\theta,\varphi$ o polinomios en $x,y,z$, expandir en $Y_k^q$ (tablas de la Sec.~2.3 y del recuadro de la Sec.~4). Un polinomio homogéneo de grado $n$ contiene rangos $n,n-2,n-4,\dots$ (p.\ ej.\ $x^2=\tfrac{r^2}{3}+\text{rango 2}$).
+\item \textbf{Aplicar las reglas de selección} \emph{antes} de calcular: $m'=m+q$, triángulo $|j-k|\le j'\le j+k$, paridad. Esto anula la mayoría de los elementos y ahorra tiempo.
+\item \textbf{Calcular UN elemento de matriz} (el más simple, ver receta de la Sec.~\ref{sec:WE}) y extraer el elemento reducido. Si el problema da una cantidad física (momento cuadrupolar $Q$, momento magnético $\mu$, un elemento de matriz conocido), \textbf{usar ésa como ``reducido''} y trabajar con cocientes.
+\item \textbf{Generar el resto con cocientes de CG:}
+\[
+\frac{\mel{j'm_1'}{\T{k}{q_1}}{jm_1}}{\mel{j'm_2'}{\T{k}{q_2}}{jm_2}}=\frac{\cg{j}{k}{m_1}{q_1}{j'}{m_1'}}{\cg{j}{k}{m_2}{q_2}{j'}{m_2'}}\qquad(\text{independiente de convención}).
+\]
+\item \textbf{Si es un vector y $j'=j$}, considerar el teorema de proyección (suele ser más rápido: sólo necesitas $\langle\vJ\cdot\vV\rangle$).
+\item \textbf{Verificar}: signos de Condon--Shortley, normalización (suma de probabilidades $=1$), hermiticidad ($\mel{a}{T_q}{b}^*=(-1)^q\mel{b}{T_{-q}}{a}$ si $T$ es hermítico), casos límite ($j=0$, $j=\tfrac12$).
+\end{enumerate}
+\end{receta}
+
+\subsection{Qué herramienta usar según el tipo de problema}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright}p{6.2cm}>{\raggedright\arraybackslash}p{8.6cm}}
+\toprule
+\textbf{Si el problema pide\dots} & \textbf{Herramienta}\\\midrule
+``¿Es nulo este elemento de matriz?'' & Reglas de selección ($m$, triángulo, paridad). No calcular nada.\\
+``Relacione tantos elementos de matriz como pueda'' & WE: todos $\propto$ CG; cocientes de CG.\\
+Integral $\int Y^*YY\,d\Omega$ o $\langle l'm'|f(\theta,\varphi)|lm\rangle$ & Expandir $f$ en $Y_k^q$ + Gaunt \eqref{eq:gaunt}.\\
+``Calcule el elemento reducido'' & Calcular el elemento más simple ($q=0$, $m=0$ o $m=j$) y dividir por el CG.\\
+Valor esperado de un vector en $\ket{lsjm}$ ($\langle S_z\rangle$, $\langle\mu_z\rangle$, Zeeman débil) & Teorema de proyección.\\
+Momento cuadrupolar, $\langle x^2-y^2\rangle$, etc.\ en función de $Q$ & Rango 2 + WE con $Q=e\mel{jj}{3z^2-r^2}{jj}$ como referencia.\\
+Perturbación degenerada con $V\propto Y_k^q$ & WE: $V$ sólo conecta $m'=m+q$ $\Rightarrow$ matriz por bloques; diagonales vía $\mel{lm}{Y_k^0}{lm}$.\\
+Rotar un operador o un estado ($\sum_m m^2|d_{m'm}|^2$, probabilidades tras rotar) & Descomponer en tensores; $\mathcal{D}^\dagger T_q\mathcal{D}=\sum\mathcal{D}^{(k)*}_{qq'}T_{q'}$; $\mathcal{D}^{(l)}_{m0}\propto Y_l^{m*}$.\\
+Construir un tensor a partir de dos & Teorema del producto con CG.\\
+Probar que algo es tensor de rango $k$ & Conmutadores de Racah o criterio de Casimir.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Consideraciones y trucos}
+\begin{enumerate}
+\item \textbf{Orden de los argumentos del CG.} En WE el CG es $\cg{j}{k}{m}{q}{j'}{m'}$: primero el \emph{ket} ($j,m$), luego el operador ($k,q$), y el resultado es el \emph{bra} ($j'm'$). Si usas tablas con el orden $k\otimes j$, aplica $\cg{k}{j}{q}{m}{j'}{m'}=(-1)^{j+k-j'}\cg{j}{k}{m}{q}{j'}{m'}$.
+\item \textbf{Valor esperado vs.\ transición.} Para valores esperados ($j'=j$, $m'=m$) sólo contribuye $q=0$: $\langle T^{(k)}_0\rangle\propto\cg{j}{k}{m}{0}{j}{m}$. Para $k=1$: $\propto m$; para $k=2$: $\propto 3m^2-j(j+1)$.
+\item \textbf{El ``momento'' de un estado se define en $m=j$.} Momento cuadrupolar: $Q=e\mel{jj}{3z^2-r^2}{jj}$; momento magnético: $\mu=\mel{jj}{\mu_z}{jj}$. Con WE se obtiene cualquier otro $m$:
+\[
+e\mel{jm}{3z^2-r^2}{jm}=Q\,\frac{3m^2-j(j+1)}{j(2j-1)} .
+\]
+\item \textbf{Paridad + WE.} Operadores impares ($\vr,\mathbf p$) no tienen valor esperado en estados de paridad definida; por eso el efecto Stark lineal requiere degeneración entre paridades opuestas (hidrógeno $n=2$).
+\item \textbf{Operadores escalares.} $\vL\cdot\vS$, $\vr\cdot\mathbf p$, $H$ central: diagonales en $j$ y $m$, independientes de $m$. No hace falta calcular $2j+1$ elementos.
+\item \textbf{Base acoplada vs.\ desacoplada.} WE se aplica con el momento angular \emph{respecto del cual} $T$ es tensor. Por ejemplo $Y_k^q(\theta,\varphi)$ es tensor respecto de $\vL$ (y de $\vJ$, porque conmuta con $\vS$). En $\ket{lsjm}$ se puede usar directamente con $j$; o bien descomponer $\ket{lsjm}$ con CG y usar WE en $l$.
+\item \textbf{Tensores hermíticos y $\mel{j'm'}{T}{jm}$ reales.} Para operadores como $3z^2-r^2$ o $z$, los elementos de matriz entre estados con $Y_l^m$ estándar son reales. Una fase compleja inesperada suele indicar un error de signo en $V_{\pm1}$ o en $Y_l^{\pm1}$.
+\item \textbf{Chequeo de normalización para rotaciones:} $\sum_{m}|\dd{j}{mm'}(\beta)|^2=1$.
+\end{enumerate}
+
+\begin{ojo}[Errores frecuentes]
+\begin{itemize}
+\item Olvidar el signo menos de $V_{+1}=-(V_x+iV_y)/\sqrt2$ o de $Y_1^{1}$, $Y_2^{1}$.
+\item Mezclar convenciones: usar el reducido de Zettili en la fórmula de Sakurai (o viceversa). Un factor $\sqrt{2j+1}$ de diferencia.
+\item Escribir el CG como $\cg{k}{j}{q}{m}{j'}{m'}$ sin la fase $(-1)^{j+k-j'}$.
+\item Usar el teorema de proyección entre multipletos distintos ($j'\neq j$).
+\item Creer que $\mel{lm}{\cos^2\theta}{lm}$ requiere integrar: $\cos^2\theta=\frac13+\frac43\sqrt{\frac\pi5}Y_2^0$ y listo.
+\item Calcular un elemento que ya es cero por paridad (p.\ ej.\ $\mel{l'}{Y_k}{l}$ con $l+k+l'$ impar).
+\item En perturbación degenerada, diagonalizar sin haber ordenado la base por bloques de $m$ conectados ($\Delta m=q$).
+\end{itemize}
+\end{ojo}
+
+%======================================================================
+\section{Ejercicios resueltos de Zettili}\label{sec:ejz}
+%======================================================================
+\emph{Convención de esta sección: la de Zettili, $\mel{j'm'}{\T{k}{q}}{jm}=\cg{j}{k}{m}{q}{j'}{m'}\rme{j'}{T^{(k)}}{j}$ (sin $\sqrt{2j+1}$).}
+
+%----------------------------------------------------------------------
+\ejercicio{Elemento reducido de $Y_1$ entre $l=1$ y $l=2$}{Zettili, Problema resuelto 7.7 (p.\ 442)}
+\begin{enun}
+(a) Calcule $\mel{2,0}{Y_{10}}{1,0}$. \ (b) Use el resultado y el teorema de Wigner--Eckart para obtener $\rme{2}{Y_1}{1}$.
+\end{enun}
+\sol
+\textbf{(a)} Con $Y_{20}=\sqrt{\frac{5}{16\pi}}(3\cos^2\theta-1)$ y $Y_{10}=\sqrt{\frac{3}{4\pi}}\cos\theta$ (reales):
+\[
+\begin{aligned}
+\mel{2,0}{Y_{10}}{1,0}&=\int Y_{20}Y_{10}Y_{10}\,d\Omega=\sqrt{\frac{5}{16\pi}}\,\frac{3}{4\pi}\,2\pi\int_{-1}^{1}x^2(3x^2-1)\,dx\\
+&=\frac32\sqrt{\frac{5}{16\pi}}\left(\frac65-\frac23\right)=\frac32\cdot\frac{\sqrt5}{4\sqrt\pi}\cdot\frac{8}{15}=\frac{1}{\sqrt{5\pi}} .
+\end{aligned}
+\]
+\textbf{(b)} WE con $j=1,k=1,j'=2$, $m=q=m'=0$: $\mel{2,0}{Y_{10}}{1,0}=\cg{1}{1}{0}{0}{2}{0}\rme{2}{Y_1}{1}$. De la tabla, $\cg{1}{1}{0}{0}{2}{0}=\sqrt{2/3}$. Así
+\[
+\rme{2}{Y_1}{1}=\frac{1/\sqrt{5\pi}}{\sqrt{2/3}}=\sqrt{\frac{3}{10\pi}} .
+\]
+\textbf{Chequeo con la fórmula general:} $\rme{l'}{Y_k}{l}=\sqrt{\frac{(2l+1)(2k+1)}{4\pi(2l'+1)}}\cg{l}{k}{0}{0}{l'}{0}=\sqrt{\frac{9}{20\pi}}\sqrt{\frac23}=\sqrt{\frac{3}{10\pi}}$ \checkmark.
+\clave{el elemento más fácil de calcular es el de todos los $m=0$ (integrandos reales, sin $\varphi$). Con él se obtiene el reducido, y con éste \emph{cualquier} $\mel{2,m'}{Y_{1q}}{1,m}$.}
+
+%----------------------------------------------------------------------
+\ejercicio{Reducido general de $Y_k$ y transiciones dipolares}{Zettili, Problema resuelto 7.8 (pp.\ 443--445)}
+\begin{enun}
+(a) Encuentre los elementos de matriz reducidos asociados a $Y_{kq}(\theta,\varphi)$. \ (b) Calcule las transiciones dipolares $\mel{n'l'm'}{\vr}{nlm}$.
+\end{enun}
+\sol
+\textbf{(a)} Por un lado WE: $\mel{l'm'}{Y_{kq}}{lm}=\cg{l}{k}{m}{q}{l'}{m'}\rme{l'}{Y_k}{l}$. Por otro, la integral de tres armónicos \eqref{eq:gaunt} (con $l_1=l$, $l_2=k$):
+\[
+\mel{l'm'}{Y_{kq}}{lm}=\sqrt{\frac{(2l+1)(2k+1)}{4\pi(2l'+1)}}\cg{l}{k}{0}{0}{l'}{0}\cg{l}{k}{m}{q}{l'}{m'} .
+\]
+Comparando (el CG con $m$'s es idéntico),
+\[
+\boxed{\rme{l'}{Y_k}{l}=\sqrt{\frac{(2l+1)(2k+1)}{4\pi(2l'+1)}}\;\cg{l}{k}{0}{0}{l'}{0}}
+\]
+\textbf{(b)} Escribimos $\vr$ en componentes esféricas: $r_{\pm1}=\mp\frac{x\pm iy}{\sqrt2}=\mp\frac{r}{\sqrt2}\sin\theta\,e^{\pm i\varphi}$, $r_0=z$, es decir $r_q=\sqrt{\frac{4\pi}{3}}\,r\,Y_{1q}$. Separando radial y angular:
+\[
+\begin{aligned}
+\mel{n'l'm'}{r_q}{nlm}&=\sqrt{\frac{4\pi}{3}}\underbrace{\int_0^\infty r^3R_{n'l'}^*R_{nl}\,dr}_{I_{n'l',nl}}\;\mel{l'm'}{Y_{1q}}{lm}\\
+&=I_{n'l',nl}\sqrt{\frac{2l+1}{2l'+1}}\cg{l}{1}{0}{0}{l'}{0}\cg{l}{1}{m}{q}{l'}{m'} .
+\end{aligned}
+\]
+\begin{itemize}
+\item $\cg{l}{1}{m}{q}{l'}{m'}\neq0$ exige $m'=m+q$ ($\Delta m=0,\pm1$) y $l'\in\{l-1,l,l+1\}$.
+\item $\cg{l}{1}{0}{0}{l'}{0}\neq0$ exige $l+1+l'$ par $\Rightarrow$ se elimina $l'=l$: \textbf{$\Delta l=\pm1$} (paridad).
+\end{itemize}
+Ejemplo de uso de la tabla de CG (caso $l'=l+1$, $q=0$):
+\[
+\mel{l+1,m}{Y_{10}}{lm}=\sqrt{\tfrac{3(2l+1)}{4\pi(2l+3)}}\underbrace{\sqrt{\tfrac{l+1}{2l+1}}}_{\cg{l}{1}{0}{0}{l+1}{0}}\underbrace{\sqrt{\tfrac{(l+1)^2-m^2}{(2l+1)(l+1)}}}_{\cg{l}{1}{m}{0}{l+1}{m}}=\sqrt{\frac{3[(l+1)^2-m^2]}{4\pi(2l+1)(2l+3)}},
+\]
+que es la ec.\ 7.411 de Zettili. Las demás (tabla de la Sec.~\ref{sec:conexion}) salen igual.
+
+%----------------------------------------------------------------------
+\ejercicio{El tensor $A=\cos\theta\sin\theta\cos\varphi$ en $l=1$}{Zettili, Ejercicio 7.17 (p.\ 452)}
+\begin{enun}
+Considere $A(\theta,\varphi)=\cos\theta\sin\theta\cos\varphi$. (a) Calcule todos los $A_{m'm}=\mel{l,m'}{A}{l,m}$ para $l=1$. (b) Exprese $A$ en términos de $Y_{2m}$. (c) Recalcule los $A_{m'm}$ con Wigner--Eckart y compare.
+\end{enun}
+\sol
+\textbf{(a) Cálculo directo.} El factor azimutal es $\int_0^{2\pi}e^{-im'\varphi}\cos\varphi\,e^{im\varphi}d\varphi=\pi(\delta_{m',m+1}+\delta_{m',m-1})$: sólo sobreviven $m'-m=\pm1$. Por ejemplo, con $Y_{10}=\sqrt{\frac{3}{4\pi}}\cos\theta$ y $Y_{11}=-\sqrt{\frac{3}{8\pi}}\sin\theta e^{i\varphi}$:
+\[
+A_{01}=\int Y_{10}^*\,A\,Y_{11}\,d\Omega=-\frac{3}{4\sqrt2\,\pi}\underbrace{\int_0^\pi\cos^2\theta\sin^3\theta\,d\theta}_{4/15}\;\underbrace{\int_0^{2\pi}\cos\varphi\,e^{i\varphi}d\varphi}_{\pi}=-\frac{1}{5\sqrt2}=-\frac{\sqrt2}{10}.
+\]
+Análogamente (o por hermiticidad y simetría) se obtiene la matriz completa (filas $m'=1,0,-1$; columnas $m=1,0,-1$):
+\[
+A=\frac{\sqrt2}{10}\begin{pmatrix}0&-1&0\\-1&0&1\\0&1&0\end{pmatrix}.
+\]
+\textbf{(b)} Como $Y_{2,\pm1}=\mp\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,e^{\pm i\varphi}$, se tiene $Y_{2,-1}-Y_{21}=\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,(2\cos\varphi)$, luego
+\[
+A=\sqrt{\frac{2\pi}{15}}\left(Y_{2,-1}-Y_{21}\right)\qquad(\text{$A$ es $xz/r^2$: una combinación de componentes $q=\pm1$ de rango 2}).
+\]
+\textbf{(c) Con WE.} Reducido: $\rme{1}{Y_2}{1}=\sqrt{\frac{3\cdot5}{4\pi\cdot3}}\cg{1}{2}{0}{0}{1}{0}=\sqrt{\frac{5}{4\pi}}\left(-\sqrt{\frac25}\right)=-\frac{1}{\sqrt{2\pi}}$. Entonces
+\begin{align*}
+A_{m'm}&=\sqrt{\tfrac{2\pi}{15}}\left[\cg{1}{2}{m}{-1}{1}{m'}-\cg{1}{2}{m}{1}{1}{m'}\right]\left(-\tfrac{1}{\sqrt{2\pi}}\right)\\
+&=-\frac{1}{\sqrt{15}}\left[\cg{1}{2}{m}{-1}{1}{m'}-\cg{1}{2}{m}{1}{1}{m'}\right].
+\end{align*}
+Con $\cg{1}{2}{1}{-1}{1}{0}=\sqrt{\frac{3}{10}}$, $\cg{1}{2}{0}{1}{1}{1}=-\sqrt{\frac{3}{10}}$, $\cg{1}{2}{0}{-1}{1}{-1}=-\sqrt{\frac3{10}}$, $\cg{1}{2}{-1}{1}{1}{0}=\sqrt{\frac{3}{10}}$:
+\begin{align*}
+A_{01}&=-\tfrac{1}{\sqrt{15}}\sqrt{\tfrac{3}{10}}=-\tfrac{\sqrt2}{10}, &
+A_{10}&=+\tfrac{1}{\sqrt{15}}\left(-\sqrt{\tfrac{3}{10}}\right)=-\tfrac{\sqrt2}{10},\\
+A_{-1,0}&=-\tfrac{1}{\sqrt{15}}\left(-\sqrt{\tfrac{3}{10}}\right)=\tfrac{\sqrt2}{10}, &
+A_{0,-1}&=+\tfrac{1}{\sqrt{15}}\sqrt{\tfrac{3}{10}}=\tfrac{\sqrt2}{10},
+\end{align*}
+y los demás son cero por $m'\neq m\pm1$. Coincide con (a). \checkmark
+\clave{la regla $m'=m+q$ con $q=\pm1$ explica de inmediato por qué la matriz sólo tiene elementos en las ``subdiagonales''.}
+
+%----------------------------------------------------------------------
+\ejercicio{$xz/r^2$ y $(x^2-y^2)/r^2$ como tensores de rango 2}{Zettili, Ejercicio 7.18 (p.\ 452)}
+\begin{enun}
+(a) Exprese $xz/r^2$ y $(x^2-y^2)/r^2$ en términos de componentes de un tensor esférico de rango 2. (b) Con WE, calcule $\mel{1,0}{xz/r^2}{1,1}$ y $\mel{1,1}{(x^2-y^2)/r^2}{1,-1}$.
+\end{enun}
+\sol
+\textbf{(a)} Del ejercicio anterior, $\frac{xz}{r^2}=\sin\theta\cos\theta\cos\varphi=\sqrt{\frac{2\pi}{15}}(Y_{2,-1}-Y_{21})$. Para el segundo, $Y_{2,\pm2}=\sqrt{\frac{15}{32\pi}}\sin^2\theta\,e^{\pm2i\varphi}$ $\Rightarrow$ $Y_{22}+Y_{2,-2}=\sqrt{\frac{15}{32\pi}}\,2\sin^2\theta\cos2\varphi$, y como $\frac{x^2-y^2}{r^2}=\sin^2\theta\cos2\varphi$:
+\[
+\frac{x^2-y^2}{r^2}=\sqrt{\frac{8\pi}{15}}\left(Y_{22}+Y_{2,-2}\right).
+\]
+\textbf{(b)} Con $\rme{1}{Y_2}{1}=-1/\sqrt{2\pi}$:
+\begin{align*}
+\mel{1,0}{\tfrac{xz}{r^2}}{1,1}&=\sqrt{\tfrac{2\pi}{15}}\;\cg{1}{2}{1}{-1}{1}{0}\rme{1}{Y_2}{1}=\sqrt{\tfrac{2\pi}{15}}\sqrt{\tfrac{3}{10}}\left(-\tfrac{1}{\sqrt{2\pi}}\right)=-\frac{\sqrt2}{10},\\
+\mel{1,1}{\tfrac{x^2-y^2}{r^2}}{1,-1}&=\sqrt{\tfrac{8\pi}{15}}\;\cg{1}{2}{-1}{2}{1}{1}\rme{1}{Y_2}{1}=\sqrt{\tfrac{8\pi}{15}}\sqrt{\tfrac{3}{5}}\left(-\tfrac{1}{\sqrt{2\pi}}\right)=-\frac25 .
+\end{align*}
+(Sólo $Y_{2,-1}$ conecta $m=1\to m'=0$, y sólo $Y_{22}$ conecta $m=-1\to m'=1$.) \\
+\textbf{Chequeo directo del segundo:} $-\frac{3}{8\pi}\int\sin^4\theta\,\sin\theta\,d\theta\int e^{-2i\varphi}\cos2\varphi\,d\varphi=-\frac{3}{8\pi}\cdot\frac{16}{15}\cdot\pi=-\frac25$ \checkmark.
+
+%----------------------------------------------------------------------
+\ejercicio{Momento cuadrupolar en términos del elemento reducido}{Zettili, Ejercicio 7.21 (p.\ 453)}
+\begin{enun}
+El operador momento cuadrupolar de una carga $q$ es $\hat Q_{20}=q(3\hat z^2-r^2)$. Escríbalo en términos de un tensor esférico irreducible de rango 2 y exprese $\mel{j,j}{\hat Q_{20}}{j,j}$ en términos de $j$ y de $\rme{j}{r^2Y^{(2)}}{j}$.
+\end{enun}
+\sol
+Como $3\cos^2\theta-1=\sqrt{\frac{16\pi}{5}}Y_{20}$:
+\[
+\hat Q_{20}=q\,r^2(3\cos^2\theta-1)=4q\sqrt{\frac{\pi}{5}}\;r^2Y_{20}\qquad(\text{componente $q=0$ del tensor } r^2Y_{2q}).
+\]
+WE con $m=m'=j$, $k=2$, $q=0$:
+\begin{gather*}
+\mel{j,j}{\hat Q_{20}}{j,j}=4q\sqrt{\frac{\pi}{5}}\;\cg{j}{2}{j}{0}{j}{j}\,\rme{j}{r^2Y^{(2)}}{j},\\
+\cg{j}{2}{j}{0}{j}{j}=\frac{3j^2-j(j+1)}{\sqrt{(2j-1)j(j+1)(2j+3)}}=\sqrt{\frac{j(2j-1)}{(j+1)(2j+3)}} .
+\end{gather*}
+\[
+\boxed{\mel{j,j}{\hat Q_{20}}{j,j}=4q\sqrt{\frac{\pi}{5}}\sqrt{\frac{j(2j-1)}{(j+1)(2j+3)}}\;\rme{j}{r^2Y^{(2)}}{j}}
+\]
+\textbf{Consecuencia:} se anula para $j=0$ y $j=\frac12$: \emph{núcleos (o estados) de espín 0 ó 1/2 no tienen momento cuadrupolar}. (Recuerda la errata de la pista del libro, Sec.~2.2.)
+
+%----------------------------------------------------------------------
+\ejercicio{Doble conmutador y criterio de Casimir}{Zettili, Ejercicio 7.22 (p.\ 453)}
+\begin{enun}
+Pruebe: (a) $\big[J_x,[J_x,\T{k}{q}]\big]=\sum_{q'}\T{k}{q'}\mel{k,q'}{J_x^2}{k,q}$; \ (b) $\sum_{i=x,y,z}\big[J_i,[J_i,\T{k}{q}]\big]=k(k+1)\hb^2\,\T{k}{q}$.
+\end{enun}
+\sol
+\textbf{(a)} Partimos de la forma compacta de la definición (Zettili ec.\ 7.315) con $\hat n=\hat x$: $[J_x,\T{k}{q}]=\sum_{q'}\T{k}{q'}\mel{kq'}{J_x}{kq}$. Aplicándola dos veces (el elemento de matriz es un número, sale del conmutador):
+\[
+\big[J_x,[J_x,T_q]\big]=\sum_{q'}[J_x,T_{q'}]\mel{kq'}{J_x}{kq}=\sum_{q',q''}T_{q''}\mel{kq''}{J_x}{kq'}\mel{kq'}{J_x}{kq}=\sum_{q''}T_{q''}\mel{kq''}{J_x^2}{kq},
+\]
+donde usamos la completitud $\sum_{q'}\ket{kq'}\bra{kq'}=1$ dentro del multipleto $k$ ($J_x$ no cambia $k$). $\square$\\
+\textbf{(b)} Sumando (a) y sus análogos en $y$ y $z$:
+$\sum_i[J_i,[J_i,T_q]]=\sum_{q''}T_{q''}\mel{kq''}{\vJ^2}{kq}=\sum_{q''}T_{q''}\,k(k+1)\hb^2\delta_{q''q}=k(k+1)\hb^2\,T_q$. $\square$
+\clave{(b) es la versión operatorial de $\vJ^2\ket{kq}=k(k+1)\hb^2\ket{kq}$: sirve para \emph{identificar el rango} de un operador. Por ejemplo, para $T=z$ ($k=1$): $[L_x,[L_x,z]]=[L_x,-i\hb y]=\hb^2 z$ (usando $[L_x,y]=i\hb z$), igual para $L_y$, y $[L_z,z]=0$; suma $=2\hb^2z=1\cdot2\,\hb^2z$ \checkmark.}
+
+%----------------------------------------------------------------------
+\ejercicio{El tensor $A=\sin^2\theta\cos2\varphi$ en $l=2$}{Zettili, Ejercicio 7.25 (p.\ 453)}
+\begin{enun}
+Sea $A(\theta,\varphi)=\sin^2\theta\cos(2\varphi)$. (a) Calcule $\rme{2}{Y_2}{2}$ (pista: calcule $\mel{2,1}{Y_{20}}{2,1}$ directamente y luego use WE). (b) Exprese $A$ en términos de $Y_{2m}$. (c) Calcule $A_{m'\pm1}=\mel{2,m'}{A}{2,\pm1}$ para $m'=\pm2,\pm1,0$.
+\end{enun}
+\sol
+\textbf{(a)} Con $|Y_{21}|^2=\frac{15}{8\pi}\sin^2\theta\cos^2\theta$ y $x=\cos\theta$:
+\[
+\mel{2,1}{Y_{20}}{2,1}=\frac{15}{8\pi}\sqrt{\frac{5}{16\pi}}\,2\pi\int_{-1}^{1}x^2(1-x^2)(3x^2-1)dx=\frac{15}{4}\cdot\frac{\sqrt5}{4\sqrt\pi}\cdot\frac{8}{105}=\frac{\sqrt5}{14\sqrt\pi} .
+\]
+(Chequeo con $\mel{lm}{Y_{20}}{lm}=\sqrt{\frac{5}{4\pi}}\frac{l(l+1)-3m^2}{(2l-1)(2l+3)}=\sqrt{\frac5{4\pi}}\cdot\frac{3}{21}$ \checkmark.) \
+El CG: $\cg{2}{2}{1}{0}{2}{1}=\frac{3(1)^2-6}{\sqrt{3\cdot2\cdot3\cdot7}}=-\frac{1}{\sqrt{14}}$. Luego
+\[
+\rme{2}{Y_2}{2}=\frac{\sqrt5/(14\sqrt\pi)}{-1/\sqrt{14}}=-\sqrt{\frac{5}{14\pi}} .
+\]
+(Fórmula general: $\sqrt{\frac{25}{20\pi}}\cg{2}{2}{0}{0}{2}{0}=\sqrt{\frac{5}{4\pi}}\left(-\sqrt{\frac27}\right)=-\sqrt{\frac{5}{14\pi}}$ \checkmark.)
+
+\textbf{(b)} Igual que en el Ej.~4: $A=\dfrac{x^2-y^2}{r^2}=\sqrt{\dfrac{8\pi}{15}}\left(Y_{22}+Y_{2,-2}\right)$.
+
+\textbf{(c)} $\mel{2m'}{A}{2,1}=\sqrt{\frac{8\pi}{15}}\left[\cg{2}{2}{1}{2}{2}{m'}+\cg{2}{2}{1}{-2}{2}{m'}\right]\rme{2}{Y_2}{2}$. El primer CG exige $m'=3>2$: nulo. El segundo exige $m'=-1$. Por tanto $A_{2,1}=A_{1,1}=A_{0,1}=A_{-2,1}=0$ y, con $\cg{2}{2}{1}{-2}{2}{-1}=\sqrt{3/7}$,
+\[
+A_{-1,1}=\sqrt{\frac{8\pi}{15}}\sqrt{\frac37}\left(-\sqrt{\frac{5}{14\pi}}\right)=-\sqrt{\frac{120}{1470}}=-\frac27 .
+\]
+Del mismo modo, para $m=-1$ sólo sobrevive $m'=+1$: $A_{1,-1}=\sqrt{\frac{8\pi}{15}}\cg{2}{2}{-1}{2}{2}{1}\rme{2}{Y_2}{2}=-\frac27$ (con $\cg{2}{2}{-1}{2}{2}{1}=\sqrt{3/7}$). Verificado por integración directa.
+\clave{$A$ sólo tiene componentes $q=\pm2$, así que \emph{sin calcular nada} sabemos que $\Delta m=\pm2$.}
+
+%----------------------------------------------------------------------
+\ejercicio{Reducido $\rme{1}{Y_1}{2}$ y tabla completa; extensión radial}{Zettili, Ejercicio 7.26 (p.\ 453)}
+\begin{enun}
+(a) Calcule $\rme{1}{Y_1}{2}$ (pista: calcule $\mel{1,0}{Y_{10}}{2,0}$ directamente y luego con WE). (b) Con WE y la tabla de CG, calcule $\mel{1,m}{Y_{1m'}}{2,m''}$ para todos los valores posibles de $m,m',m''$. \emph{Pista del libro:} $\int_0^\infty r^3R_{21}^*R_{32}\,dr=\frac{64a_0}{15\sqrt5}\left(\frac65\right)^5$.
+\end{enun}
+\sol
+\textbf{(a)} $\mel{1,0}{Y_{10}}{2,0}=\int Y_{10}Y_{10}Y_{20}\,d\Omega=\frac{1}{\sqrt{5\pi}}$ (es la misma integral del Ej.~1). El CG es $\cg{2}{1}{0}{0}{1}{0}=-\sqrt{\frac{(2-0)(2+0)}{2\cdot5}}=-\sqrt{\frac25}$ (fórmula de la pista con $j=2$). Entonces
+\[
+\rme{1}{Y_1}{2}=\frac{1/\sqrt{5\pi}}{-\sqrt{2/5}}=-\frac{1}{\sqrt{2\pi}} .
+\]
+\emph{Nota:} compara con $\rme{2}{Y_1}{1}=+\sqrt{3/10\pi}$ del Ej.~1. \textbf{El reducido no es simétrico} en las convenciones de Zettili/Sakurai: $\rme{j'}{T}{j}\neq\rme{j}{T}{j'}$ en general. Para $T$ hermítico, en Zettili $|\rme{j}{T}{j'}|\,/\,|\rme{j'}{T}{j}|=\sqrt{(2j'+1)/(2j+1)}$; aquí $\frac{1/\sqrt{2\pi}}{\sqrt{3/10\pi}}=\sqrt{\frac53}$ \checkmark.
+
+\textbf{(b)} $\mel{1,m}{Y_{1m'}}{2,m''}=\cg{2}{1}{m''}{m'}{1}{m}\left(-\frac{1}{\sqrt{2\pi}}\right)$, no nulo sólo si $m=m''+m'$ con $|m|\le1$. Con las fórmulas de la pista ($j=2$): $\cg{2}{1}{m}{0}{1}{m}=-\sqrt{\frac{(2-m)(2+m)}{10}}$, $\cg{2}{1}{m-1}{1}{1}{m}=\sqrt{\frac{(2-m)(3-m)}{20}}$, $\cg{2}{1}{m+1}{-1}{1}{m}=\sqrt{\frac{(2+m)(3+m)}{20}}$. Resultado (9 elementos no nulos):
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ccc|c}
+\toprule
+$m''$ & $m'$ & $m$ & $\mel{1,m}{Y_{1m'}}{2,m''}$\\\midrule
+$2$ & $-1$ & $1$ & $-\sqrt{3/10\pi}$\\
+$1$ & $0$ & $1$ & $+\sqrt{3/20\pi}$\\
+$1$ & $-1$ & $0$ & $-\sqrt{3/20\pi}$\\
+$0$ & $1$ & $1$ & $-1/\sqrt{20\pi}$\\
+$0$ & $0$ & $0$ & $+1/\sqrt{5\pi}$\\
+$0$ & $-1$ & $-1$ & $-1/\sqrt{20\pi}$\\
+$-1$ & $1$ & $0$ & $-\sqrt{3/20\pi}$\\
+$-1$ & $0$ & $-1$ & $+\sqrt{3/20\pi}$\\
+$-2$ & $1$ & $-1$ & $-\sqrt{3/10\pi}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(Todos verificados por integración directa.)
+
+\textbf{Extensión (lo que motiva la pista radial): transición $3d\to2p$ en hidrógeno.} Con $I\equiv\int r^3R_{21}R_{32}\,dr=\frac{64a_0}{15\sqrt5}\left(\frac65\right)^5\approx4.748\,a_0$ y $z=\sqrt{4\pi/3}\,rY_{10}$:
+\[
+\mel{2,1,0}{z}{3,2,0}=I\sqrt{\tfrac{4\pi}{3}}\cdot\tfrac{1}{\sqrt{5\pi}}=\tfrac{2}{\sqrt{15}}I\approx2.452\,a_0,
+\]
+\[
+\mel{2,1,\pm1}{z}{3,2,\pm1}=I\sqrt{\tfrac{4\pi}{3}}\sqrt{\tfrac{3}{20\pi}}=\tfrac{I}{\sqrt5}\approx2.123\,a_0 .
+\]
+Su cociente $\sqrt3/2$ es simplemente $\cg{2}{1}{\pm1}{0}{1}{\pm1}/\cg{2}{1}{0}{0}{1}{0}=\sqrt{3/10}/\sqrt{2/5}$: la parte radial se cancela.
+
+%----------------------------------------------------------------------
+\ejercicio{Nivel $2p$ del hidrógeno en un campo cuadrupolar}{Zettili, Problema resuelto 9.10 (pp.\ 548--549)}
+\begin{enun}
+Usando teoría de perturbaciones a primer orden e ignorando el espín, calcule la energía del nivel $2p$ del hidrógeno en un campo cuadrupolar débil con ejes principales $x,y,z$: $\hat H_p=\sum_{\mu=-2}^{2}Q_\mu r^2Y_{2\mu}(\Omega)$, con $Q_\mu$ reales, $Q_1=Q_{-1}=0$ y $Q_2=Q_{-2}$.
+\end{enun}
+\sol
+Los estados $\ket{2,1,m}$, $m=1,0,-1$, están degenerados ($E_2=-\mathcal{R}/4$). Hay que diagonalizar la matriz $3\times3$ de $\hat H_p$. Se factoriza radial $\times$ angular:
+\[
+\mel{2,1,m'}{\hat H_p}{2,1,m}=\mel{21}{r^2}{21}\;\mel{1,m'}{Q_2Y_{22}+Q_0Y_{20}+Q_2Y_{2,-2}}{1,m},
+\]
+con $\mel{21}{r^2}{21}=\frac{n^2}{2}\left[5n^2+1-3l(l+1)\right]a_0^2\big|_{n=2,l=1}=30a_0^2$ (Zettili ec.\ 9.377).
+\textbf{Reglas de selección (antes de calcular):} $Y_{20}$ sólo da elementos diagonales; $Y_{2,\pm2}$ sólo conectan $m=\mp1\to m'=\pm1$. El estado $m=0$ queda desacoplado. \\
+\textbf{Valores} (tabla de la Sec.~\ref{sec:conexion}): $\mel{1,\pm1}{Y_{20}}{1,\pm1}=-\frac{1}{2\sqrt{5\pi}}$, $\mel{1,0}{Y_{20}}{1,0}=\frac{1}{\sqrt{5\pi}}$, $\mel{1,1}{Y_{22}}{1,-1}=\mel{1,-1}{Y_{2,-2}}{1,1}=-\sqrt{\frac{3}{10\pi}}$. Con WE bastaba uno: $\rme{1}{Y_2}{1}=-\frac{1}{\sqrt{2\pi}}$ y los CG $\cg{1}{2}{\pm1}{0}{1}{\pm1}=\frac{1}{\sqrt{10}}$, $\cg{1}{2}{0}{0}{1}{0}=-\sqrt{\frac25}$, $\cg{1}{2}{-1}{2}{1}{1}=\sqrt{\frac35}$.
+\[
+H_p=30a_0^2\begin{pmatrix}-\dfrac{Q_0}{2\sqrt{5\pi}}&0&-Q_2\sqrt{\dfrac{3}{10\pi}}\\[6pt]0&\dfrac{Q_0}{\sqrt{5\pi}}&0\\[6pt]-Q_2\sqrt{\dfrac{3}{10\pi}}&0&-\dfrac{Q_0}{2\sqrt{5\pi}}\end{pmatrix}\qquad(m=1,0,-1).
+\]
+El bloque $\{1,-1\}$ es de la forma $\begin{pmatrix}a&b\\b&a\end{pmatrix}$, con autovalores $a\pm b$ y autovectores $\frac{1}{\sqrt2}(\ket{1}\pm\ket{-1})$:
+\[
+E_{2p}^{(\pm)}=-\frac{\mathcal R}{4}+30a_0^2\left(-\frac{Q_0}{2\sqrt{5\pi}}\mp Q_2\sqrt{\frac{3}{10\pi}}\right),\qquad
+E_{2p}^{(0)}=-\frac{\mathcal R}{4}+30a_0^2\,\frac{Q_0}{\sqrt{5\pi}} .
+\]
+donde $E^{(+)}$ corresponde a $\frac{1}{\sqrt2}(\ket{1}+\ket{-1})$ y $E^{(-)}$ a $\frac{1}{\sqrt2}(\ket{1}-\ket{-1})$. La degeneración se rompe completamente. Nótese que $\frac{1}{\sqrt2}(\ket{1}-\ket{-1})\propto p_x$ y $\frac{1}{\sqrt2}(\ket1+\ket{-1})\propto p_y$: los estados correctos son los orbitales cartesianos, como era de esperar para un campo con ejes principales $x,y,z$.
+
+%----------------------------------------------------------------------
+\ejercicio{$\langle S_z\rangle$ en estados acoplados y factor de Landé}{Zettili, ecs.\ 7.330--7.337 (Sec.\ 7.4.4) y 9.103--9.108 (efecto Zeeman)}
+\begin{enun}
+(a) Usando WE para un vector y para el escalar $\vJ\cdot\vV$, demuestre $\mel{jm'}{V_q}{jm}=\frac{\mel{jm}{\vJ\cdot\vV}{jm}}{\hb^2j(j+1)}\mel{jm'}{J_q}{jm}$. (b) Obtenga $\mel{nljm_j}{S_z}{nljm_j}$ y el factor de Landé $g_j$. (c) Aplique a los niveles $2p$ del hidrógeno en un campo débil $\mathbf B=B\hat z$.
+\end{enun}
+\sol
+\textbf{(a)} Es el teorema de proyección de la Sec.~\ref{sec:proy}. En la versión de Zettili: con $\vJ\cdot\vV=J_0V_0-J_{1}V_{-1}-J_{-1}V_{1}$ y WE para cada $V_q$ se obtiene $\mel{jm}{\vJ\cdot\vV}{jm}=C_j\rme{j}{V}{j}$, donde $C_j$ es la \emph{misma} combinación de CG que da $\mel{jm}{\vJ^2}{jm}=\hb^2j(j+1)=C_j\rme{j}{J}{j}$. Dividiendo, $\frac{\rme{j}{V}{j}}{\rme{j}{J}{j}}=\frac{\mel{jm}{\vJ\cdot\vV}{jm}}{\hb^2j(j+1)}$; y por WE ese mismo cociente es $\frac{\mel{jm'}{V_q}{jm}}{\mel{jm'}{J_q}{jm}}$. $\square$
+
+\textbf{(b)} Con $\vV=\vS$: $\vJ\cdot\vS=\frac12(\vJ^2+\vS^2-\vL^2)$, y $\ket{nljm_j}$ es autoestado de los tres cuadrados:
+\[
+\mel{nljm_j}{S_z}{nljm_j}=\hb m_j\,\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)} .
+\]
+El Hamiltoniano Zeeman es $H_Z=\frac{eB}{2m_ec}(L_z+2S_z)=\frac{eB}{2m_ec}(J_z+S_z)$, de donde
+\[
+E_Z^{(1)}=\mu_BB\,m_j\left[1+\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)}\right]\equiv\mu_BB\,g_j\,m_j .
+\]
+\textbf{(c)} $^2P_{3/2}$ ($l=1$, $s=\frac12$, $j=\frac32$): $g=1+\frac{15/4+3/4-2}{15/2}=\frac43$ $\Rightarrow$ $E_Z=\pm2\mu_BB,\ \pm\frac23\mu_BB$. \
+$^2P_{1/2}$: $g=1+\frac{3/4+3/4-2}{3/2}=\frac23$ $\Rightarrow$ $E_Z=\pm\frac13\mu_BB$. \\
+\textbf{Chequeo directo con CG} para $\ket{\tfrac32,\tfrac12}=\sqrt{\tfrac23}\ket{m_l=0,\uparrow}+\sqrt{\tfrac13}\ket{m_l=1,\downarrow}$: $\langle L_z+2S_z\rangle=\frac23(0+1)\hb+\frac13(1-1)\hb=\frac23\hb=g\,m_j\hb=\frac43\cdot\frac12\hb$ \checkmark.
+\clave{el teorema de proyección evita descomponer cada $\ket{jm_j}$ en la base desacoplada: basta el valor de un escalar ($\vJ\cdot\vS$), que se obtiene de los casimires.}
+
+%======================================================================
+\section{Ejercicios resueltos de Sakurai}\label{sec:ejs}
+%======================================================================
+\emph{Convención de esta sección: la de Sakurai,}
+\[
+\mel{\alpha'j'm'}{\T{k}{q}}{\alpha jm}=\cg{j}{k}{m}{q}{j'}{m'}\,\frac{\rme{\alpha'j'}{T^{(k)}}{\alpha j}}{\sqrt{2j+1}}.
+\]
+\emph{Numeración de problemas de la 2.ª edición (Sakurai \& Napolitano).}
+
+%----------------------------------------------------------------------
+\ejercicio{Función de onda $(x+y+3z)f(r)$}{Sakurai, Problema 3.17}
+\begin{enun}
+Una partícula sin espín tiene $\psi(\vr)=N(x+y+3z)f(r)$. (a) ¿Es autofunción de $\vL^2$? ¿Con qué $l$? (b) ¿Cuáles son las probabilidades de medir $m=0,\pm1$? (c) Si $\psi$ es autofunción de energía con autovalor $E$, indique cómo encontrar $V(r)$.
+\end{enun}
+\sol
+\textbf{(a)} $x,y,z$ son las componentes de un vector (rango 1). Con las inversiones de la Sec.~2.3:
+\[
+x+y+3z=r\left[\sqrt{\tfrac{2\pi}{3}}(1+i)\,Y_1^{-1}+\sqrt{\tfrac{2\pi}{3}}(-1+i)\,Y_1^{1}+3\sqrt{\tfrac{4\pi}{3}}\,Y_1^{0}\right].
+\]
+Sólo aparece $l=1$: $\psi$ es autofunción de $\vL^2$ con autovalor $2\hb^2$. (Cualquier función de la forma $\mathbf a\cdot\vr\,f(r)$ lo es.)
+
+\textbf{(b)} Pesos: $|c_{\pm1}|^2=\frac{2\pi}{3}\cdot2=\frac{4\pi}{3}$ cada uno, $|c_0|^2=9\cdot\frac{4\pi}{3}=12\pi$; total $\frac{44\pi}{3}$. Por lo tanto
+\[
+P(m=+1)=P(m=-1)=\frac{1}{11},\qquad P(m=0)=\frac{9}{11}.
+\]
+\textit{Atajo tensorial:} para $\psi\propto\mathbf a\cdot\vr$, $P(m=0)=a_z^2/|\mathbf a|^2=9/11$ y $P(\pm1)=|a_{\mp1}|^2/|\mathbf a|^2$ con $a_q$ las componentes esféricas de $\mathbf a=(1,1,3)$: $|a_{\pm1}|^2=\frac{|1\pm i|^2}{2}=1$ $\Rightarrow$ $1/11$ \checkmark.
+
+\textbf{(c)} $\psi=R(r)\,F(\theta,\varphi)$ con $R=rf(r)$ y $F$ combinación de $Y_1^m$. La ecuación radial con $l=1$,
+\[
+-\frac{\hb^2}{2m}\frac{1}{r^2}\frac{d}{dr}\!\left(r^2\frac{dR}{dr}\right)+\left[\frac{\hb^2\,l(l+1)}{2mr^2}+V(r)\right]R=ER,
+\]
+se despeja: $V(r)=E+\dfrac{\hb^2}{2m}\left[\dfrac{1}{r^2R}\dfrac{d}{dr}\!\left(r^2\dfrac{dR}{dr}\right)-\dfrac{2}{r^2}\right]$.
+
+%----------------------------------------------------------------------
+\ejercicio{Rotar $\ket{l=2,m=0}$}{Sakurai, Problema 3.20}
+\begin{enun}
+El estado $\ket{l=2,m=0}$ se rota en un ángulo $\beta$ alrededor del eje $y$. Encuentre la probabilidad de que el nuevo estado se encuentre en $m=0,\pm1,\pm2$.
+\end{enun}
+\sol
+$\mathcal{D}(0,\beta,0)\ket{2,0}=\sum_{m}\ket{2,m}\,\D{2}{m}{0}(0,\beta,0)$ y, por \eqref{eq:DY}, $\D{2}{m}{0}(0,\beta,0)=\sqrt{\frac{4\pi}{5}}\,Y_2^{m*}(\beta,0)$. Luego
+\[
+\begin{gathered}
+P(m)=\frac{4\pi}{5}\big|Y_2^m(\beta,0)\big|^2:\\
+P(0)=\tfrac14(3\cos^2\beta-1)^2,\quad P(\pm1)=\tfrac32\sin^2\beta\cos^2\beta,\quad P(\pm2)=\tfrac38\sin^4\beta .
+\end{gathered}
+\]
+\textbf{Chequeo:} $\tfrac14(3c^2-1)^2+3s^2c^2+\tfrac34s^4=1$ (desarrollar con $s^2=1-c^2$). Para $\beta=\pi/2$: $P(0)=\tfrac14$, $P(\pm1)=0$, $P(\pm2)=\tfrac38$.
+\clave{una fila/columna de la matriz $\mathcal{D}^{(l)}$ con un índice cero \emph{es} un armónico esférico. No hace falta calcular $d^{(2)}$.}
+
+%----------------------------------------------------------------------
+\ejercicio{Sumas con $d^{(j)}$ usando lenguaje tensorial}{Sakurai, Problema 3.25 \ (la parte (b) es también Zettili, Ejercicio 7.19)}
+\begin{enun}
+(a) Evalúe $\sum_{m=-j}^{j}|\dd{j}{m}{m'}(\beta)|^2\,m$ para cualquier $j$ y compruébelo para $j=\tfrac12$. \
+(b) Pruebe que, para cualquier $j$, $\sum_{m=-j}^{j}m^2|\dd{j}{m'}{m}(\beta)|^2=\tfrac12j(j+1)\sin^2\beta+m'^2\,\tfrac12(3\cos^2\beta-1)$. \emph{(Pista: use las propiedades de rotación de $J_z^2$ en lenguaje de tensores esféricos.)}
+\end{enun}
+\sol
+\textbf{(a)} Insertando la completitud, con $\mathcal{D}\equiv e^{-iJ_y\beta/\hb}$:
+\[
+\sum_m m\,|\dd{j}{m}{m'}|^2=\sum_m\mel{jm'}{\mathcal{D}^\dagger}{jm}\,m\,\mel{jm}{\mathcal{D}}{jm'}=\frac1\hb\mel{jm'}{\mathcal{D}^\dagger J_z\mathcal{D}}{jm'}.
+\]
+$J_z$ es componente de un vector: $\mathcal{D}^\dagger J_z\mathcal{D}=\sum_jR_{zj}J_j=J_z\cos\beta-J_x\sin\beta$. Como $\langle J_x\rangle=0$ en $\ket{jm'}$:
+\[
+\boxed{\sum_m m\,|\dd{j}{m}{m'}(\beta)|^2=m'\cos\beta}
+\]
+Para $j=\frac12$, $m'=\frac12$: $\frac12\cos^2\frac\beta2-\frac12\sin^2\frac\beta2=\frac12\cos\beta$ \checkmark.
+
+\textbf{(b)} Ahora aparece $\sum_m m^2|\dd{j}{m'}{m}|^2=\frac{1}{\hb^2}\mel{jm'}{\mathcal{D}J_z^2\mathcal{D}^\dagger}{jm'}$. Descomponemos $J_z^2$ en partes irreducibles (Sec.~5.2):
+\[
+J_z^2=\tfrac13\vJ^2+\sqrt{\tfrac23}\;\T{2}{0},\qquad \T{2}{0}=\frac{3J_z^2-\vJ^2}{\sqrt6}.
+\]
+El escalar no cambia al rotar. El tensor se transforma con $\mathcal{D}^{(2)}$ y, en el valor esperado diagonal en $\ket{jm'}$, sólo sobrevive la componente $q'=0$ (regla $m'=m+q'$):
+\[
+\mel{jm'}{\mathcal{D}\T{2}{0}\mathcal{D}^\dagger}{jm'}=\D{2}{0}{0}(\beta)\,\mel{jm'}{\T{2}{0}}{jm'}=P_2(\cos\beta)\,\frac{\hb^2[3m'^2-j(j+1)]}{\sqrt6}.
+\]
+(Se usó $\D{2}{0}{0}=P_2$, que es par en $\beta$, así que da igual rotar por $\beta$ o $-\beta$.) Juntando:
+\[
+\sum_m m^2|\dd{j}{m'}{m}|^2=\frac{j(j+1)}{3}+\frac13P_2(\cos\beta)\big[3m'^2-j(j+1)\big]=\frac{j(j+1)}{3}\big[1-P_2\big]+m'^2P_2 .
+\]
+Con $1-P_2=\frac32\sin^2\beta$ se obtiene $\frac12j(j+1)\sin^2\beta+m'^2\,\frac12(3\cos^2\beta-1)$. $\square$ \ (Verificado numéricamente para $j\le\frac52$.)
+\clave{``rotar un operador'' = descomponerlo en tensores irreducibles; cada pieza de rango $k$ se rota con $\mathcal{D}^{(k)}$, y en un valor esperado diagonal sólo sobrevive $q=0$.}
+
+%----------------------------------------------------------------------
+\ejercicio{Un vector como tensor esférico de rango 1}{Sakurai, Problema 3.29}
+\begin{enun}
+Considere el tensor esférico de rango 1 $V^{(1)}_{\pm1}=\mp\frac{V_x\pm iV_y}{\sqrt2}$, $V^{(1)}_0=V_z$. Usando la expresión de $d^{(1)}$, evalúe $\sum_{q'}\dd{1}{q}{q'}(\beta)V^{(1)}_{q'}$ y muestre que el resultado es lo que se espera de las propiedades de transformación de $V_{x,y,z}$ bajo rotaciones alrededor de $y$.
+\end{enun}
+\sol
+Una rotación $\beta$ alrededor de $y$ lleva $V_x'=V_x\cos\beta+V_z\sin\beta$, $V_y'=V_y$, $V_z'=-V_x\sin\beta+V_z\cos\beta$. Con la matriz $d^{(1)}$ de la Sec.~2.1:
+
+\begin{align*}
+q=0:\quad&\tfrac{\sin\beta}{\sqrt2}V_{+1}+\cos\beta\,V_0-\tfrac{\sin\beta}{\sqrt2}V_{-1}
+=\tfrac{\sin\beta}{\sqrt2}\left(-\tfrac{V_x+iV_y}{\sqrt2}-\tfrac{V_x-iV_y}{\sqrt2}\right)+\cos\beta\,V_z\\
+&=-V_x\sin\beta+V_z\cos\beta=V_z'=V_0'\ \checkmark\\[4pt]
+q=+1:\quad&\tfrac{1+\cos\beta}{2}V_{+1}-\tfrac{\sin\beta}{\sqrt2}V_0+\tfrac{1-\cos\beta}{2}V_{-1}\\
+&=\tfrac{1}{2\sqrt2}\big[-(1+\cos\beta)(V_x+iV_y)+(1-\cos\beta)(V_x-iV_y)\big]-\tfrac{\sin\beta}{\sqrt2}V_z\\
+&=-\tfrac{1}{\sqrt2}\big[(V_x\cos\beta+V_z\sin\beta)+iV_y\big]=-\tfrac{V_x'+iV_y'}{\sqrt2}=V'_{+1}\ \checkmark\\[4pt]
+q=-1:\quad&\text{análogo: } \tfrac{1-\cos\beta}{2}V_{+1}+\tfrac{\sin\beta}{\sqrt2}V_0+\tfrac{1+\cos\beta}{2}V_{-1}=+\tfrac{V_x'-iV_y'}{\sqrt2}=V'_{-1}\ \checkmark
+\end{align*}
+Es decir, $\sum_{q'}\dd{1}{q}{q'}(\beta)V_{q'}=V_q'$: \textbf{las componentes esféricas se mezclan con $d^{(1)}$ exactamente como los kets $\ket{1,q}$}. (Como $d$ es real, coincide con $\mathcal{D}^{(1)*}_{qq'}$ de la definición.)
+
+%----------------------------------------------------------------------
+\ejercicio{Construir tensores de rango 1 y 2 a partir de dos vectores}{Sakurai, Problema 3.30}
+\begin{enun}
+(a) Construya un tensor esférico de rango 1 a partir de dos vectores distintos $\mathbf U$ y $\vV$; escriba $\T{1}{\pm1,0}$ en términos de $U_{x,y,z},V_{x,y,z}$. (b) Lo mismo para rango 2.
+\end{enun}
+\sol
+Por el teorema del producto, $\T{k}{q}=\sum_{q_1q_2}\cg{1}{1}{q_1}{q_2}{k}{q}U_{q_1}V_{q_2}$. Los CG de $1\otimes1$ que se necesitan (Sakurai Prob.\ 3.24 los construye):
+\begin{gather*}
+\cg{1}{1}{\pm1}{\pm1}{2}{\pm2}=1,\quad \cg{1}{1}{\pm1}{0}{2}{\pm1}=\cg{1}{1}{0}{\pm1}{2}{\pm1}=\tfrac{1}{\sqrt2},\\
+\cg{1}{1}{\pm1}{\mp1}{2}{0}=\tfrac1{\sqrt6},\quad \cg{1}{1}{0}{0}{2}{0}=\sqrt{\tfrac23},\quad \cg{1}{1}{\pm1}{0}{1}{\pm1}=\pm\tfrac{1}{\sqrt2},\\
+\cg{1}{1}{0}{\pm1}{1}{\pm1}=\mp\tfrac{1}{\sqrt2},\quad \cg{1}{1}{\pm1}{\mp1}{1}{0}=\pm\tfrac1{\sqrt2},\quad \cg{1}{1}{0}{0}{1}{0}=0.
+\end{gather*}
+
+\textbf{(a) Rango 1:}
+\begin{align*}
+\T{1}{\pm1}&=\pm\tfrac{1}{\sqrt2}\left(U_{\pm1}V_0-U_0V_{\pm1}\right)=\tfrac12\Big[U_zV_x-U_xV_z\pm i\,(U_zV_y-U_yV_z)\Big],\\
+\T{1}{0}&=\tfrac{1}{\sqrt2}\left(U_{+1}V_{-1}-U_{-1}V_{+1}\right)=\tfrac{i}{\sqrt2}\,(U_xV_y-U_yV_x).
+\end{align*}
+Compactamente: $\T{1}{q}=\frac{i}{\sqrt2}(\mathbf U\times\vV)_q$ (la parte antisimétrica del tensor cartesiano).
+
+\textbf{(b) Rango 2:}
+\begin{align*}
+\T{2}{\pm2}&=U_{\pm1}V_{\pm1}=\tfrac12\Big[U_xV_x-U_yV_y\pm i(U_xV_y+U_yV_x)\Big],\\
+\T{2}{\pm1}&=\tfrac{1}{\sqrt2}(U_{\pm1}V_0+U_0V_{\pm1})=\mp\tfrac12\Big[U_xV_z+U_zV_x\pm i(U_yV_z+U_zV_y)\Big],\\
+\T{2}{0}&=\tfrac{1}{\sqrt6}\left(U_{+1}V_{-1}+2U_0V_0+U_{-1}V_{+1}\right)=\tfrac{1}{\sqrt6}\left(2U_zV_z-U_xV_x-U_yV_y\right).
+\end{align*}
+Todas simétricas en $\mathbf U\leftrightarrow\vV$ y sin traza, como corresponde a la parte de 5 componentes de \eqref{eq:cart}. (Y $\T{0}{0}=-\mathbf U\cdot\vV/\sqrt3$.) Verificado simbólicamente.
+
+%----------------------------------------------------------------------
+\ejercicio{Elementos de matriz de $\vr$ para un potencial central}{Sakurai, Problema 3.31}
+\begin{enun}
+Partícula sin espín ligada por un potencial central. (a) Relacione, tanto como sea posible, los elementos $\mel{n'l'm'}{\mp\frac{1}{\sqrt2}(x\pm iy)}{nlm}$ y $\mel{n'l'm'}{z}{nlm}$ usando sólo Wigner--Eckart; indique cuándo son no nulos. (b) Haga lo mismo usando funciones de onda $\psi=R_{nl}(r)Y_l^m(\theta,\varphi)$.
+\end{enun}
+\sol
+\textbf{(a)} Los operadores son exactamente las componentes esféricas $\T{1}{\pm1}=\mp\frac{x\pm iy}{\sqrt2}$, $\T{1}{0}=z$ del vector $\vr$. WE:
+\[
+\mel{n'l'm'}{\T{1}{q}}{nlm}=\cg{l}{1}{m}{q}{l'}{m'}\frac{\rme{n'l'}{T^{(1)}}{nl}}{\sqrt{2l+1}}
+\quad\Longrightarrow
+\]
+\[
+\frac{\mel{n'l'm'}{\T{1}{\pm1}}{nlm}}{\mel{n'l'm''}{\T{1}{0}}{nlm}}=\frac{\cg{l}{1}{m}{\pm1}{l'}{m'}}{\cg{l}{1}{m}{0}{l'}{m''}} .
+\]
+Todo lo que depende de $m,m',q$ está en el CG. Son no nulos sólo si $m'=m+q$ y $|l-1|\le l'\le l+1$ (con WE solamente no se descarta $l'=l$; la paridad, Cap.\ 4, lo hace). Ejemplo explícito ($l'=l+1$), con la tabla de CG:
+\[
+\mel{n',l+1,m+1}{\T{1}{+1}}{nlm}=\sqrt{\frac{l+m+2}{2(l-m+1)}}\;\mel{n',l+1,m}{z}{nlm}.
+\]
+\textbf{(b)} Con $\T{1}{q}=\sqrt{\frac{4\pi}{3}}rY_1^q$:
+\[
+\mel{n'l'm'}{\T{1}{q}}{nlm}=\sqrt{\tfrac{4\pi}{3}}\,I_{n'l',nl}\int d\Omega\,Y_{l'}^{m'*}Y_1^qY_l^m
+=I_{n'l',nl}\sqrt{\frac{2l+1}{2l'+1}}\;\cg{l}{1}{0}{0}{l'}{0}\;\cg{l}{1}{m}{q}{l'}{m'},
+\]
+con $I_{n'l',nl}=\int_0^\infty r^3R_{n'l'}R_{nl}\,dr$. Aparece el \emph{mismo} CG que en WE; el resto es el reducido:
+\[
+\rme{n'l'}{T^{(1)}}{nl}_{\rm S}=\frac{2l+1}{\sqrt{2l'+1}}\cg{l}{1}{0}{0}{l'}{0}\,I_{n'l',nl}.
+\]
+Ahora el factor $\cg{l}{1}{0}{0}{l'}{0}$ \emph{sí} elimina $l'=l$ (paridad): sólo $l'=l\pm1$.
+
+%----------------------------------------------------------------------
+\ejercicio{Momento cuadrupolar y $\langle x^2-y^2\rangle$}{Sakurai, Problema 3.32}
+\begin{enun}
+(a) Escriba $xy$, $xz$ y $x^2-y^2$ como componentes de un tensor esférico irreducible de rango 2. (b) El valor esperado $Q\equiv e\mel{\alpha,j,m=j}{(3z^2-r^2)}{\alpha,j,m=j}$ es el momento cuadrupolar. Evalúe $e\mel{\alpha,j,m'}{(x^2-y^2)}{\alpha,j,m=j}$ ($m'=j,j-1,j-2,\dots$) en términos de $Q$ y de coeficientes de Clebsch--Gordan apropiados.
+\end{enun}
+\sol
+\textbf{(a)} Con $T_q\equiv\T{2}{q}(\vr,\vr)=\sqrt{\frac{8\pi}{15}}\,r^2Y_2^q$ (Sec.~4):
+\begin{align*}
+xy&=\frac{T_2-T_{-2}}{2i}=ir^2\sqrt{\tfrac{2\pi}{15}}\,(Y_2^{-2}-Y_2^2),\\
+xz&=\frac{T_{-1}-T_1}{2}=r^2\sqrt{\tfrac{2\pi}{15}}\,(Y_2^{-1}-Y_2^1),\\
+x^2-y^2&=T_2+T_{-2}=r^2\sqrt{\tfrac{8\pi}{15}}\,(Y_2^2+Y_2^{-2}).
+\end{align*}
+\textbf{(b)} Referencia: $3z^2-r^2=\sqrt6\,T_0$, así $Q=e\sqrt6\,\mel{jj}{T_0}{jj}=e\sqrt6\,\cg{j}{2}{j}{0}{j}{j}\frac{\rme{j}{T}{j}}{\sqrt{2j+1}}$.
+Para $x^2-y^2=T_2+T_{-2}$ actuando sobre $\ket{jj}$: $T_2$ llevaría a $m'=j+2$ (imposible); sólo $T_{-2}$ contribuye y exige $m'=j-2$:
+\[
+e\mel{jm'}{x^2-y^2}{jj}=\delta_{m',j-2}\;e\,\cg{j}{2}{j}{-2}{j}{j-2}\frac{\rme{j}{T}{j}}{\sqrt{2j+1}} .
+\]
+Dividiendo (el reducido se cancela):
+\[
+\boxed{e\mel{jm'}{x^2-y^2}{jj}=\delta_{m',j-2}\;\frac{Q}{\sqrt6}\;\frac{\cg{j}{2}{j}{-2}{j}{j-2}}{\cg{j}{2}{j}{0}{j}{j}}=\delta_{m',j-2}\,\frac{Q}{\sqrt{j(2j-1)}}}
+\]
+usando $\cg{j}{2}{j}{-2}{j}{j-2}=\sqrt{\frac{6}{(j+1)(2j+3)}}$ y $\cg{j}{2}{j}{0}{j}{j}=\sqrt{\frac{j(2j-1)}{(j+1)(2j+3)}}$. \\
+\textbf{Chequeo con $j=l=1$} (estado orbital): $Q=e\langle r^2\rangle\mel{11}{3\cos^2\theta-1}{11}=-\frac25e\langle r^2\rangle$, y del Ej.~4 $e\mel{1,-1}{x^2-y^2}{1,1}=-\frac25e\langle r^2\rangle$; la fórmula da $Q/\sqrt{1\cdot1}=Q$ \checkmark.
+\clave{usar la cantidad física ($Q$) como normalización hace que la respuesta sea independiente de la convención del reducido.}
+
+%----------------------------------------------------------------------
+\ejercicio{Interacción cuadrupolar de un núcleo de espín $3/2$}{Sakurai, Problema 3.33}
+\begin{enun}
+Un núcleo de espín $\frac32$ en el origen está sometido a un campo eléctrico externo inhomogéneo. La interacción cuadrupolar es
+\[
+H_{\rm int}=\frac{eQ}{2s(s-1)\hb^2}\left[\left(\frac{\partial^2\phi}{\partial x^2}\right)_0S_x^2+\left(\frac{\partial^2\phi}{\partial y^2}\right)_0S_y^2+\left(\frac{\partial^2\phi}{\partial z^2}\right)_0S_z^2\right],
+\]
+con $\phi$ que satisface Laplace y ejes tales que las derivadas cruzadas se anulan. Muestre que $H_{\rm int}=A(3S_z^2-\vS^2)+B(S_+^2+S_-^2)$, exprese $A$ y $B$, y encuentre autovalores y autokets. ¿Hay degeneración?
+\end{enun}
+\sol
+\textbf{¿Por qué esta forma? (lenguaje tensorial).} La interacción cuadrupolar es el producto escalar de dos tensores de rango 2: el gradiente de campo $\partial_i\partial_j\phi$ y el operador cuadrupolar nuclear $Q_{ij}$. Dentro del multipleto de espín $s$, por Wigner--Eckart \emph{todo} tensor de rango 2 es proporcional a $\T{2}{q}(\vS,\vS)$ (mismos CG, sólo cambia el reducido): por eso $Q_{ij}\to\propto\big(\frac{S_iS_j+S_jS_i}{2}-\frac{\delta_{ij}}{3}\vS^2\big)$. Y $3S_z^2-\vS^2=\sqrt6\,\T{2}{0}(\vS,\vS)$, $S_\pm^2=2\,\T{2}{\pm2}(\vS,\vS)$.
+
+\textbf{Álgebra.} Llamemos $a=\phi_{xx}$, $b=\phi_{yy}$, $c=\phi_{zz}$ con $a+b+c=0$. Usando $S_x^2+S_y^2=\vS^2-S_z^2$ y $S_x^2-S_y^2=\frac12(S_+^2+S_-^2)$:
+\[
+aS_x^2+bS_y^2+cS_z^2=\tfrac{a+b}{2}(\vS^2-S_z^2)+\tfrac{a-b}{4}(S_+^2+S_-^2)+cS_z^2=\tfrac c2(3S_z^2-\vS^2)+\tfrac{a-b}{4}(S_+^2+S_-^2).
+\]
+Con $2s(s-1)=\frac32$:
+\[
+H_{\rm int}=A(3S_z^2-\vS^2)+B(S_+^2+S_-^2),\qquad A=\frac{eQ}{3\hb^2}\left(\frac{\partial^2\phi}{\partial z^2}\right)_0,\quad B=\frac{eQ}{6\hb^2}\left[\left(\frac{\partial^2\phi}{\partial x^2}\right)_0-\left(\frac{\partial^2\phi}{\partial y^2}\right)_0\right].
+\]
+\textbf{Matriz.} $(3S_z^2-\vS^2)\ket m=\hb^2(3m^2-\frac{15}{4})\ket m$: da $+3\hb^2$ para $m=\pm\frac32$ y $-3\hb^2$ para $m=\pm\frac12$. $S_+^2$ conecta $m\to m+2$: $\mel{\tfrac32}{S_+^2}{-\tfrac12}=\mel{\tfrac12}{S_+^2}{-\tfrac32}=2\sqrt3\,\hb^2$. La matriz se separa en dos bloques idénticos ($\Delta m=\pm2$), en las bases $\{\ket{\frac32},\ket{-\frac12}\}$ y $\{\ket{-\frac32},\ket{\frac12}\}$:
+\[
+\hb^2\begin{pmatrix}3A&2\sqrt3B\\2\sqrt3B&-3A\end{pmatrix}\quad\Rightarrow\quad
+E_\pm=\pm\hb^2\sqrt{9A^2+12B^2}\quad(\text{cada uno doblemente degenerado}).
+\]
+Autokets (sin normalizar): en el primer bloque $\ket{E_\pm}\propto2\sqrt3B\,\ket{\tfrac32}+\left(\pm\sqrt{9A^2+12B^2}-3A\right)\ket{-\tfrac12}$, y lo mismo en el segundo bloque con $\ket{\frac32}\to\ket{-\frac32}$, $\ket{-\frac12}\to\ket{\frac12}$.
+
+\textbf{Degeneración:} sí, cada nivel es doble. Es la \emph{degeneración de Kramers}: $H_{\rm int}$ es invariante bajo inversión temporal y el espín es semientero. Si $B=0$ (simetría axial) los niveles son $\pm3A\hb^2$ con los pares $m=\pm\frac32$ y $m=\pm\frac12$. (Verificado diagonalizando simbólicamente.)
+
+%----------------------------------------------------------------------
+\ejercicio{Electrón $p$ en el potencial $\lambda(x^2-y^2)$}{Sakurai, Problema 5.9}
+\begin{enun}
+Un electrón en un orbital $p$, $\ket{n,l=1,m=\pm1,0}$ (sin espín), está sometido a $V=\lambda(x^2-y^2)$. (a) Obtenga los autoestados ``correctos'' de orden cero que diagonalizan la perturbación y muestre que la degeneración triple se rompe completamente. (b) Como $V$ es invariante bajo inversión temporal y no queda degeneración, cada autoestado debe ir a sí mismo (salvo fase) bajo inversión temporal. Compruébelo.
+\end{enun}
+\sol
+\textbf{(a)} $x^2-y^2=r^2\sin^2\theta\cos2\varphi=\sqrt{\frac{8\pi}{15}}r^2(Y_2^2+Y_2^{-2})$: sólo componentes $q=\pm2$ de rango 2. Por la regla $m'=m+q$:
+\begin{itemize}
+\item Todos los diagonales son cero (no hay $q=0$).
+\item Sólo se conectan $m=-1\leftrightarrow m=+1$. El estado $m=0$ no se acopla con nada.
+\end{itemize}
+El único elemento no nulo es (usando el Ej.~4)
+\[
+I\equiv\mel{n11}{V}{n1,-1}=\lambda\langle r^2\rangle_{n1}\,\mel{1,1}{\sin^2\theta\cos2\varphi}{1,-1}=-\frac25\lambda\langle r^2\rangle_{n1}.
+\]
+En la base $(m=1,0,-1)$:
+\[
+V\doteq\begin{pmatrix}0&0&I\\0&0&0\\I&0&0\end{pmatrix}\ \Rightarrow\
+\begin{cases}
+\ket{n10}: & \Delta E=0\\
+\frac{1}{\sqrt2}(\ket{n11}+\ket{n1,-1})\propto p_y: & \Delta E=I=-\frac25\lambda\langle r^2\rangle\\
+\frac{1}{\sqrt2}(\ket{n11}-\ket{n1,-1})\propto p_x: & \Delta E=-I=+\frac25\lambda\langle r^2\rangle
+\end{cases}
+\]
+Tres energías distintas: degeneración rota. \textbf{Chequeo físico:} $p_x$ tiene su densidad a lo largo de $x$, donde $x^2-y^2>0$, así que su energía sube ($\lambda>0$); $\langle\hat x^2\rangle_{p_x}-\langle\hat y^2\rangle_{p_x}=\frac35-\frac15=\frac25$ \checkmark.
+
+\textbf{(b)} Para momento angular orbital, $\Theta\ket{l,m}=(-1)^m\ket{l,-m}$ (con $\Theta$ antiunitario y coeficientes reales). Entonces $\Theta\ket{n10}=\ket{n10}$ y
+\[
+\Theta\,\tfrac{1}{\sqrt2}(\ket{11}\pm\ket{1,-1})=\tfrac{1}{\sqrt2}(-\ket{1,-1}\mp\ket{11})=\mp\tfrac{1}{\sqrt2}(\ket{11}\pm\ket{1,-1}).
+\]
+Cada autoestado va a sí mismo salvo un signo \checkmark.
+
+%======================================================================
+\section{Ejercicios propuestos (con respuesta)}\label{sec:prop}
+%======================================================================
+Intenta resolverlos con el algoritmo de la Sec.~\ref{sec:reglas} antes de mirar las respuestas (al final).
+
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em,itemsep=6pt]
+\item \textbf{(Reglas de selección, sin calcular.)} ¿Cuáles de estos elementos son necesariamente cero? \
+(a) $\mel{3,1,1}{z}{2,1,0}$; \ (b) $\mel{2,1,1}{x+iy}{2,0,0}$; \ (c) $\mel{3,2,2}{xy}{3,0,0}$; \ (d) $\mel{3,2,1}{xz}{2,1,-1}$; \ (e) $\mel{l=1,m=1}{Y_3^0}{l=1,m=1}$.
+\item \textbf{(WE para $\vJ$.)} Usando WE (convención de Zettili) y $\rme{j}{J}{j}=\hb\sqrt{j(j+1)}$,\\ reobtenga $\mel{j,m+1}{J_+}{jm}$. \emph{Pista:} $J_{+1}=-J_+/\sqrt2$.
+\item \textbf{(Promedios angulares.)} Calcule, usando $\cos^2\theta=\frac13+\frac43\sqrt{\frac\pi5}Y_2^0$ y la fórmula de $\mel{lm}{Y_2^0}{lm}$: \ $\mel{1,0}{\cos^2\theta}{1,0}$ y $\mel{1,\pm1}{\cos^2\theta}{1,\pm1}$. Compruebe que la traza sobre $m$ vale $3\cdot\frac13$.
+\item \textbf{(Rango 2 en $l=1$.)} Con el ``traductor rápido'' de la Sec.~4, calcule $\mel{1,1}{x^2/r^2}{1,1}$ y $\mel{1,-1}{x^2/r^2}{1,1}$.
+\item \textbf{(Cuadrupolo en otros $m$.)} Para un núcleo con $j=\frac32$ y momento cuadrupolar $Q$, calcule $e\mel{\tfrac32,m}{3z^2-r^2}{\tfrac32,m}$ para $m=\pm\frac32,\pm\frac12$.
+\item \textbf{(Landé.)} Calcule $g_j$ para $^2D_{3/2}$ y $^2D_{5/2}$ y los corrimientos Zeeman de $^2D_{5/2}$.
+\item \textbf{(Multipolos permitidos.)} ¿Qué rangos $k$ pueden tener valor esperado no nulo en $\ket{j=\frac32,m}$? Si además $\T{k}{q}$ tiene paridad $(-1)^k$ y el estado paridad definida, ¿cuáles sobreviven?
+\item \textbf{(Casimir.)} Verifique que $T=xy$ satisface $\sum_i[L_i,[L_i,T]]=6\hb^2T$, es decir, es de rango 2 puro, mientras que $x^2$ no lo es.
+\item \textbf{(Proyección, $j'\neq j$.)} ¿Por qué no se puede usar el teorema de proyección para calcular $\mel{l=1,s=\frac12,j=\frac32,m}{S_z}{l=1,s=\frac12,j=\frac12,m}$? ¿Con qué se calcula? Calcúlelo para $m=\frac12$.
+\end{enumerate}
+
+\subsection*{Respuestas}
+\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=2.2em]
+\item (a) Cero: $l=1\to l'=1$ con operador impar (paridad). (b) Posible: $q=+1$, $0\to1$, $\Delta l=1$. (c) Posible: $xy$ tiene $q=\pm2$, $m:0\to2$, $l:0\to2$. (d) Cero: $xz$ sólo tiene $q=\pm1$, pero $m'-m=2$. (e) Cero: triángulo $|1-3|=2>1$.
+\item $\displaystyle\mel{j,m+1}{J_{+1}}{jm}=\cg{j}{1}{m}{1}{j}{m+1}\hb\sqrt{j(j+1)}=-\sqrt{\frac{(j-m)(j+m+1)}{2j(j+1)}}\;\hb\sqrt{j(j+1)}$,\\ luego $\mel{j,m+1}{J_+}{jm}=-\sqrt2\,\mel{j,m+1}{J_{+1}}{jm}=\hb\sqrt{(j-m)(j+m+1)}$ \checkmark.
+\item $\frac35$ y $\frac15$; traza $\frac35+\frac15+\frac15=1$ \checkmark.
+\item $x^2=\frac{r^2}{3}-\frac{\sqrt6}{6}T_0+\frac12(T_2+T_{-2})$.\\ $\mel{1,1}{x^2/r^2}{1,1}=\frac{1}{2}\left(1-\langle\cos^2\theta\rangle_{11}\right)=\frac25$; \ $\mel{1,-1}{x^2/r^2}{1,1}=\frac12\mel{1,-1}{\tfrac{x^2-y^2}{r^2}}{1,1}=-\frac15$.
+\item $e\mel{jm}{3z^2-r^2}{jm}=Q\frac{3m^2-j(j+1)}{j(2j-1)}$: $Q$ para $m=\pm\frac32$ y $-Q$ para $m=\pm\frac12$.
+\item $g(^2D_{3/2})=\frac45$, $g(^2D_{5/2})=\frac65$; $\Delta E=\frac65\mu_BB\,m_j$: $\pm3,\ \pm\frac95,\ \pm\frac35$ en unidades de $\mu_BB$.
+\item $k\le2j=3$: $k=0,1,2,3$. Con paridad $(-1)^k$: sólo $k=0,2$ (monopolo y cuadrupolo eléctricos). ($k=1,3$ sólo para operadores axiales, p.\ ej.\ momentos magnéticos.)
+\item $xy=\frac{T_2-T_{-2}}{2i}$ es rango 2 puro; $x^2$ contiene el escalar $r^2/3$ (para el cual el doble conmutador da $0$).
+\item Porque los estados pertenecen a multipletos distintos ($j'\neq j$) y $\vJ$ no los conecta. Se usa WE o, más directo, la descomposición en CG: $\ket{\frac32\frac12}=\sqrt{\frac23}\ket{0\uparrow}+\sqrt{\frac13}\ket{1\downarrow}$, $\ket{\frac12\frac12}=-\sqrt{\frac13}\ket{0\uparrow}+\sqrt{\frac23}\ket{1\downarrow}$ $\Rightarrow$ $\mel{\tfrac32\tfrac12}{S_z}{\tfrac12\tfrac12}=\frac{\hb}{2}\left(-\frac{\sqrt2}{3}-\frac{\sqrt2}{3}\right)=-\frac{\sqrt2}{3}\hb$.
+\end{enumerate}
+
+\vspace{1em}
+\begin{fuente}
+\small\textbf{Nota sobre las fuentes.} Los enunciados de Zettili se tomaron del PDF de tu carpeta \texttt{Bibliografías} (2.ª ed.). Los de Sakurai corresponden a la 2.ª edición (Sakurai \& Napolitano), cuya numeración coincide con el solucionario de Napolitano de la misma carpeta; en la edición revisada (1994) y en la 3.ª edición (2020) la numeración de los problemas del Cap.\ 3 puede diferir. Todas las respuestas numéricas se verificaron simbólicamente.
+\end{fuente}
+
+
+\end{document}

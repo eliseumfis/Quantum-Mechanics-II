@@ -1,0 +1,372 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[a4paper,landscape,margin=1.1cm,top=1.45cm,bottom=1.3cm,headheight=12pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{multicol}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=NavyBlue]{hyperref}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\rme}[3]{\langle #1\| #2\| #3\rangle}
+\newcommand{\cg}[6]{\langle #1,#2;#3,#4|#5,#6\rangle}
+\newcommand{\T}[2]{T^{(#1)}_{#2}}
+\newcommand{\hb}{\hbar}
+\newcommand{\vJ}{\vec J}\newcommand{\vL}{\vec L}\newcommand{\vS}{\vec S}\newcommand{\vI}{\vec I}\newcommand{\vr}{\vec r}\newcommand{\vV}{\vec V}
+\newcommand{\Zec}[1]{{\scriptsize\color{Gray}[Z~#1]}}
+
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.1em}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+\titleformat{\section}{\normalsize\bfseries\color{NavyBlue!85!black}}{\thesection.}{0.4em}{}[\vspace{-3pt}{\color{NavyBlue!60}\rule{\columnwidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\subsection}{\small\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\tcbset{boxrule=0.5pt,arc=1.5pt,left=3pt,right=3pt,top=2pt,bottom=2pt,colback=NavyBlue!4,colframe=NavyBlue!60!black}
+\newtcolorbox{caja}{}
+\newtcolorbox{ojo}{colback=BrickRed!4,colframe=BrickRed!70!black}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\bfseries Formulario: tensores irreducibles, Wigner--Eckart y aplicaciones atómicas}
+\fancyhead[R]{\small Convención de Zettili}
+\fancyfoot[C]{\small\thepage}
+
+\begin{document}
+\small
+\begin{center}
+{\Large\bfseries Formulario --- Tensores irreducibles y teorema de Wigner--Eckart}\\[1pt]
+{\footnotesize Todo en la \textbf{convención de Zettili} (\emph{Quantum Mechanics: Concepts and Applications}, 2.ª ed., Cap.\ 7) · fase de Condon--Shortley · \Zec{x.y} = ecuación de Zettili · resume la guía, el ejercicio del H $n=2$, la colección de ejercicios en átomos y las visualizaciones}
+\end{center}
+\vspace{-4pt}
+\begin{multicols}{2}
+
+%=====================================================
+\section{Convención y conversión}
+\begin{caja}
+\textbf{Wigner--Eckart (Zettili)} \Zec{7.324}
+\[
+\mel{j',m'}{\T{k}{q}}{j,m}=\cg{j}{k}{m}{q}{j'}{m'}\,\rme{j'}{T^{(k)}}{j}
+\]
+CG: primero el ket $(j,m)$, luego el operador $(k,q)$; resultado = bra $(j',m')$.
+\end{caja}
+Otras convenciones (sólo cambia el reducido):
+\[
+\rme{j'}{T}{j}_{\rm Sakurai}=\sqrt{2j+1}\,\rme{j'}{T}{j},\qquad
+\rme{j'}{T}{j}_{\rm Edmonds}=\sqrt{2j'+1}\,\rme{j'}{T}{j}.
+\]
+Edmonds: $\mel{j'm'}{T_q}{jm}=(-1)^{j'-m'}\!\begin{pmatrix}j'&k&j\\-m'&q&m\end{pmatrix}\!\rme{j'}{T}{j}_{\rm E}$.\\
+Relación CG--$3j$: $\cg{j}{k}{m}{q}{j'}{m'}=(-1)^{j'-m'}\sqrt{2j'+1}\begin{pmatrix}j'&k&j\\-m'&q&m\end{pmatrix}$.\\
+\textbf{Cocientes de elementos de matriz y resultados en función de una cantidad medida ($Q$, $\mu$, $g$) no dependen de la convención.}
+
+%=====================================================
+\section{Momento angular}
+$[J_x,J_y]=i\hb J_z$ (cíclico), \ $[\vJ^2,J_i]=0$, \ $J_\pm=J_x\pm iJ_y$, \ $[J_z,J_\pm]=\pm\hb J_\pm$, \ $[J_+,J_-]=2\hb J_z$.
+\[
+\vJ^2\ket{j,m}=\hb^2j(j+1)\ket{j,m},\quad J_z\ket{j,m}=\hb m\ket{j,m},
+\]
+\[
+J_\pm\ket{j,m}=\hb\sqrt{j(j+1)-m(m\pm1)}\,\ket{j,m\pm1}=\hb\sqrt{(j\mp m)(j\pm m+1)}\ket{j,m\pm1}.
+\]
+$J_+J_-=\vJ^2-J_z^2+\hb J_z$; \ $\langle J_x\rangle=\langle J_y\rangle=0$; \ $\langle J_x^2\rangle=\langle J_y^2\rangle=\frac{\hb^2}{2}[j(j+1)-m^2]$ en $\ket{j,m}$.\\
+Espín $\frac12$: $\vS=\frac\hb2\vec\sigma$; $\sigma_x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, $\sigma_y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$, $\sigma_z=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$.\\
+$j=1$ (base $m=1,0,-1$): $J_+=\hb\sqrt2\left(\begin{smallmatrix}0&1&0\\0&0&1\\0&0&0\end{smallmatrix}\right)$, \ $J_y=\frac{\hb}{\sqrt2}\left(\begin{smallmatrix}0&-i&0\\i&0&-i\\0&i&0\end{smallmatrix}\right)$, \ $(J_y/\hb)^3=J_y/\hb$.\\
+Espín--órbita: $\vL\cdot\vS=\frac12(\vJ^2-\vL^2-\vS^2)\to\frac{\hb^2}{2}[j(j+1)-l(l+1)-s(s+1)]$.
+
+%=====================================================
+\section{Rotaciones}
+$\hat R(\alpha,\beta,\gamma)=e^{-i\alpha J_z/\hb}e^{-i\beta J_y/\hb}e^{-i\gamma J_z/\hb}$; \ $\hat R\ket{j,m}=\sum_{m'}D^{(j)}_{m'm}\ket{j,m'}$,
+\[
+D^{(j)}_{m'm}(\alpha,\beta,\gamma)=e^{-i(m'\alpha+m\gamma)}d^{(j)}_{m'm}(\beta),\quad d^{(j)}_{m'm}=\mel{j,m'}{e^{-i\beta J_y/\hb}}{j,m}.
+\]
+\textbf{Fórmula de Wigner:}
+\[
+d^{(j)}_{m'm}=\sum_k\frac{(-1)^{k-m+m'}\sqrt{(j+m)!(j-m)!(j+m')!(j-m')!}}{(j+m-k)!\,k!\,(j-k-m')!\,(k-m+m')!}\,c^{2j-2k+m-m'}s^{2k-m+m'}
+\]
+con $c=\cos\frac\beta2$, $s=\sin\frac\beta2$.
+\[
+d^{(1/2)}=\begin{pmatrix}\cos\frac\beta2&-\sin\frac\beta2\\ \sin\frac\beta2&\cos\frac\beta2\end{pmatrix},\
+d^{(1)}=\begin{pmatrix}\frac{1+\cos\beta}{2}&-\frac{\sin\beta}{\sqrt2}&\frac{1-\cos\beta}{2}\\ \frac{\sin\beta}{\sqrt2}&\cos\beta&-\frac{\sin\beta}{\sqrt2}\\ \frac{1-\cos\beta}{2}&\frac{\sin\beta}{\sqrt2}&\frac{1+\cos\beta}{2}\end{pmatrix}
+\]
+Propiedades: $d^{(j)}_{m'm}(-\beta)=d^{(j)}_{mm'}(\beta)=(-1)^{m-m'}d^{(j)}_{m'm}(\beta)$; \ $\sum_m|d^{(j)}_{m'm}|^2=1$; \ $d^{(j)}(2\pi)=(-1)^{2j}$.\\
+\textbf{Con armónicos} \Zec{7.242}: $D^{(l)}_{m0}(\alpha,\beta,0)=\sqrt{\frac{4\pi}{2l+1}}\,Y^*_{lm}(\beta,\alpha)$, \ $d^{(l)}_{00}=P_l(\cos\beta)$.\\
+Rotar $\ket{l,0}$: $P(m')=\frac{4\pi}{2l+1}|Y_{lm'}(\beta,0)|^2$; para $l=2$: $P(0)=\frac14(3\cos^2\beta-1)^2$, $P(\pm1)=\frac32\sin^2\beta\cos^2\beta$, $P(\pm2)=\frac38\sin^4\beta$.\\
+\textbf{Identidades} (Zettili Ej.\ 7.19 = Sakurai 3.25):
+\[
+\sum_m m\,|d^{(j)}_{mm'}|^2=m'\cos\beta,\qquad
+\sum_m m^2|d^{(j)}_{m'm}|^2=\tfrac12j(j+1)\sin^2\beta+m'^2\,\tfrac12(3\cos^2\beta-1).
+\]
+\textbf{Operadores rotados}: $\hat R^\dagger S\hat R=S$ (escalar); \ $\hat R^\dagger V_i\hat R=\sum_jR_{ij}V_j$; \ $\hat R^\dagger \T{k}{q}\hat R=\sum_{q'}D^{(k)*}_{qq'}\T{k}{q'}$ \Zec{7.318}.\\
+En torno a $y$: $e^{i\beta J_y/\hb}J_ze^{-i\beta J_y/\hb}=J_z\cos\beta-J_x\sin\beta$; \ $e^{i\alpha J_z/\hb}A_xe^{-i\alpha J_z/\hb}=A_x\cos\alpha-A_y\sin\alpha$. {\footnotesize\color{BrickRed}(Zettili Ej.\ 7.15c escribe $+A_y\sin\alpha$: con $[J_z,A_x]=i\hb A_y$ el signo correcto es $-$.)}\\
+\textbf{Serie de Clebsch--Gordan} \Zec{7.240}:
+\[
+D^{(j_1)}_{m_1m_1'}D^{(j_2)}_{m_2m_2'}=\sum_{j,m,m'}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}\cg{j_1}{j_2}{m_1'}{m_2'}{j}{m'}D^{(j)}_{mm'}.
+\]
+
+%=====================================================
+\section{Coeficientes de Clebsch--Gordan}
+$\ket{j,m}=\sum_{m_1,m_2}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}\ket{j_1,m_1;j_2,m_2}$ (reales).\\
+\textbf{Selección:} $m=m_1+m_2$; \ $|j_1-j_2|\le j\le j_1+j_2$; \ $\cg{l_1}{l_2}{0}{0}{l}{0}=0$ si $l_1+l_2+l$ impar.\\
+\textbf{Fase:} $\cg{j_1}{j_2}{j_1}{j-j_1}{j}{j}>0$.\\
+\textbf{Ortogonalidad:} $\sum_{m_1m_2}\langle\cdot|j,m\rangle\langle\cdot|j',m'\rangle=\delta_{jj'}\delta_{mm'}$; \ $\sum_{jm}\langle m_1m_2|jm\rangle\langle m_1'm_2'|jm\rangle=\delta_{m_1m_1'}\delta_{m_2m_2'}$.\\
+\textbf{Simetrías:} $\cg{j_2}{j_1}{m_2}{m_1}{j}{m}=(-1)^{j_1+j_2-j}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}$;\\ $\cg{j_1}{j_2}{-m_1}{-m_2}{j}{-m}=(-1)^{j_1+j_2-j}\cg{j_1}{j_2}{m_1}{m_2}{j}{m}$.\\
+\textbf{Recursión} (de $J_\pm=J_{1\pm}+J_{2\pm}$):
+$\sqrt{(j\mp m)(j\pm m+1)}\langle m_1,m_2|j,m\pm1\rangle=\sqrt{(j_1\mp m_1+1)(j_1\pm m_1)}\langle m_1\mp1,m_2|j,m\rangle+\sqrt{(j_2\mp m_2+1)(j_2\pm m_2)}\langle m_1,m_2\mp1|j,m\rangle$.\\
+\textbf{Fórmula de Racah:}\ $\cg{j_1}{j_2}{m_1}{m_2}{j}{m}=\delta_{m,m_1+m_2}\sqrt{\frac{(2j+1)(j+j_1-j_2)!(j-j_1+j_2)!(j_1+j_2-j)!}{(j_1+j_2+j+1)!}}$\\
+$\times\sqrt{(j+m)!(j-m)!(j_1\pm m_1)!(j_2\pm m_2)!}\,\sum_k\frac{(-1)^k}{k!(j_1+j_2-j-k)!(j_1-m_1-k)!(j_2+m_2-k)!(j-j_2+m_1+k)!(j-j_1-m_2+k)!}$\\
+(con $(j_1\pm m_1)!\equiv(j_1+m_1)!(j_1-m_1)!$).
+
+\subsection*{Fórmulas cerradas}
+{\renewcommand{\arraystretch}{1.45}\footnotesize
+\begin{tabular}{@{}l@{}}
+$\cg{j}{\frac12}{m\mp\frac12}{\pm\frac12}{j+\frac12}{m}=\sqrt{\frac{j\pm m+\frac12}{2j+1}}$,\quad
+$\cg{j}{\frac12}{m\mp\frac12}{\pm\frac12}{j-\frac12}{m}=\mp\sqrt{\frac{j\mp m+\frac12}{2j+1}}$\\
+$\cg{j}{1}{m}{0}{j+1}{m}=\sqrt{\frac{(j-m+1)(j+m+1)}{(2j+1)(j+1)}}$,\quad $\cg{j}{1}{m}{0}{j}{m}=\frac{m}{\sqrt{j(j+1)}}$\\
+$\cg{j}{1}{m}{0}{j-1}{m}=-\sqrt{\frac{(j-m)(j+m)}{j(2j+1)}}$\\
+$\cg{j}{1}{m\mp1}{\pm1}{j+1}{m}=\sqrt{\frac{(j\pm m)(j\pm m+1)}{(2j+1)(2j+2)}}$\\
+$\cg{j}{1}{m\mp1}{\pm1}{j}{m}=\mp\sqrt{\frac{(j\pm m)(j\mp m+1)}{2j(j+1)}}$,\quad
+$\cg{j}{1}{m\mp1}{\pm1}{j-1}{m}=\sqrt{\frac{(j\mp m)(j\mp m+1)}{2j(2j+1)}}$\\
+$\cg{j}{2}{m}{0}{j}{m}=\frac{3m^2-j(j+1)}{\sqrt{(2j-1)j(j+1)(2j+3)}}$,\quad $\cg{j}{2}{j}{0}{j}{j}=\sqrt{\frac{j(2j-1)}{(j+1)(2j+3)}}$\\
+$\cg{j}{2}{j}{-2}{j}{j-2}=\sqrt{\frac{6}{(j+1)(2j+3)}}$
+\end{tabular}}
+
+{\footnotesize\color{BrickRed}Errata Zettili Ej.\ 7.21: la pista $\cg{j}{2}{m}{0}{j}{m}$ trae un $(-1)^{j-m}$ que sobra.}
+
+\subsection*{Casos explícitos}
+$\frac12\otimes\frac12$: $\ket{1,1}=\ket{\uparrow\uparrow}$, $\ket{1,0}=\frac{\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}}{\sqrt2}$, $\ket{1,-1}=\ket{\downarrow\downarrow}$, $\ket{0,0}=\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2}$.\\
+$1\otimes\frac12$ (base $\ket{m_l,m_s}$):
+$\ket{\frac32,\frac12}=\sqrt{\frac23}\ket{0,\uparrow}+\sqrt{\frac13}\ket{1,\downarrow}$;\
+$\ket{\frac12,\frac12}=-\sqrt{\frac13}\ket{0,\uparrow}+\sqrt{\frac23}\ket{1,\downarrow}$;\
+$\ket{\frac12,-\frac12}=-\sqrt{\frac23}\ket{-1,\uparrow}+\sqrt{\frac13}\ket{0,\downarrow}$.\\
+$1\otimes1$: $\ket{2,1}=\frac{\ket{1,0}+\ket{0,1}}{\sqrt2}$, $\ket{2,0}=\frac{\ket{1,-1}+2\ket{0,0}+\ket{-1,1}}{\sqrt6}$, $\ket{1,1}=\frac{\ket{1,0}-\ket{0,1}}{\sqrt2}$, $\ket{1,0}=\frac{\ket{1,-1}-\ket{-1,1}}{\sqrt2}$, $\ket{0,0}=\frac{\ket{1,-1}-\ket{0,0}+\ket{-1,1}}{\sqrt3}$.\\
+Útiles: $\cg{1}{1}{m}{-m}{0}{0}=\frac{(-1)^{1-m}}{\sqrt3}$; \ $\cg{1}{1}{0}{0}{2}{0}=\sqrt{\frac23}$; \ $\cg{1}{2}{0}{0}{1}{0}=-\sqrt{\frac25}$; \ $\cg{2}{2}{0}{0}{2}{0}=-\sqrt{\frac27}$; \ $\cg{1}{1}{0}{0}{1}{0}=0$.
+
+%=====================================================
+\section{Armónicos esféricos}
+$Y_{lm}(\theta,\varphi)=(-1)^m\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}P_l^m(\cos\theta)e^{im\varphi}$ ($m\ge0$), \ $Y_{l,-m}=(-1)^mY^*_{lm}$.\\
+$\int Y^*_{l'm'}Y_{lm}d\Omega=\delta_{ll'}\delta_{mm'}$; \ paridad $Y_{lm}(-\hat n)=(-1)^lY_{lm}(\hat n)$; \ $\vL^2Y_{lm}=\hb^2l(l+1)Y_{lm}$.
+{\renewcommand{\arraystretch}{1.5}\footnotesize
+\begin{tabular}{@{}ll@{}}
+$Y_{00}=\frac{1}{\sqrt{4\pi}}$ & \\
+$Y_{10}=\sqrt{\frac{3}{4\pi}}\cos\theta=\sqrt{\frac{3}{4\pi}}\frac zr$ & $Y_{1,\pm1}=\mp\sqrt{\frac{3}{8\pi}}\sin\theta e^{\pm i\varphi}=\mp\sqrt{\frac{3}{8\pi}}\frac{x\pm iy}{r}$\\
+$Y_{20}=\sqrt{\frac{5}{16\pi}}(3\cos^2\theta-1)$ & $Y_{2,\pm1}=\mp\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta e^{\pm i\varphi}$\\
+$Y_{2,\pm2}=\sqrt{\frac{15}{32\pi}}\sin^2\theta e^{\pm2i\varphi}$ & $r^2Y_{2,\pm1}=\mp\sqrt{\frac{15}{8\pi}}(x\pm iy)z$
+\end{tabular}}
+
+\textbf{Inversiones:}
+$x=r\sqrt{\frac{2\pi}{3}}(Y_{1,-1}-Y_{11})$, \ $y=ir\sqrt{\frac{2\pi}{3}}(Y_{1,-1}+Y_{11})$, \ $z=r\sqrt{\frac{4\pi}{3}}Y_{10}$;\\
+$xz=r^2\sqrt{\frac{2\pi}{15}}(Y_{2,-1}-Y_{21})$, \ $yz=ir^2\sqrt{\frac{2\pi}{15}}(Y_{2,-1}+Y_{21})$, \ $xy=ir^2\sqrt{\frac{2\pi}{15}}(Y_{2,-2}-Y_{22})$;\\
+$x^2-y^2=r^2\sqrt{\frac{8\pi}{15}}(Y_{22}+Y_{2,-2})$, \ $3z^2-r^2=r^2\sqrt{\frac{16\pi}{5}}Y_{20}$, \ $\cos^2\theta=\frac13+\frac43\sqrt{\frac\pi5}Y_{20}$.\\
+\textbf{Teorema de adición:} $P_l(\hat n\cdot\hat n')=\frac{4\pi}{2l+1}\sum_mY^*_{lm}(\hat n')Y_{lm}(\hat n)$.\\
+\textbf{Producto} \Zec{7.243}: $Y_{l_1m_1}Y_{l_2m_2}=\sum_{l,m}\sqrt{\frac{(2l_1+1)(2l_2+1)}{4\pi(2l+1)}}\cg{l_1}{l_2}{0}{0}{l}{0}\cg{l_1}{l_2}{m_1}{m_2}{l}{m}Y_{lm}$.
+\begin{caja}
+\textbf{Integral de tres armónicos (Gaunt)} \Zec{7.244}
+\[
+\int Y^*_{lm}Y_{l_1m_1}Y_{l_2m_2}d\Omega=\sqrt{\tfrac{(2l_1+1)(2l_2+1)}{4\pi(2l+1)}}\cg{l_1}{l_2}{0}{0}{l}{0}\cg{l_1}{l_2}{m_1}{m_2}{l}{m}
+\]
+Reglas: $m=m_1+m_2$; triángulo; $l_1+l_2+l$ par.
+\end{caja}
+\textbf{Elementos angulares útiles:}
+\[
+\mel{l+1,m}{\cos\theta}{l,m}=\sqrt{\tfrac{(l+1)^2-m^2}{(2l+1)(2l+3)}},\quad \mel{l-1,m}{\cos\theta}{l,m}=\sqrt{\tfrac{l^2-m^2}{(2l-1)(2l+1)}}
+\]
+\[
+\mel{l,m}{3\cos^2\theta-1}{l,m}=\tfrac{2[l(l+1)-3m^2]}{(2l-1)(2l+3)},\quad \mel{l,m}{\cos^2\theta}{l,m}=\tfrac{2l^2+2l-1-2m^2}{(2l-1)(2l+3)}
+\]
+\[
+\mel{l,m}{Y_{20}}{l,m}=\sqrt{\tfrac{5}{4\pi}}\tfrac{l(l+1)-3m^2}{(2l-1)(2l+3)},\quad
+\mel{l,m+2}{Y_{22}}{l,m}=-\sqrt{\tfrac{15}{8\pi}}\tfrac{\sqrt{(l-m-1)(l-m)(l+m+1)(l+m+2)}}{(2l-1)(2l+3)}
+\]
+Para $l=1$: $\mel{1,\pm1}{Y_{20}}{1,\pm1}=-\frac{1}{2\sqrt{5\pi}}$, $\mel{1,0}{Y_{20}}{1,0}=\frac{1}{\sqrt{5\pi}}$, $\mel{1,1}{Y_{22}}{1,-1}=-\sqrt{\frac{3}{10\pi}}$; \ $\mel{1,0}{\cos^2\theta}{1,0}=\frac35$, $\mel{1,\pm1}{\cos^2\theta}{1,\pm1}=\frac15$.
+
+%=====================================================
+\section{Operadores escalares y vectoriales}
+\textbf{Escalar:} $[J_i,S]=0$ $\Rightarrow$ $\mel{j',m'}{S}{j,m}=\delta_{jj'}\delta_{mm'}\rme{j}{S}{j}$ \Zec{7.325}.\\
+\textbf{Vector:} $[J_i,V_j]=i\hb\varepsilon_{ijk}V_k$; \ $[J_z,V_\pm]=\pm\hb V_\pm$, \ $[J_\pm,V_\pm]=0$, \ $[J_\pm,V_\mp]=\pm2\hb V_z$.
+\begin{caja}
+\textbf{Componentes esféricas} \Zec{7.295}
+\[
+V_{+1}=-\tfrac{V_x+iV_y}{\sqrt2},\quad V_0=V_z,\quad V_{-1}=\tfrac{V_x-iV_y}{\sqrt2}
+\]
+$V_x=\frac{V_{-1}-V_{+1}}{\sqrt2}$, \ $V_y=\frac{i(V_{-1}+V_{+1})}{\sqrt2}$. \ Para $\vr$: $r_q=\sqrt{\frac{4\pi}{3}}\,rY_{1q}$.
+\end{caja}
+$[J_z,V_q]=\hb qV_q$, \ $[J_\pm,V_q]=\hb\sqrt{(1\mp q)(2\pm q)}V_{q\pm1}$ \Zec{7.298--7.299}.\\
+$\vec U\cdot\vV=\sum_q(-1)^qU_qV_{-q}=U_0V_0-U_{+1}V_{-1}-U_{-1}V_{+1}$; \ $\vJ\cdot\vV=J_zV_0+\frac{1}{\sqrt2}(J_+V_{-1}-J_-V_{+1})$.\\
+Hermiticidad: $V_q^\dagger=(-1)^qV_{-q}$; en general $(\T{k}{q})^\dagger=(-1)^q\T{k}{-q}$.
+
+%=====================================================
+\section{Tensores}
+\textbf{Cartesiano $\to$ irreducible} \Zec{7.301--7.304}: $3\otimes3=1\oplus3\oplus5$
+\[
+T_{ij}=\underbrace{\tfrac13\delta_{ij}\textstyle\sum_kT_{kk}}_{k=0}+\underbrace{\tfrac12(T_{ij}-T_{ji})}_{k=1}+\underbrace{\tfrac12(T_{ij}+T_{ji})-\tfrac13\delta_{ij}\textstyle\sum T_{kk}}_{k=2}
+\]
+Un tensor de rango $k$ irreducible tiene $2k+1$ componentes (simétrico y sin trazas).
+\begin{caja}
+\textbf{Tensor esférico irreducible de rango $k$} \Zec{7.308--7.309, 7.315, 7.318}
+\[
+[J_z,\T{k}{q}]=\hb q\,\T{k}{q},\qquad [J_\pm,\T{k}{q}]=\hb\sqrt{(k\mp q)(k\pm q+1)}\,\T{k}{q\pm1}
+\]
+$\Leftrightarrow\ [\hat n\cdot\vJ,\T{k}{q}]=\sum_{q'}\T{k}{q'}\mel{k,q'}{\hat n\cdot\vJ}{k,q}$ $\Leftrightarrow$ $\hat R^\dagger\T{k}{q}\hat R=\sum_{q'}D^{(k)*}_{qq'}\T{k}{q'}$.
+\end{caja}
+\textbf{Casimir} (Zettili Ej.\ 7.22): $\sum_i[J_i,[J_i,\T{k}{q}]]=k(k+1)\hb^2\,\T{k}{q}$; \ $[J_x,[J_x,T_q]]=\sum_{q'}T_{q'}\mel{k,q'}{J_x^2}{k,q}$.\\
+\textbf{Construcción:} (i) $\T{k}{q}=Y_{kq}(\vV)$ ($r^kY_{kq}$ con $\vr\to\vV$); (ii) \textbf{producto:} $\T{k}{q}=\sum_{q_1q_2}\cg{k_1}{k_2}{q_1}{q_2}{k}{q}X^{(k_1)}_{q_1}Z^{(k_2)}_{q_2}$.\\
+\textbf{De dos vectores} ($k_1=k_2=1$):
+\[
+\T{0}{0}=-\tfrac{\vec U\cdot\vV}{\sqrt3},\qquad \T{1}{q}=\tfrac{i}{\sqrt2}(\vec U\times\vV)_q,
+\]
+$\T{2}{\pm2}=U_{\pm1}V_{\pm1}=\frac12(U_x\pm iU_y)(V_x\pm iV_y)$,\\
+$\T{2}{\pm1}=\frac{U_{\pm1}V_0+U_0V_{\pm1}}{\sqrt2}=\mp\frac12[(U_x\pm iU_y)V_z+U_z(V_x\pm iV_y)]$,\\
+$\T{2}{0}=\frac{U_{+1}V_{-1}+2U_0V_0+U_{-1}V_{+1}}{\sqrt6}=\frac{2U_zV_z-U_xV_x-U_yV_y}{\sqrt6}$.
+\begin{caja}
+\textbf{Traductor} ($T_q\equiv\T{2}{q}(\vr,\vr)=\sqrt{\frac{8\pi}{15}}r^2Y_{2q}$):\
+$T_{\pm2}=\frac12(x\pm iy)^2$, $T_{\pm1}=\mp(x\pm iy)z$, $T_0=\frac{3z^2-r^2}{\sqrt6}$;\\
+$x^2-y^2=T_2+T_{-2}$, \ $xy=\frac{T_2-T_{-2}}{2i}$, \ $xz=\frac{T_{-1}-T_1}{2}$, \ $yz=\frac{i(T_{-1}+T_1)}{2}$, \ $3z^2-r^2=\sqrt6T_0$;\\
+$z^2=\frac{r^2}{3}+\frac{\sqrt6}{3}T_0$, \ $x^2=\frac{r^2}{3}-\frac{\sqrt6}{6}T_0+\frac12(T_2+T_{-2})$, \ $y^2=\frac{r^2}{3}-\frac{\sqrt6}{6}T_0-\frac12(T_2+T_{-2})$.
+\end{caja}
+$J_z^2=\frac13\vJ^2+\sqrt{\frac23}\,\T{2}{0}(\vJ,\vJ)$, \ $\T{2}{0}(\vJ,\vJ)=\frac{3J_z^2-\vJ^2}{\sqrt6}$; \ $J_\pm^2=2\T{2}{\pm2}(\vJ,\vJ)$; \ $J_x^2-J_y^2=\frac12(J_+^2+J_-^2)$.\\
+\textbf{Paridad:} $r^kY_{kq}$ tiene paridad $(-1)^k$; $\vL,\vS,\vJ$ son axiales (paridad $+$).
+
+%=====================================================
+\section{Teorema de Wigner--Eckart}
+\begin{caja}
+\[
+\mel{j',m'}{\T{k}{q}}{j,m}=\cg{j}{k}{m}{q}{j'}{m'}\rme{j'}{T^{(k)}}{j}
+\]
+\textbf{Selección:} $m'=m+q$; \ $|j-k|\le j'\le j+k$; \ paridad $\pi'\pi_T\pi=+1$ ($l+k+l'$ par para $r^kY_k$ entre orbitales).\\
+\textbf{Cocientes:} $\dfrac{\mel{j'm_1'}{T_{q_1}}{jm_1}}{\mel{j'm_2'}{T_{q_2}}{jm_2}}=\dfrac{\cg{j}{k}{m_1}{q_1}{j'}{m_1'}}{\cg{j}{k}{m_2}{q_2}{j'}{m_2'}}$.
+\end{caja}
+\textbf{Consecuencias:} $k=1$: $\Delta j=0,\pm1$ ($0\not\to0$), $\Delta m=0,\pm1$; $j=0$ sin dipolo. $k=2$: $\Delta j\le2$, $j+j'\ge2$; $j=0,\frac12$ sin cuadrupolo. Valor esperado de $\T{k}{0}$ en $\ket{j,m}$ no nulo sólo si $k\le2j$; $\langle\T{1}{0}\rangle\propto m$, $\langle\T{2}{0}\rangle\propto3m^2-j(j+1)$.
+
+\subsection*{Elementos reducidos (Zettili)}
+{\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{\ }l@{}}
+$\vJ$ \Zec{7.329} & $\rme{j}{J}{j}=\hb\sqrt{j(j+1)}$\\
+$Y_k$ \Zec{7.404} & $\rme{l'}{Y_k}{l}=\sqrt{\frac{(2l+1)(2k+1)}{4\pi(2l'+1)}}\cg{l}{k}{0}{0}{l'}{0}$\\
+$\vr$ & $\rme{n'l'}{r}{nl}=\sqrt{\frac{2l+1}{2l'+1}}\cg{l}{1}{0}{0}{l'}{0}\,I_{n'l',nl}$\\
+$r^kY_k$ & $\rme{n'l'}{r^kY_k}{nl}=I^{(k)}_{n'l',nl}\rme{l'}{Y_k}{l}$
+\end{tabular}}\\
+con $I^{(k)}_{n'l',nl}=\int_0^\infty r^{2+k}R_{n'l'}R_{nl}\,dr$ ($I\equiv I^{(1)}$).\\
+\textbf{Valores:} $\rme{2}{Y_1}{1}=\sqrt{\frac{3}{10\pi}}$, \ $\rme{1}{Y_1}{2}=-\frac{1}{\sqrt{2\pi}}$, \ $\rme{0}{Y_1}{1}=-\sqrt{\frac{3}{4\pi}}$, \ $\rme{1}{Y_2}{1}=-\frac{1}{\sqrt{2\pi}}$, \ $\rme{2}{Y_2}{2}=-\sqrt{\frac{5}{14\pi}}$;\ \ hidrógeno: $\rme{20}{r}{21}=3\sqrt3a_0$, $\rme{21}{r}{20}=-3a_0$.\\
+\textbf{No es simétrico:} para $T$ hermítico, $\rme{j}{T}{j'}=(-1)^{j'-j}\sqrt{\frac{2j'+1}{2j+1}}\,\rme{j'}{T}{j}^*$.
+\begin{caja}
+\textbf{Receta:} 1) componentes esféricas, $k$, $q$, paridad; 2) reglas de selección y base por bloques de $m$; 3) calcular \emph{un} elemento simple ($q=0$, $m=0$ o $m=j$) y dividir por su CG; 4) el resto por cocientes de CG; 5) si es vector y $j'=j$: proyección; 6) verificar (normas, hermiticidad, $j=0,\frac12$).
+\end{caja}
+
+%=====================================================
+\section{Teorema de proyección}
+\begin{caja}
+\Zec{7.335}\quad $\displaystyle\mel{j,m'}{V_q}{j,m}=\frac{\mel{j,m}{\vJ\cdot\vV}{j,m}}{\hb^2j(j+1)}\mel{j,m'}{J_q}{j,m}$\quad (sólo $j'=j$)
+\end{caja}
+$\mel{l,s,j,m}{S_z}{l,s,j,m}=\hb m\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)}$ \Zec{7.337}; \ $\langle L_z\rangle=\hb m-\langle S_z\rangle$.\\
+\textbf{Zeeman débil} \Zec{9.104--9.107}: $H_Z=\frac{\mu_BB}{\hb}(L_z+2S_z)$, \ $E^{(1)}_Z=\mu_BBg_jm_j$,
+\[
+g_j=1+\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)};\quad s=\tfrac12:\ g_{j=l\pm\frac12}=1\pm\tfrac{1}{2l+1}.
+\]
+LS multielectrónico: $g_J=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}$; $\langle\mu_z\rangle=-g_J\mu_BM$.\\
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+$^2S_{1/2}$ & $^2P_{1/2}$ & $^2P_{3/2}$ & $^2D_{3/2}$ & $^2D_{5/2}$ & O $^3P_2$ & Fe $^5D_4$ & Cr $^7S_3$ & Ti $^3F_2$\\
+$2$ & $\frac23$ & $\frac43$ & $\frac45$ & $\frac65$ & $\frac32$ & $\frac32$ & $2$ & $\frac23$\\\midrule
+$^4F_{3/2}$ & Sm$^{3+}$ $^6H_{5/2}$ & Nd$^{3+}$ $^4I_{9/2}$ & & & & & &\\
+$\frac25$ & $\frac27$ & $\frac{8}{11}$ & & & & & &\\
+\bottomrule
+\end{tabular}}
+
+%=====================================================
+\section{Hidrógeno e hidrogenoides}
+$E_n=-\frac{\mathcal R}{n^2}$ ($\mathcal R=13.6$ eV; ion: $\times Z^2$); \ degeneración $n^2$ (sin espín).\\
+\textbf{Funciones radiales} ($a_0=1$; ion: $R^{(Z)}_{nl}(r)=Z^{3/2}R_{nl}(Zr)$):\\
+$R_{10}=2e^{-r}$, \ $R_{20}=\frac{1}{2\sqrt2}(2-r)e^{-r/2}$, \ $R_{21}=\frac{1}{2\sqrt6}re^{-r/2}$,\\
+$R_{30}=\frac{2}{81\sqrt3}(27-18r+2r^2)e^{-r/3}$, \ $R_{31}=\frac{4}{81\sqrt6}(6-r)re^{-r/3}$, \ $R_{32}=\frac{4}{81\sqrt{30}}r^2e^{-r/3}$.\\
+\textbf{Valores esperados} (Zettili ec.\ 9.377 para $\langle r^2\rangle$):
+$\langle r\rangle=\frac{a_0}{2}[3n^2-l(l+1)]$, \ $\langle r^2\rangle=\frac{n^2a_0^2}{2}[5n^2+1-3l(l+1)]$,\\
+$\langle\frac1r\rangle=\frac{1}{n^2a_0}$, \ $\langle\frac1{r^2}\rangle=\frac{1}{n^3(l+\frac12)a_0^2}$, \ $\langle\frac{1}{r^3}\rangle=\frac{1}{n^3l(l+\frac12)(l+1)a_0^3}$.\\
+\textbf{Integrales radiales} ($a_0$; ion: $\times Z^{-k}$):\\
+$I_{20,21}=-3\sqrt3$, $I_{30,31}=-9\sqrt2$, $I_{31,32}=-\frac{9\sqrt5}{2}$, $I_{21,32}=\frac{64}{15\sqrt5}(\frac65)^5\approx4.748$;\\
+$\langle r^2\rangle_{21}=30$, $\langle r^2\rangle_{31}=180$, $\langle r^2\rangle_{32}=126$, $I^{(2)}_{30,32}=45\sqrt{10}$.\\
+{\footnotesize (Signos con $R_{nl}>0$ cerca del origen.)}\\
+\textbf{Estructura fina:} $E_{nj}=-\frac{\mathcal R}{n^2}\big[1+\frac{\alpha^2}{n^2}\big(\frac{n}{j+\frac12}-\frac34\big)\big]$: depende sólo de $n,j$ ($2s_{1/2}$ y $2p_{1/2}$ degenerados salvo Lamb $\approx1.06$ GHz; $2p_{3/2}$ unos $10.9$ GHz arriba).
+
+\subsection*{Dipolo eléctrico}
+\Zec{7.406--7.414, 10.128}\quad $\mel{n'l'm'}{r_q}{nlm}=I_{n'l',nl}\sqrt{\frac{2l+1}{2l'+1}}\cg{l}{1}{0}{0}{l'}{0}\cg{l}{1}{m}{q}{l'}{m'}$\\
+Reglas: $\Delta l=\pm1$, $\Delta m=0,\pm1$.
+{\renewcommand{\arraystretch}{1.6}\footnotesize
+\begin{tabular}{@{}l@{}}
+$\mel{l+1,m\pm1}{Y_{1,\pm1}}{l,m}=\sqrt{\frac{3(l\pm m+1)(l\pm m+2)}{8\pi(2l+1)(2l+3)}}$\\
+$\mel{l-1,m\pm1}{Y_{1,\pm1}}{l,m}=-\sqrt{\frac{3(l\mp m)(l\mp m-1)}{8\pi(2l-1)(2l+1)}}$\\
+$\mel{l+1,m}{Y_{10}}{l,m}=\sqrt{\frac{3[(l+1)^2-m^2]}{4\pi(2l+1)(2l+3)}}$,\ \ $\mel{l-1,m}{Y_{10}}{l,m}=\sqrt{\frac{3(l^2-m^2)}{4\pi(2l-1)(2l+1)}}$
+\end{tabular}}\\
+\textbf{Reglas de suma:} $\sum_{q,m'}|\cg{l}{1}{m}{q}{l'}{m'}|^2=\frac{2l'+1}{2l+1}$ (independiente de $m$) $\Rightarrow$ igual tasa de decaimiento para todo subnivel; ej.: $3d\to2p$: $\frac35$; $p\to s$: $\frac13$.
+
+%=====================================================
+\section{Resultados de aplicaciones}
+\textbf{Stark lineal, $n=2$} ($H'=eEz$, $Z$ general):
+$\mel{200}{z}{210}=-\frac{3a_0}{Z}$;\ $\Delta E=\mp\frac3ZeEa_0$ para $\frac{1}{\sqrt2}(\ket{200}\pm\ket{210})$, $0$ para $\ket{21,\pm1}$. Dipolo $\langle z\rangle_\pm=\mp\frac{3a_0}{Z}$. Con $V=x$: mismos autovalores (acopla $\ket{200}$ con $p_x$; $\mel{200}{x}{21,\pm1}=\pm\frac{3a_0}{\sqrt2}$).\\
+\textbf{Stark lineal, $n=3$:} $\mel{300}{z}{310}=-3\sqrt6$, $\mel{310}{z}{320}=-3\sqrt3$, $\mel{31,\pm1}{z}{32,\pm1}=-\frac92$ ($a_0$). Niveles: $\pm9$ (1 c/u), $\pm\frac92$ (2 c/u), $0$ (3) en $eEa_0$.\\
+\textbf{Fórmula parabólica:} $\Delta E=\frac32n(n_1-n_2)eEa_0$, $n_1+n_2+|m|+1=n$.\\
+\textbf{Con estructura fina ($n=2$):} $\mel{2p_{1/2},\pm\frac12}{z}{2s_{1/2},\pm\frac12}=\pm\sqrt3a_0$, \ $\mel{2p_{3/2},\pm\frac12}{z}{2s_{1/2},\pm\frac12}=-\sqrt6a_0$; Stark en $\{2s_{1/2},2p_{1/2}\}$: $\pm\sqrt3eEa_0$, dobles (Kramers). Suma: $3+6=9=(3a_0)^2$.\\
+\textbf{Stark cuadrático} (niveles no degenerados, p.\ ej.\ Na): $\Delta E_k=-e^2E^2\sum_{k'}\frac{|\mel{k'}{z}{k}|^2}{E_{k'}-E_k}$. Factores angulares $|\mel{l'm}{\cos\theta}{lm}|^2$: $s\to p$: $\frac13$; $p_0\to s$: $\frac13$, $p_0\to d$: $\frac4{15}$; $p_{\pm1}\to d$: $\frac15$. Polarizabilidad $=$ escalar $+$ tensorial $\propto3m^2-l(l+1)$; $l=0$ o $j\le\frac12$: sólo escalar.\\
+Na $3p$: $\Delta E=-e^2E^2\{\frac{S_s+2S_d}{9}-(\frac{S_s}{9}+\frac{S_d}{45})(3m^2-2)\}$, $S_{l'}=\sum_{n'}\frac{|I_{n'l',3p}|^2}{E_{n'l'}-E_{3p}}$.\\
+\textbf{Intensidades de multipletes:} $S(j)\propto2j+1$ si el estado inferior es $s_{1/2}$: líneas D del Na, D$_2$:D$_1=2:1$.\\
+\textbf{Cuadrupolar en el 2p} (Zettili Prob.\ 9.10), $H'=\sum_\mu Q_\mu r^2Y_{2\mu}$, $Q_{\pm2}=Q_2$, $Q_{\pm1}=0$:
+$E_{p_z}=30a_0^2\frac{Q_0}{\sqrt{5\pi}}$; \ $E_{p_x,p_y}=30a_0^2\big(-\frac{Q_0}{2\sqrt{5\pi}}\pm Q_2\sqrt{\frac{3}{10\pi}}\big)$ ($+$ para $p_x$ si $Q_2>0$).\\
+\textbf{$V=\lambda(x^2-y^2)$ en $p$} (Sakurai 5.9): $\Delta E(p_x,p_y,p_z)=(+\frac25,-\frac25,0)\lambda\langle r^2\rangle$.\\
+\textbf{$V=C(3z^2-r^2)$} ($Ca_0^2$): $n=2$: $2s:0$, $2p_0:24$, $2p_{\pm1}:-12$. \ $n=3$: $3p_0:144$, $3p_{\pm1}:-72$, $3d_{\pm1}:36$, $3d_{\pm2}:-72$, $\{3s,3d_0\}$ ($\mel{300}{V}{320}=90\sqrt2$): $36\pm54\sqrt6$.\\
+\textbf{$V=Cxy$, $n=3$} ($q=\pm2$, elementos imaginarios): $\pm9\sqrt{22}$, $\pm36$, $\pm18$, $0\,(\times3)$; igual espectro que $\frac C2(x^2-y^2)$.\\
+\textbf{Sin traza:} un operador de rango $k\ge1$ tiene traza nula dentro de cada multipleto $l$ (y en todo el subespacio de $n$ fijo).
+
+\subsection*{Cuadrupolo eléctrico}
+$Q\equiv e\mel{j,j}{3z^2-r^2}{j,j}$; \ $\hat Q_{20}=q(3z^2-r^2)=4q\sqrt{\frac\pi5}r^2Y_{20}$:
+\[
+\mel{j,j}{\hat Q_{20}}{j,j}=4q\sqrt{\tfrac\pi5}\sqrt{\tfrac{j(2j-1)}{(j+1)(2j+3)}}\rme{j}{r^2Y_2}{j}
+\]
+$e\mel{j,m}{3z^2-r^2}{j,m}=Q\frac{3m^2-j(j+1)}{j(2j-1)}$; \ $e\mel{j,m'}{x^2-y^2}{j,j}=\delta_{m',j-2}\frac{Q}{\sqrt{j(2j-1)}}$.\\
+\textbf{Nuclear} (gradiente axial): $H_Q=\frac{eQV_{zz}}{4I(2I-1)}[3I_z^2-\vI^2]$, \ $E_m=\frac{3m^2-I(I+1)}{4I(2I-1)}eQV_{zz}$, \ $E_m-E_{m-1}=\frac{3(2m-1)}{4I(2I-1)}eQV_{zz}$.\\
+$I=\frac12$: 0; \ $I=1$: $\frac14,-\frac12$; \ $I=\frac32$: $\pm\frac14$; \ $I=\frac52$: $\frac14,-\frac1{20},-\frac15$; \ $I=\frac72$: transiciones $1:2:3$.\\
+\textbf{Espín $\frac32$ no axial} (Sakurai 3.33): $H=A(3S_z^2-\vS^2)+B(S_+^2+S_-^2)$, $A=\frac{eQ}{3\hb^2}\phi_{zz}$, $B=\frac{eQ}{6\hb^2}(\phi_{xx}-\phi_{yy})$; bloques $\{\frac32,-\frac12\},\{-\frac32,\frac12\}$, $\mel{\frac32}{S_+^2}{-\frac12}=2\sqrt3\hb^2$; $E_\pm=\pm\hb^2\sqrt{9A^2+12B^2}$, dobles (Kramers).
+
+%=====================================================
+\section{Errores frecuentes}
+\begin{ojo}
+\begin{itemize}
+\item Signo de $V_{+1}=-(V_x+iV_y)/\sqrt2$ y de $Y_{11}$, $Y_{21}$.
+\item Mezclar convenciones: Sakurai lleva $1/\sqrt{2j+1}$; aquí no.
+\item Invertir el CG: $\cg{k}{j}{q}{m}{j'}{m'}=(-1)^{j+k-j'}\cg{j}{k}{m}{q}{j'}{m'}$.
+\item Proyección entre multipletos distintos ($j'\ne j$): no vale.
+\item Olvidar la paridad: $\mel{l'}{r^kY_k}{l}=0$ si $l+k+l'$ impar (aunque el triángulo lo permita).
+\item Stark lineal sólo con degeneración entre paridades opuestas.
+\item Suponer $\rme{j'}{T}{j}=\rme{j}{T}{j'}$.
+\item matplotlib: \texttt{\textbackslash leq} (no \texttt{\textbackslash le}), \texttt{\textbackslash frac\{1\}\{4\}}.
+\end{itemize}
+\end{ojo}
+
+%=====================================================
+\section{Mapa del material}
+{\footnotesize
+\begin{tabular}{@{}p{0.36\columnwidth}p{0.58\columnwidth}@{}}
+\toprule
+Archivo & Contenido\\\midrule
+Guía (30 pp.) & teoría, recetario, 19 ej.\ Zettili/Sakurai, 9 propuestos\\
+Ej.\ H $n=2$, $r\cos\theta$ & Stark lineal paso a paso; $V=x$\\
+Ejercicios en átomos & He$^+$, Li$^{2+}$, H $n=3$, estructura fina, Na, líneas D, cuadrupolos, Landé, núcleos\\
+Laboratorio (HTML) & $Y_{lm}$ 3D, CG exactos, WE con integral directa, rotaciones, proyección, cuadrupolos\\
+\texttt{tensores\_visualizaciones.py} & T1--T8 (PNG), A1 rotación $\ket{2,0}$, A2 precesión (GIF)\\
+\texttt{Tensores\_Visualizaciones.nb} & \texttt{Manipulate} + verificación simbólica\\
+\bottomrule
+\end{tabular}}
+
+\end{multicols}
+\end{document}

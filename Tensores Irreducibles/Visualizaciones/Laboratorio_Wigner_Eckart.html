@@ -1,0 +1,671 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Laboratorio de Wigner–Eckart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: banco de instrumentos — columna única; cada sección = nota teórica (izq.) + instrumento interactivo (der.), apiladas en móvil */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#18202d; --muted:#5a6475; --line:#d8dde5;
+  --accent:#2a63c9; --pos:#2a63c9; --neg:#c8413a; --mid:#eceae6; --void:#e6e9ee;
+  --soft:#eef2f9;
+  --f-display:"Spectral",Georgia,"Times New Roman",serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f131a; --surface:#161c26; --ink:#e5e9f0; --muted:#9aa4b5; --line:#2a3342;
+  --accent:#78a6ff; --pos:#6f9ff5; --neg:#f07a6c; --mid:#383835; --void:#1e2531; --soft:#1a2232; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f131a; --surface:#161c26; --ink:#e5e9f0; --muted:#9aa4b5; --line:#2a3342;
+  --accent:#78a6ff; --pos:#6f9ff5; --neg:#f07a6c; --mid:#383835; --void:#1e2531; --soft:#1a2232; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:8px 64px}
+header.top{padding-block:28px 10px}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h1 i{font-weight:500}
+.lede{max-width:68ch;color:var(--muted);margin:0}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding-block:8px;margin-bottom:8px}
+nav.toc a{font-size:13px;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);background:var(--soft);outline:none}
+section.bench{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;padding-block:34px;border-bottom:1px solid var(--line)}
+@media (max-width:860px){section.bench{grid-template-columns:minmax(0,1fr)}}
+.note{min-width:0}
+.note .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.note h2{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.2;margin:4px 0 10px;text-wrap:balance}
+.note p{margin:0 0 10px;max-width:62ch}
+.eq{font-family:var(--f-display);font-size:17px;line-height:1.5;background:var(--soft);border-radius:6px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.src{font-size:12.5px;color:var(--muted)}
+.inst{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.ctrl{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ctrl span.lab{letter-spacing:.03em}
+select,input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-width:76px}
+input[type=range]{width:min(230px,70vw);accent-color:var(--accent)}
+button{font:inherit;font-size:13px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.readout{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--soft);border-radius:6px;padding:8px 10px;overflow-x:auto}
+.readout b{color:var(--accent);font-weight:500}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;width:100%;aspect-ratio:1/1;max-width:100%;border-radius:8px;background:var(--soft);overflow:hidden;cursor:grab;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.stage .hint{position:absolute;left:10px;bottom:8px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;border-radius:99px;padding:3px 10px;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--ink);border-color:var(--pos)}
+.chip.ok::before{content:"✓ ";color:var(--pos)}
+.chip.no{color:var(--ink);border-color:var(--neg)}
+.chip.no::before{content:"✕ ";color:var(--neg)}
+.scroll{overflow-x:auto}
+.grids{display:flex;flex-wrap:wrap;gap:14px}
+.qpanel{display:flex;flex-direction:column;gap:4px}
+.qpanel .qt{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+table.mat{border-collapse:separate;border-spacing:2px;font-family:var(--f-mono);font-size:11px;font-variant-numeric:tabular-nums}
+table.mat th{font-weight:400;color:var(--muted);padding:0 3px;text-align:center}
+table.mat td{width:30px;height:26px;text-align:center;border-radius:3px;color:var(--ink);cursor:pointer;padding:0}
+table.mat td.void{background:var(--void);cursor:default}
+table.mat td.sel{outline:2px solid var(--ink);outline-offset:-1px}
+table.mat td:focus-visible{outline:2px solid var(--accent)}
+.expand{font-family:var(--f-display);font-size:16px;line-height:1.9}
+.expand .k{font-family:var(--f-mono);font-size:13px}
+canvas.plot{width:100%;display:block}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+footer{padding-block:28px;color:var(--muted);font-size:13px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <h1>Laboratorio de <i>Wigner–Eckart</i></h1>
+  <p class="lede">Instrumentos para ver tensores irreducibles, coeficientes de Clebsch–Gordan, armónicos esféricos y los teoremas de Wigner–Eckart y de proyección. Acompaña la guía de estudio basada en Sakurai (Sec. 3.11) y Zettili (Sec. 7.4).</p>
+</header>
+<nav class="toc" aria-label="Secciones">
+  <a href="#armonicos">Armónicos esféricos</a>
+  <a href="#cg">Clebsch–Gordan</a>
+  <a href="#we">Wigner–Eckart</a>
+  <a href="#rotacion">Rotar un multipleto</a>
+  <a href="#proyeccion">Teorema de proyección</a>
+  <a href="#cuadrupolo">Perturbaciones cuadrupolares</a>
+</nav>
+
+<!-- 1. ARMÓNICOS -->
+<section class="bench" id="armonicos">
+  <div class="note">
+    <div class="eyebrow">Tensores de rango l</div>
+    <h2>Armónicos esféricos</h2>
+    <p>Cada <i>Y<sub>l</sub><sup>m</sup></i> es la componente <i>q = m</i> de un tensor de rango <i>l</i>. Bajo rotaciones los 2<i>l</i>+1 armónicos de un mismo <i>l</i> se mezclan sólo entre sí: forman una representación irreducible.</p>
+    <div class="eq">r<sup>l</sup>Y<sub>l</sub><sup>m</sup>(θ,φ) &nbsp;=&nbsp; polinomio homogéneo de grado l en x, y, z</div>
+    <p>El radio de la superficie es |<i>Y</i>| (o |parte real|). En modo complejo el color es la fase <i>e<sup>imφ</sup></i>; en modo real, azul = positivo y rojo = negativo. Arrastra para girar.</p>
+    <p class="src">Sakurai Sec. 3.6 · Zettili Sec. 5.7 · tabla en la guía, Sec. 2.3</p>
+  </div>
+  <div class="inst">
+    <div class="ctrls">
+      <label class="ctrl"><span class="lab">l</span><select id="y-l"></select></label>
+      <label class="ctrl"><span class="lab">m</span><select id="y-m"></select></label>
+      <label class="ctrl"><span class="lab">Representación</span>
+        <select id="y-mode"><option value="real">Combinación real (orbital)</option><option value="complex">Compleja, color = fase</option></select></label>
+    </div>
+    <div class="stage" id="y-stage"><span class="hint">Arrastra para girar · eje z vertical</span></div>
+    <div class="readout" id="y-read"></div>
+  </div>
+</section>
+
+<!-- 2. CLEBSCH-GORDAN -->
+<section class="bench" id="cg">
+  <div class="note">
+    <div class="eyebrow">j₁ ⊗ j₂ = |j₁−j₂| ⊕ … ⊕ (j₁+j₂)</div>
+    <h2>Coeficientes de Clebsch–Gordan</h2>
+    <p>La matriz de cambio de base entre |<i>m</i>₁<i>m</i>₂⟩ y |<i>J M</i>⟩. Ordenada por <i>M</i> es diagonal por bloques: los CG sólo conectan estados con <i>M</i> = <i>m</i>₁ + <i>m</i>₂. Es ortogonal: filas y columnas tienen norma 1.</p>
+    <div class="eq">|J M⟩ = Σ ⟨j₁ j₂; m₁ m₂ | J M⟩ |m₁ m₂⟩</div>
+    <p>Toca una fila para ver el desarrollo exacto de |<i>J M</i>⟩. Los valores se calculan con la fórmula de Racah en aritmética exacta (fase de Condon–Shortley).</p>
+    <p class="src">Sakurai Sec. 3.8 · Zettili Sec. 7.3 · guía Sec. 2.2</p>
+  </div>
+  <div class="inst">
+    <div class="ctrls">
+      <label class="ctrl"><span class="lab">j₁</span><select id="cg-j1"></select></label>
+      <label class="ctrl"><span class="lab">j₂</span><select id="cg-j2"></select></label>
+    </div>
+    <div class="scroll"><canvas id="cg-canvas" class="plot" aria-label="Matriz de Clebsch-Gordan"></canvas></div>
+    <div class="legend"><span><span class="sw" style="background:var(--pos)"></span>positivo</span><span><span class="sw" style="background:var(--neg)"></span>negativo</span><span><span class="sw" style="background:var(--void)"></span>cero</span><span>intensidad ∝ |CG|</span></div>
+    <div class="readout expand" id="cg-read"></div>
+  </div>
+</section>
+
+<!-- 3. WIGNER-ECKART -->
+<section class="bench" id="we">
+  <div class="note">
+    <div class="eyebrow">Geometría × dinámica</div>
+    <h2>Teorema de Wigner–Eckart</h2>
+    <div class="eq">⟨j′m′|T<sup>(k)</sup><sub>q</sub>|jm⟩ = ⟨j k; m q | j′ m′⟩ · ⟨j′‖T<sup>(k)</sup>‖j⟩ / √(2j+1)</div>
+    <p>Cada panel es una componente <i>q</i>. Las celdas grises son cero por la regla <i>m′ = m + q</i>; si falla el triángulo |<i>j−k</i>| ≤ <i>j′</i> ≤ <i>j+k</i> todo se anula. El patrón de colores es exactamente el de los CG: el elemento reducido sólo escala todo el bloque.</p>
+    <p>Con el operador <i>Y<sub>k</sub></i> entre orbitales, el instrumento además integra ∫ <i>Y</i>* <i>Y Y</i> dΩ numéricamente para que compruebes que coincide con CG × reducido, y aplica la regla de paridad.</p>
+    <p class="src">Sakurai ec. 3.11.31 · Zettili ec. 7.324 · guía Sec. 6 y 8</p>
+  </div>
+  <div class="inst">
+    <div class="ctrls">
+      <label class="ctrl"><span class="lab">Operador</span>
+        <select id="we-op"><option value="Y">Y_k entre orbitales l → l′</option><option value="gen">Tensor genérico (reducido = 1)</option><option value="J">J (k = 1, j′ = j)</option></select></label>
+      <label class="ctrl"><span class="lab">j (ket)</span><select id="we-j"></select></label>
+      <label class="ctrl"><span class="lab">k (rango)</span><select id="we-k"></select></label>
+      <label class="ctrl"><span class="lab">j′ (bra)</span><select id="we-jp"></select></label>
+    </div>
+    <div class="chips" id="we-chips"></div>
+    <div class="scroll"><div class="grids" id="we-grids"></div></div>
+    <div class="readout" id="we-read"></div>
+  </div>
+</section>
+
+<!-- 4. ROTACIÓN -->
+<section class="bench" id="rotacion">
+  <div class="note">
+    <div class="eyebrow">𝒟(R)|j m⟩ = Σ |j m′⟩ d<sup>(j)</sup><sub>m′m</sub>(β)</div>
+    <h2>Rotar un multipleto</h2>
+    <p>Gira |<i>j m</i>⟩ un ángulo β en torno a <i>y</i>. Las barras son las probabilidades |<i>d</i><sup>(j)</sup><sub>m′m</sub>(β)|² de medir <i>m′</i> después. Para <i>j = l</i> entero la forma 3D es la densidad rotada.</p>
+    <div class="eq">Σ m′ |d<sub>m′m</sub>|² = m cos β &nbsp;·&nbsp; Σ m′² |d<sub>m′m</sub>|² = ½ j(j+1) sin²β + m² ½(3cos²β − 1)</div>
+    <p>La segunda identidad es el Problema 3.25 de Sakurai (Ejercicio 7.19 de Zettili): sale de rotar <i>J<sub>z</sub></i>² separado en escalar + tensor de rango 2. Con <i>j</i> = 2, <i>m</i> = 0 obtienes el Problema 3.20 de Sakurai.</p>
+    <p class="src">Sakurai Secs. 3.5, 3.6 · guía Ejercicios 12 y 13</p>
+  </div>
+  <div class="inst">
+    <div class="ctrls">
+      <label class="ctrl"><span class="lab">j</span><select id="r-j"></select></label>
+      <label class="ctrl"><span class="lab">m</span><select id="r-m"></select></label>
+      <label class="ctrl"><span class="lab">β = <span id="r-bval" class="mono">60°</span></span><input type="range" id="r-beta" min="0" max="180" step="1" value="60"></label>
+      <button id="r-play" type="button">Animar β</button>
+    </div>
+    <div class="split">
+      <div class="stage" id="r-stage"><span class="hint" id="r-hint">Densidad |ψ|² rotada · arrastra para girar la cámara</span></div>
+      <canvas id="r-bars" class="plot" aria-label="Probabilidades de m'"></canvas>
+    </div>
+    <div class="readout" id="r-read"></div>
+  </div>
+</section>
+
+<!-- 5. PROYECCIÓN -->
+<section class="bench" id="proyeccion">
+  <div class="note">
+    <div class="eyebrow">Vectores dentro de un multipleto</div>
+    <h2>Teorema de proyección</h2>
+    <div class="eq">⟨j m′|V<sub>q</sub>|j m⟩ = ⟨J·V⟩ / (ħ² j(j+1)) · ⟨j m′|J<sub>q</sub>|j m⟩</div>
+    <p>Imagen vectorial: <b>L</b> y <b>S</b> precesan rápido en torno a <b>J</b>, y <b>J</b> precesa lento en torno a <b>B</b>. En promedio sólo sobrevive la proyección de <b>S</b> sobre <b>J</b>. Por eso el momento magnético −μ<sub>B</sub>(<b>L</b>+2<b>S</b>)/ħ actúa como −<i>g<sub>j</sub></i>μ<sub>B</sub><b>J</b>/ħ.</p>
+    <p>A la derecha, los niveles Zeeman del doblete <i>l</i> ⊗ ½ en campo débil: rectas de pendiente <i>g<sub>j</sub> m<sub>j</sub></i>.</p>
+    <p class="src">Zettili ecs. 7.335–7.337 y 9.104–9.107 · guía Sec. 7 y Ejercicio 10</p>
+  </div>
+  <div class="inst">
+    <div class="ctrls">
+      <label class="ctrl"><span class="lab">l</span><select id="p-l"><option>1</option><option>2</option><option>3</option></select></label>
+      <label class="ctrl"><span class="lab">j</span><select id="p-j"></select></label>
+      <label class="ctrl"><span class="lab">m<sub>j</sub></span><select id="p-m"></select></label>
+      <button id="p-play" type="button">Pausar</button>
+    </div>
+    <div class="split">
+      <canvas id="p-canvas" class="plot" aria-label="Modelo vectorial"></canvas>
+      <canvas id="p-zeeman" class="plot" aria-label="Niveles Zeeman"></canvas>
+    </div>
+    <div class="legend"><span><span class="sw" style="background:var(--ink)"></span><b>J</b></span><span><span class="sw" style="background:var(--pos)"></span><b>L</b></span><span><span class="sw" style="background:var(--neg)"></span><b>S</b></span><span>trazo punteado: proyección de <b>S</b> sobre <b>J</b></span></div>
+    <div class="readout" id="p-read"></div>
+  </div>
+</section>
+
+<!-- 6. CUADRUPOLO -->
+<section class="bench" id="cuadrupolo">
+  <div class="note">
+    <div class="eyebrow">Perturbaciones de rango 2</div>
+    <h2>Perturbaciones cuadrupolares</h2>
+    <p><b>Nivel 2p del hidrógeno</b> (Zettili Prob. 9.10, Sakurai Prob. 5.9): <i>H′</i> = 30<i>a</i>₀²[<i>Q</i>₀<i>Y</i>₂⁰ + <i>Q</i>₂(<i>Y</i>₂² + <i>Y</i>₂⁻²)]. Por <i>m′ = m + q</i>, <i>Y</i>₂⁰ es diagonal y <i>Y</i>₂<sup>±2</sup> sólo une <i>m</i> = ±1: los estados correctos son p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>.</p>
+    <p><b>Núcleo de espín 3/2</b> (Sakurai Prob. 3.33): <i>H</i> = <i>A</i>(3<i>S<sub>z</sub></i>² − <b>S</b>²) + <i>B</i>(<i>S</i>₊² + <i>S</i>₋²). <i>S</i>±² cambia <i>m</i> en 2, así que la matriz se parte en dos bloques iguales: cada nivel queda doble (Kramers), E = ±ħ²√(9A² + 12B²).</p>
+    <p class="src">guía Ejercicios 9, 18 y 19</p>
+  </div>
+  <div class="inst">
+    <div class="ctrls">
+      <label class="ctrl"><span class="lab">Q₀ = <span id="q-q0v" class="mono">1.00</span></span><input type="range" id="q-q0" min="-2" max="2" step="0.05" value="1"></label>
+      <label class="ctrl"><span class="lab">Q₂ = <span id="q-q2v" class="mono">0.50</span></span><input type="range" id="q-q2" min="-2" max="2" step="0.05" value="0.5"></label>
+      <label class="ctrl"><span class="lab">B/A (espín 3/2) = <span id="q-bav" class="mono">0.50</span></span><input type="range" id="q-ba" min="-2" max="2" step="0.05" value="0.5"></label>
+    </div>
+    <div class="split">
+      <canvas id="q-p" class="plot" aria-label="Nivel 2p"></canvas>
+      <canvas id="q-s" class="plot" aria-label="Espín 3/2"></canvas>
+    </div>
+    <div class="readout" id="q-read"></div>
+  </div>
+</section>
+
+<footer>Convención: fase de Condon–Shortley; reducidos con la normalización de Sakurai salvo que se indique. Valores de CG exactos; integrales angulares por cuadratura numérica.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+"use strict";
+// ---------- utilidades ----------
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const F=[1]; for(let i=1;i<=60;i++) F[i]=F[i-1]*i;
+const BF=[1n]; for(let i=1;i<=60;i++) BF[i]=BF[i-1]*BigInt(i);
+const fr=x=>{ // texto para j semientero
+  const t=Math.round(2*x); if(t%2===0) return String(t/2); return (t<0?"−":"")+Math.abs(t)+"/2"; };
+const half=(max)=>{const a=[];for(let t=0;t<=2*max;t++)a.push(t/2);return a;};
+const mlist=j=>{const a=[];for(let m=j;m>=-j-1e-9;m--)a.push(Math.round(m*2)/2);return a;};
+const isInt=x=>Math.abs(x-Math.round(x))<1e-9;
+const fillSel=(sel,vals,cur,fmt=fr)=>{sel.innerHTML="";vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=fmt(v);sel.appendChild(o);});
+  const has=vals.some(v=>Math.abs(v-cur)<1e-9); sel.value=has?cur:vals[0];};
+function hexToRgb(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t));}
+function divColor(v){ // v en [-1,1]
+  const mid=hexToRgb(css("--mid")), p=hexToRgb(css("--pos")), n=hexToRgb(css("--neg"));
+  const t=Math.min(1,Math.abs(v)); const c=mix(mid, v>=0?p:n, Math.pow(t,0.8)); return `rgb(${c[0]},${c[1]},${c[2]})`;}
+
+// ---------- Clebsch–Gordan (Racah) ----------
+function cg(j1,m1,j2,m2,J,M){
+  if(Math.abs(m1+m2-M)>1e-9) return 0;
+  if(J<Math.abs(j1-j2)-1e-9||J>j1+j2+1e-9) return 0;
+  if(Math.abs(m1)>j1+1e-9||Math.abs(m2)>j2+1e-9||Math.abs(M)>J+1e-9) return 0;
+  const r=x=>Math.round(x);
+  const pre=Math.sqrt((2*J+1)*F[r(J+j1-j2)]*F[r(J-j1+j2)]*F[r(j1+j2-J)]/F[r(j1+j2+J+1)])
+    *Math.sqrt(F[r(J+M)]*F[r(J-M)]*F[r(j1-m1)]*F[r(j1+m1)]*F[r(j2-m2)]*F[r(j2+m2)]);
+  let s=0;
+  for(let k=0;k<=60;k++){
+    const a=[k, r(j1+j2-J-k), r(j1-m1-k), r(j2+m2-k), r(J-j2+m1+k), r(J-j1-m2+k)];
+    if(a.some(x=>x<0)) { if(a[1]<0||a[2]<0||a[3]<0) break; continue; }
+    s+=(k%2?-1:1)/(F[a[0]]*F[a[1]]*F[a[2]]*F[a[3]]*F[a[4]]*F[a[5]]);
+  }
+  return pre*s;
+}
+// exacto: devuelve {sgn,num,den} con CG = sgn*sqrt(num/den)
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;};
+function cgExact(j1,m1,j2,m2,J,M){
+  if(Math.abs(cg(j1,m1,j2,m2,J,M))<1e-12) return {sgn:0,num:0n,den:1n};
+  const r=x=>Math.round(x);
+  let An=BigInt(r(2*J+1))*BF[r(J+j1-j2)]*BF[r(J-j1+j2)]*BF[r(j1+j2-J)]*BF[r(J+M)]*BF[r(J-M)]*BF[r(j1-m1)]*BF[r(j1+m1)]*BF[r(j2-m2)]*BF[r(j2+m2)];
+  let Ad=BF[r(j1+j2+J+1)];
+  let Sn=0n,Sd=1n;
+  for(let k=0;k<=60;k++){
+    const a=[k, r(j1+j2-J-k), r(j1-m1-k), r(j2+m2-k), r(J-j2+m1+k), r(J-j1-m2+k)];
+    if(a.some(x=>x<0)){ if(a[1]<0||a[2]<0||a[3]<0) break; continue; }
+    const d=a.reduce((p,x)=>p*BF[x],1n); const sg=(k%2?-1n:1n);
+    Sn=Sn*d+sg*Sd; Sd=Sd*d; const g=gcd(Sn,Sd); if(g>1n){Sn/=g;Sd/=g;}
+  }
+  let num=Sn*Sn*An, den=Sd*Sd*Ad; const g=gcd(num,den); num/=g; den/=g;
+  return {sgn:Sn>0n?1:-1,num,den};
+}
+function isqrt(n){if(n<2n)return n;let x=BigInt(Math.floor(Math.sqrt(Number(n))));while(x*x>n)x--;while((x+1n)*(x+1n)<=n)x++;return x;}
+function fmtExact(e){
+  if(e.sgn===0) return "0";
+  const s=e.sgn<0?"−":""; const a=isqrt(e.num), b=isqrt(e.den);
+  if(a*a===e.num&&b*b===e.den) return b===1n? s+a : s+a+"/"+b;
+  return s+"√("+e.num+(e.den===1n?"":"/"+e.den)+")";
+}
+
+// ---------- matrices d de Wigner (Sakurai 3.5.50) ----------
+function wd(j,mp,m,b){
+  const r=x=>Math.round(x); let s=0; const c=Math.cos(b/2), sn=Math.sin(b/2);
+  const pre=Math.sqrt(F[r(j+m)]*F[r(j-m)]*F[r(j+mp)]*F[r(j-mp)]);
+  for(let k=0;k<=r(2*j);k++){
+    const a=[r(j+m-k),k,r(j-k-mp),r(k-m+mp)]; if(a.some(x=>x<0)) continue;
+    const pc=r(2*j-2*k+m-mp), ps=r(2*k-m+mp);
+    s+=((r(k-m+mp))%2?-1:1)*Math.pow(c,pc)*Math.pow(sn,ps)/(F[a[0]]*F[a[1]]*F[a[2]]*F[a[3]]);
+  }
+  return pre*s;
+}
+
+// ---------- armónicos esféricos ----------
+function assocP(l,m,x){ // con fase de Condon–Shortley, m>=0
+  let pmm=1; const s=Math.sqrt(Math.max(0,1-x*x));
+  for(let i=1;i<=m;i++) pmm*=-(2*i-1)*s;
+  if(l===m) return pmm;
+  let pm1=x*(2*m+1)*pmm; if(l===m+1) return pm1;
+  let pl=0; for(let ll=m+2;ll<=l;ll++){pl=((2*ll-1)*x*pm1-(ll+m-1)*pmm)/(ll-m);pmm=pm1;pm1=pl;} return pl;
+}
+function Ylm(l,m,th,ph){ // devuelve [re,im]
+  const am=Math.abs(m); const N=Math.sqrt((2*l+1)/(4*Math.PI)*F[l-am]/F[l+am]);
+  const P=assocP(l,am,Math.cos(th)); let re=N*P*Math.cos(am*ph), im=N*P*Math.sin(am*ph);
+  if(m<0){ const sg=(am%2?-1:1); re=sg*re; im=-sg*im; }
+  return [re,im];
+}
+function Yreal(l,m,th,ph){ const am=Math.abs(m); const N=Math.sqrt((2*l+1)/(4*Math.PI)*F[l-am]/F[l+am]);
+  const P=assocP(l,am,Math.cos(th))*(am%2?-1:1); // sin fase CS
+  if(m===0) return N*P; return Math.SQRT2*N*P*(m>0?Math.cos(am*ph):Math.sin(am*ph)); }
+const realName={"0,0":"s","1,0":"p_z","1,1":"p_x","1,-1":"p_y","2,0":"d_{z²}","2,1":"d_{xz}","2,-1":"d_{yz}","2,2":"d_{x²−y²}","2,-2":"d_{xy}"};
+const cartesian={"0,0":"1/√(4π)","1,0":"√(3/4π) z","1,1":"−√(3/8π) (x+iy)","1,-1":"√(3/8π) (x−iy)",
+ "2,0":"√(5/16π) (3z²−r²)","2,1":"−√(15/8π) (x+iy)z","2,-1":"√(15/8π) (x−iy)z","2,2":"√(15/32π) (x+iy)²","2,-2":"√(15/32π) (x−iy)²"};
+
+// ---------- motor 3D mínimo (three.js) ----------
+function makeViewer(stage){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  stage.prepend(renderer.domElement);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(35,1,0.1,50); cam.up.set(0,0,1);
+  scene.add(new THREE.AmbientLight(0xffffff,0.55));
+  const dl=new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(3,2,4); scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0xffffff,0.25); dl2.position.set(-3,-2,-1); scene.add(dl2);
+  const root=new THREE.Group(); scene.add(root);
+  const axes=new THREE.Group(); scene.add(axes);
+  let az=0.9, el=0.38, dist=4.2;
+  function placeCam(){cam.position.set(dist*Math.cos(el)*Math.cos(az),dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el));cam.lookAt(0,0,0);}
+  placeCam();
+  function drawAxes(){
+    while(axes.children.length) axes.remove(axes.children[0]);
+    const col=new THREE.Color(css("--muted"));
+    const mat=new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0.6});
+    [[1.35,0,0],[0,1.35,0],[0,0,1.35]].forEach(v=>{
+      const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-v[0],-v[1],-v[2]),new THREE.Vector3(...v)]);
+      axes.add(new THREE.Line(g,mat));});
+    // etiquetas
+    ["x","y","z"].forEach((t,i)=>{const c=document.createElement("canvas");c.width=64;c.height=64;const x=c.getContext("2d");
+      x.fillStyle=css("--muted");x.font="italic 40px Spectral, Georgia, serif";x.textAlign="center";x.textBaseline="middle";x.fillText(t,32,32);
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+      const p=[0,0,0];p[i]=1.5;sp.position.set(...p);sp.scale.set(0.22,0.22,0.22);axes.add(sp);});
+  }
+  drawAxes();
+  let dragging=false,lx=0,ly=0;
+  stage.addEventListener("pointerdown",e=>{dragging=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId);stage.style.cursor="grabbing";});
+  stage.addEventListener("pointermove",e=>{if(!dragging)return;az-=(e.clientX-lx)*0.01;el=Math.max(-1.45,Math.min(1.45,el+(e.clientY-ly)*0.01));lx=e.clientX;ly=e.clientY;placeCam();render();});
+  const end=()=>{dragging=false;stage.style.cursor="grab";};
+  stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();render();}
+  function render(){renderer.render(scene,cam);}
+  new ResizeObserver(resize).observe(stage);
+  return {root,render,resize,drawAxes};
+}
+// superficie r = f(θ,φ) con color por vértice
+function surfaceMesh(fn,nT=72,nP=144){
+  const pos=[],col=[],idx=[]; let rmax=1e-9; const vals=[];
+  for(let i=0;i<=nT;i++){const th=Math.PI*i/nT;for(let j=0;j<=nP;j++){const ph=2*Math.PI*j/nP;const v=fn(th,ph);vals.push(v);rmax=Math.max(rmax,v.r);}}
+  let k=0;
+  for(let i=0;i<=nT;i++){const th=Math.PI*i/nT;for(let j=0;j<=nP;j++){const ph=2*Math.PI*j/nP;const v=vals[k++];const r=v.r/rmax;
+    pos.push(r*Math.sin(th)*Math.cos(ph),r*Math.sin(th)*Math.sin(ph),r*Math.cos(th)); col.push(...v.c);}}
+  for(let i=0;i<nT;i++)for(let j=0;j<nP;j++){const a=i*(nP+1)+j,b=a+nP+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g,new THREE.MeshPhongMaterial({vertexColors:true,side:THREE.DoubleSide,shininess:30}));
+}
+const rgb01=h=>hexToRgb(h).map(v=>v/255);
+function hsl01(h,s,l){const a=s*Math.min(l,1-l);const f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return[f(0),f(8),f(4)];}
+const isDark=()=>{const t=document.documentElement.getAttribute("data-theme");if(t)return t==="dark";return matchMedia("(prefers-color-scheme: dark)").matches;};
+
+// ================= 1. Armónicos =================
+const yv=makeViewer($("y-stage"));
+function updY(){
+  const l=+$("y-l").value, m=+$("y-m").value, mode=$("y-mode").value;
+  const P=rgb01(css("--pos")), N=rgb01(css("--neg"));
+  while(yv.root.children.length) yv.root.remove(yv.root.children[0]);
+  let fn;
+  if(mode==="real") fn=(t,p)=>{const v=Yreal(l,m,t,p);return {r:Math.abs(v),c:v>=0?P:N};};
+  else fn=(t,p)=>{const [re,im]=Ylm(l,m,t,p);const a=Math.atan2(im,re);return {r:Math.hypot(re,im),c:hsl01(((a/(2*Math.PI))+1)%1,0.65,isDark()?0.62:0.5)};};
+  yv.root.add(surfaceMesh(fn)); yv.render();
+  const key=l+","+m;
+  const nodesTh=l-Math.abs(m), nodesPh=Math.abs(m);
+  let s=`<b>Y</b><sub>${l}</sub><sup>${m}</sup>: rango l = ${l}, componente q = ${m}. `;
+  if(cartesian[key]) s+=`r<sup>${l}</sup>Y = ${cartesian[key]}. `;
+  if(mode==="real"&&realName[key]) s+=`Orbital real: ${realName[key].replace(/_\{?([^}]*)\}?/,"<sub>$1</sub>")}. `;
+  s+=`Planos nodales azimutales (modo real): ${nodesPh}; conos nodales en θ: ${nodesTh}. Paridad (−1)<sup>${l}</sup> = ${l%2?"−1":"+1"}.`;
+  $("y-read").innerHTML=s;
+}
+fillSel($("y-l"),[0,1,2,3,4,5],2,String);
+function yM(){fillSel($("y-m"),mlist(+$("y-l").value).reverse(),+$("y-m").value||0,String);}
+yM(); $("y-m").value=0;
+$("y-l").onchange=()=>{yM();updY();}; $("y-m").onchange=updY; $("y-mode").onchange=updY;
+
+// ================= 2. Clebsch–Gordan =================
+fillSel($("cg-j1"),half(3),1,fr); fillSel($("cg-j2"),half(3),0.5,fr);
+let cgSel=null;
+function cgLayout(){
+  const j1=+$("cg-j1").value, j2=+$("cg-j2").value;
+  const cols=[],rows=[];
+  const Ms=mlist(j1+j2);
+  Ms.forEach(M=>{ mlist(j1).forEach(m1=>{const m2=M-m1; if(Math.abs(m2)<=j2+1e-9) cols.push([m1,m2]);});
+    for(let J=j1+j2;J>=Math.abs(j1-j2)-1e-9;J--) if(Math.abs(M)<=J+1e-9) rows.push([J,M]); });
+  return {j1,j2,rows,cols};
+}
+function drawCG(){
+  const L=cgLayout(), cv=$("cg-canvas"), n=L.rows.length;
+  const box=cv.parentElement.clientWidth||600;
+  const lab=86, top=74; const cell=Math.max(11,Math.min(40,Math.floor((Math.min(box,820)-lab-8)/n)));
+  const W=lab+cell*n+8, H=top+cell*n+8; const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+"px"; cv.style.height=H+"px";
+  const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+  x.font="11px 'IBM Plex Mono', monospace"; x.fillStyle=css("--muted"); x.textBaseline="middle";
+  // etiquetas columnas
+  x.save(); L.cols.forEach((c,i)=>{x.save();x.translate(lab+i*cell+cell/2,top-6);x.rotate(-Math.PI/2.6);x.textAlign="left";if(cell>=14||i%2===0)x.fillText(`${fr(c[0])},${fr(c[1])}`,0,0);x.restore();}); x.restore();
+  x.textAlign="right"; L.rows.forEach((r,i)=>{ if(cell>=14||i%2===0) x.fillText(`J=${fr(r[0])} M=${fr(r[1])}`,lab-6,top+i*cell+cell/2);});
+  x.textAlign="left"; x.fillText("m₁, m₂ →",4,12);
+  L.rows.forEach((r,i)=>L.cols.forEach((c,k)=>{
+    const v=cg(L.j1,c[0],L.j2,c[1],r[0],r[1]); const X=lab+k*cell, Y=top+i*cell;
+    x.fillStyle=Math.abs(v)<1e-12?css("--void"):divColor(v); x.fillRect(X+1,Y+1,cell-2,cell-2);
+    if(cgSel&&cgSel[0]===r[0]&&cgSel[1]===r[1]){x.strokeStyle=css("--ink");x.lineWidth=1.5;x.strokeRect(X+0.5,Y+0.5,cell-1,cell-1);}
+  }));
+  cv._L={...L,lab,top,cell};
+  showCGrow();
+}
+function showCGrow(){
+  const L=cgLayout(); if(!cgSel||!L.rows.some(r=>r[0]===cgSel[0]&&r[1]===cgSel[1])) cgSel=L.rows[0];
+  const [J,M]=cgSel; const terms=[]; let norm=0;
+  mlist(L.j1).forEach(m1=>{const m2=M-m1; if(Math.abs(m2)>L.j2+1e-9) return; const e=cgExact(L.j1,m1,L.j2,m2,J,M); if(e.sgn===0) return;
+    norm+=cg(L.j1,m1,L.j2,m2,J,M)**2; terms.push(`<span class="k">${fmtExact(e)}</span> |${fr(m1)}, ${fr(m2)}⟩`);});
+  $("cg-read").innerHTML=`|J=${fr(J)}, M=${fr(M)}⟩ = ${terms.join(" + ").replace(/\+ <span class="k">−/g,"− <span class=\"k\">")}<br><span class="k">Σ|CG|² = ${norm.toFixed(6)}</span>`;
+}
+$("cg-canvas").addEventListener("click",e=>{const cv=$("cg-canvas"),L=cv._L;if(!L)return;const r=cv.getBoundingClientRect();
+  const i=Math.floor((e.clientY-r.top-L.top)/L.cell); if(i>=0&&i<L.rows.length){cgSel=L.rows[i];drawCG();}});
+$("cg-j1").onchange=()=>{cgSel=null;drawCG();}; $("cg-j2").onchange=()=>{cgSel=null;drawCG();};
+
+// ================= 3. Wigner–Eckart =================
+let weSel=null;
+function weSetup(){
+  const op=$("we-op").value; const cur={j:+$("we-j").value||1,k:+$("we-k").value||1,jp:+$("we-jp").value||2};
+  if(op==="Y"){fillSel($("we-j"),[0,1,2,3],cur.j,String);fillSel($("we-k"),[0,1,2,3],cur.k,String);fillSel($("we-jp"),[0,1,2,3,4],cur.jp,String);}
+  else if(op==="J"){fillSel($("we-j"),half(3).slice(1),cur.j,fr);fillSel($("we-k"),[1],1,String);fillSel($("we-jp"),[+$("we-j").value],+$("we-j").value,fr);}
+  else {fillSel($("we-j"),half(3),cur.j,fr);fillSel($("we-k"),[0,1,2,3],cur.k,String);fillSel($("we-jp"),half(4),cur.jp,fr);}
+  $("we-k").disabled=op==="J"; $("we-jp").disabled=op==="J";
+}
+function gauntNum(lp,mp,k,q,l,m){ // ∫ Y_{l'}^{m'*} Y_k^q Y_l^m dΩ por cuadratura
+  const nt=160,np=48; let s=0;
+  for(let i=0;i<nt;i++){const th=(i+0.5)*Math.PI/nt; const w=Math.sin(th)*(Math.PI/nt)*(2*Math.PI/np);
+    for(let j=0;j<np;j++){const ph=j*2*Math.PI/np; const a=Ylm(lp,mp,th,ph),b=Ylm(k,q,th,ph),c=Ylm(l,m,th,ph);
+      const br=b[0]*c[0]-b[1]*c[1], bi=b[0]*c[1]+b[1]*c[0]; s+=(a[0]*br+a[1]*bi)*w;}}
+  return s;
+}
+function weReduced(op,j,k,jp){ // Sakurai
+  if(op==="Y") return (2*j+1)*Math.sqrt((2*k+1)/(4*Math.PI*(2*jp+1)))*cg(j,0,k,0,jp,0);
+  if(op==="J") return Math.sqrt(j*(j+1)*(2*j+1));
+  return 1;
+}
+function drawWE(){
+  const op=$("we-op").value, j=+$("we-j").value, k=+$("we-k").value, jp=+$("we-jp").value;
+  const tri=jp>=Math.abs(j-k)-1e-9&&jp<=j+k+1e-9 && isInt(j+k+jp);
+  const par=op!=="Y"||((j+k+jp)%2===0);
+  const red=weReduced(op,j,k,jp);
+  const chips=[`<span class="chip ${tri?"ok":"no"}">triángulo |j−k| ≤ j′ ≤ j+k</span>`];
+  if(op==="Y") chips.push(`<span class="chip ${par?"ok":"no"}">paridad: l + k + l′ par</span>`);
+  chips.push(`<span class="chip">⟨j′‖T‖j⟩<sub>Sakurai</sub> = <span class="mono">${red.toFixed(5)}</span></span>`);
+  $("we-chips").innerHTML=chips.join("");
+  const g=$("we-grids"); g.innerHTML="";
+  let total=0,nz=0; let vmax=1e-12;
+  const val=(mp,q,m)=>cg(j,m,k,q,jp,mp)*red/Math.sqrt(2*j+1);
+  for(let q=-k;q<=k;q++) mlist(jp).forEach(mp=>mlist(j).forEach(m=>{vmax=Math.max(vmax,Math.abs(val(mp,q,m)));}));
+  for(let q=k;q>=-k;q--){
+    const pnl=document.createElement("div"); pnl.className="qpanel";
+    pnl.innerHTML=`<div class="qt">q = ${q>0?"+":""}${q}</div>`;
+    const t=document.createElement("table"); t.className="mat";
+    let h="<tr><th>m′\\m</th>"+mlist(j).map(m=>`<th>${fr(m)}</th>`).join("")+"</tr>";
+    mlist(jp).forEach(mp=>{h+=`<tr><th>${fr(mp)}</th>`; mlist(j).forEach(m=>{ total++;
+      const sel=Math.abs(mp-m-q)<1e-9; const v=val(mp,q,m); const z=Math.abs(v)<1e-12; if(!z)nz++;
+      const isSel=weSel&&weSel.q===q&&Math.abs(weSel.mp-mp)<1e-9&&Math.abs(weSel.m-m)<1e-9;
+      if(!sel) h+=`<td class="void" title="m′ ≠ m + q"></td>`;
+      else h+=`<td tabindex="0" data-q="${q}" data-mp="${mp}" data-m="${m}" class="${isSel?"sel":""}" style="background:${z?"var(--void)":divColor(v/vmax)}">${z?"0":(v/vmax).toFixed(2).replace("-","−")}</td>`;});
+      h+="</tr>";});
+    t.innerHTML=h; pnl.appendChild(t); g.appendChild(pnl);
+  }
+  g.querySelectorAll("td[data-q]").forEach(td=>{const f=()=>{weSel={q:+td.dataset.q,mp:+td.dataset.mp,m:+td.dataset.m};drawWE();};td.onclick=f;td.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+  // lectura
+  let s=`${total} elementos de matriz en total · ${nz} no nulos · <b>1</b> número independiente (el reducido). Celdas normalizadas al máximo (${vmax.toExponential(3)}).`;
+  if(weSel&&weSel.q>=-k&&weSel.q<=k){
+    const {q,mp,m}=weSel; const c=cg(j,m,k,q,jp,mp), e=cgExact(j,m,k,q,jp,mp); const v=c*red/Math.sqrt(2*j+1);
+    s+=`<br>⟨${fr(jp)} ${fr(mp)}|T<sup>(${k})</sup><sub>${q}</sub>|${fr(j)} ${fr(m)}⟩ = CG ${fmtExact(e)} × ${red.toFixed(5)} / √${2*j+1} = <b>${v.toFixed(6)}</b>`;
+    if(op==="Y"){const n=gauntNum(jp,mp,k,q,j,m); s+=`<br>Integral directa ∫Y*<sub>${jp}${mp}</sub>Y<sub>${k}${q}</sub>Y<sub>${j}${m}</sub>dΩ ≈ <b>${n.toFixed(6)}</b> (cuadratura numérica)`;}
+    if(op==="J"&&q===0) s+=`<br>Chequeo: debe ser m·ħ = ${fr(m)} (ħ = 1).`;
+  } else s+=`<br>Toca una celda para ver la factorización CG × reducido.`;
+  $("we-read").innerHTML=s;
+}
+$("we-op").onchange=()=>{weSel=null;weSetup();drawWE();};
+["we-j","we-k","we-jp"].forEach(id=>$(id).onchange=()=>{weSel=null;if($("we-op").value==="J")weSetup();drawWE();});
+
+// ================= 4. Rotación =================
+const rv=makeViewer($("r-stage"));
+fillSel($("r-j"),half(4),2,fr);
+function rM(){fillSel($("r-m"),mlist(+$("r-j").value),0,fr); if(!mlist(+$("r-j").value).some(v=>v===0)) $("r-m").value=mlist(+$("r-j").value)[0];}
+rM();
+let rMesh=null, rKey="";
+function buildRMesh(){
+  const j=+$("r-j").value, m=+$("r-m").value; const key=j+","+m;
+  if(key===rKey) return; rKey=key;
+  while(rv.root.children.length) rv.root.remove(rv.root.children[0]); rMesh=null;
+  if(!isInt(j)){ $("r-hint").textContent="j semientero: no hay función de θ, φ; sólo cuentan las barras"; rv.render(); return; }
+  $("r-hint").textContent="Densidad |ψ|² rotada · arrastra para girar la cámara";
+  const A=hexToRgb(css("--pos")).map(v=>v/255), M0=hexToRgb(css("--mid")).map(v=>v/255);
+  let mx=1e-9; const fn=(t,p)=>{const [re,im]=Ylm(j,m,t,p);const d=re*re+im*im;return {r:d,c:null};};
+  // colorear por densidad relativa
+  const g=surfaceMesh((t,p)=>{const v=fn(t,p);mx=Math.max(mx,v.r);return {r:v.r,c:[0,0,0]};});
+  const pos=g.geometry.attributes.position, col=g.geometry.attributes.color;
+  for(let i=0;i<pos.count;i++){const r=Math.hypot(pos.getX(i),pos.getY(i),pos.getZ(i));const c=M0.map((v,k)=>v+(A[k]-v)*Math.min(1,0.25+r));col.setXYZ(i,...c);}
+  col.needsUpdate=true; rMesh=g; rv.root.add(g);
+}
+function drawBars(){
+  const j=+$("r-j").value, m=+$("r-m").value, b=+$("r-beta").value*Math.PI/180;
+  $("r-bval").textContent=$("r-beta").value+"°";
+  if(rMesh){rMesh.rotation.set(0,b,0);} rv.render();
+  const ms=mlist(j); const P=ms.map(mp=>wd(j,mp,m,b)**2);
+  const cv=$("r-bars"); const W=cv.clientWidth||320, H=Math.round(Math.min(W,360)); const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+"px"; const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+  const padL=36,padB=34,padT=16,padR=8; const pw=W-padL-padR, ph=H-padB-padT;
+  x.strokeStyle=css("--line"); x.fillStyle=css("--muted"); x.font="11px 'IBM Plex Mono', monospace"; x.textAlign="right"; x.textBaseline="middle";
+  [0,0.25,0.5,0.75,1].forEach(v=>{const y=padT+ph*(1-v);x.beginPath();x.moveTo(padL,y);x.lineTo(W-padR,y);x.stroke();x.fillText(v.toFixed(2),padL-4,y);});
+  const bw=pw/ms.length; x.textAlign="center"; x.textBaseline="top";
+  ms.slice().reverse().forEach((mp,i)=>{const p=P[ms.length-1-i]; const h=ph*p; const X=padL+i*bw+bw*0.18, w=bw*0.64;
+    x.fillStyle=Math.abs(mp-m)<1e-9?css("--accent"):css("--pos"); x.globalAlpha=Math.abs(mp-m)<1e-9?1:0.55;
+    const y=padT+ph-h; const rr=Math.min(4,w/2,h); x.beginPath(); x.moveTo(X,padT+ph); x.lineTo(X,y+rr); x.quadraticCurveTo(X,y,X+rr,y); x.lineTo(X+w-rr,y); x.quadraticCurveTo(X+w,y,X+w,y+rr); x.lineTo(X+w,padT+ph); x.fill(); x.globalAlpha=1;
+    x.fillStyle=css("--muted"); x.fillText(fr(mp),X+w/2,padT+ph+5); if(p>0.02){x.fillStyle=css("--ink");x.textBaseline="bottom";x.fillText(p.toFixed(3),X+w/2,y-2);x.textBaseline="top";}});
+  x.fillStyle=css("--muted"); x.fillText("m′",padL+pw/2,H-14);
+  const sm=ms.reduce((a,mp,i)=>a+mp*P[i],0), sm2=ms.reduce((a,mp,i)=>a+mp*mp*P[i],0), sp=P.reduce((a,v)=>a+v,0);
+  const th=0.5*j*(j+1)*Math.sin(b)**2+m*m*0.5*(3*Math.cos(b)**2-1);
+  $("r-read").innerHTML=`Σ P = ${sp.toFixed(6)} · ⟨J<sub>z</sub>⟩ = ${sm.toFixed(5)} (m cos β = ${(m*Math.cos(b)).toFixed(5)}) · ⟨J<sub>z</sub>²⟩ = ${sm2.toFixed(5)} (fórmula 3.25: <b>${th.toFixed(5)}</b>)`;
+}
+let rAnim=null;
+$("r-play").onclick=()=>{ if(rAnim){cancelAnimationFrame(rAnim);rAnim=null;$("r-play").textContent="Animar β";return;}
+  $("r-play").textContent="Detener"; let t0=performance.now(); const b0=+$("r-beta").value;
+  const step=t=>{const v=Math.round((b0+(t-t0)*0.03)%360);$("r-beta").value=v>180?360-v:v;drawBars();rAnim=requestAnimationFrame(step);}; rAnim=requestAnimationFrame(step);};
+$("r-j").onchange=()=>{rM();buildRMesh();drawBars();}; $("r-m").onchange=()=>{buildRMesh();drawBars();}; $("r-beta").oninput=drawBars;
+
+// ================= 5. Proyección =================
+function pSetup(){ const l=+$("p-l").value; fillSel($("p-j"),[l+0.5,l-0.5],+$("p-j").value||l+0.5,fr); pM(); }
+function pM(){ const j=+$("p-j").value; fillSel($("p-m"),mlist(j),+$("p-m").value||j,fr); }
+const gj=(l,j)=>1+(j*(j+1)+0.75-l*(l+1))/(2*j*(j+1));
+let pT=0, pRun=!matchMedia("(prefers-reduced-motion: reduce)").matches, pLast=performance.now();
+$("p-play").textContent=pRun?"Pausar":"Animar";
+$("p-play").onclick=()=>{pRun=!pRun;$("p-play").textContent=pRun?"Pausar":"Animar";pLast=performance.now();};
+function v3(a,b,c){return[a,b,c];} const add=(a,b)=>a.map((v,i)=>v+b[i]), sc=(a,s)=>a.map(v=>v*s), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; const nrm=a=>sc(a,1/Math.hypot(...a));
+function drawProj(){
+  const l=+$("p-l").value, j=+$("p-j").value, m=+$("p-m").value;
+  const Jm=Math.sqrt(j*(j+1)), Lm=Math.sqrt(l*(l+1)), Sm=Math.sqrt(0.75);
+  const cosJ=m/Jm, sinJ=Math.sqrt(Math.max(0,1-cosJ*cosJ));
+  const phiJ=pT*0.6, phiLS=pT*3.2;
+  const J=[Jm*sinJ*Math.cos(phiJ),Jm*sinJ*Math.sin(phiJ),Jm*cosJ];
+  const cosLJ=(Jm*Jm+Lm*Lm-Sm*Sm)/(2*Jm*Lm); const Lpar=Lm*cosLJ, Lperp=Lm*Math.sqrt(Math.max(0,1-cosLJ*cosLJ));
+  const u=nrm(J); let e1=nrm(cross(u,[0,0,1])); if(!isFinite(e1[0])) e1=[1,0,0]; const e2=cross(u,e1);
+  const dir=add(sc(e1,Math.cos(phiLS)),sc(e2,Math.sin(phiLS)));
+  const L=add(sc(u,Lpar),sc(dir,Lperp)), S=add(J,sc(L,-1));
+  const Spar=sc(u,dot(S,u));
+  const cv=$("p-canvas"); const W=cv.clientWidth||320,H=Math.round(Math.min(W,380)); const dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";}
+  const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+  const s=Math.min(W*0.42/(Lm+0.4), H*0.72/(Jm+1.3)); const ox=W/2, oy=H*0.8;
+  const az=0.6, elv=0.35; const P=v=>{const xr=v[0]*Math.cos(az)-v[1]*Math.sin(az), yr=v[0]*Math.sin(az)+v[1]*Math.cos(az);
+    return [ox+s*xr, oy-s*(v[2]*Math.cos(elv)+yr*Math.sin(elv))];};
+  const line=(a,b,c,w=2,dash=[])=>{x.setLineDash(dash);x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(...P(a));x.lineTo(...P(b));x.stroke();x.setLineDash([]);};
+  const arrow=(a,b,c,lab)=>{line(a,b,c,2.4);const p=P(b),q=P(a);const ang=Math.atan2(p[1]-q[1],p[0]-q[0]);x.fillStyle=c;x.beginPath();x.moveTo(...p);x.lineTo(p[0]-9*Math.cos(ang-0.4),p[1]-9*Math.sin(ang-0.4));x.lineTo(p[0]-9*Math.cos(ang+0.4),p[1]-9*Math.sin(ang+0.4));x.fill();
+    x.font="italic 600 15px Spectral, Georgia, serif";x.fillText(lab,p[0]+6,p[1]-6);};
+  // eje B
+  line([0,0,-0.6],[0,0,Jm+1.2],css("--muted"),1,[3,4]); x.fillStyle=css("--muted"); x.font="12px 'IBM Plex Sans', sans-serif"; const pb=P([0,0,Jm+1.2]); x.fillText("B ∥ z",pb[0]+6,pb[1]);
+  // cono de J
+  x.strokeStyle=css("--line"); x.lineWidth=1; x.beginPath(); for(let i=0;i<=64;i++){const a=2*Math.PI*i/64;const p=P([Jm*sinJ*Math.cos(a),Jm*sinJ*Math.sin(a),Jm*cosJ]); i?x.lineTo(...p):x.moveTo(...p);} x.stroke();
+  // cono de L alrededor de J
+  x.beginPath(); for(let i=0;i<=64;i++){const a=2*Math.PI*i/64;const d=add(sc(e1,Math.cos(a)),sc(e2,Math.sin(a)));const p=P(add(sc(u,Lpar),sc(d,Lperp))); i?x.lineTo(...p):x.moveTo(...p);} x.stroke();
+  // proyección de J sobre z
+  line(J,[0,0,J[2]],css("--line"),1,[2,3]);
+  arrow([0,0,0],J,css("--ink"),"J"); arrow([0,0,0],L,css("--pos"),"L"); arrow(L,J,css("--neg"),"S");
+  line([0,0,0],Spar,css("--neg"),2,[5,4]);
+  const g=gj(l,j); const Sz=m*(j*(j+1)+0.75-l*(l+1))/(2*j*(j+1));
+  $("p-read").innerHTML=`|J| = √(j(j+1)) = ${Jm.toFixed(3)}, |L| = ${Lm.toFixed(3)}, |S| = ${Sm.toFixed(3)} · ⟨S<sub>z</sub>⟩/ħ = m<sub>j</sub>(J·S)/(J²) = <b>${Sz.toFixed(4)}</b> · g<sub>j</sub> = <b>${g.toFixed(4)}</b> · ΔE = g<sub>j</sub> m<sub>j</sub> μ<sub>B</sub>B = ${(g*m).toFixed(4)} μ<sub>B</sub>B`;
+}
+function drawZeeman(){
+  const l=+$("p-l").value, jsel=+$("p-j").value, msel=+$("p-m").value;
+  const cv=$("p-zeeman"); const W=cv.clientWidth||320,H=Math.round(Math.min(W,380)); const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px"; const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+  const padL=44,padR=92,padT=14,padB=30, pw=W-padL-padR, ph=H-padT-padB;
+  const delta=l===0?0:1.0; // desdoblamiento fino (unidades arbitrarias)
+  const Emax=delta/2+ (l+0.5)*gj(l,l+0.5)*1.0+0.3;
+  const Y=E=>padT+ph*(1-(E+Emax)/(2*Emax)); const X=b=>padL+pw*b;
+  x.strokeStyle=css("--line");x.lineWidth=1; x.beginPath();x.moveTo(padL,padT);x.lineTo(padL,padT+ph);x.lineTo(padL+pw,padT+ph);x.stroke();
+  x.fillStyle=css("--muted");x.font="11px 'IBM Plex Mono', monospace";x.textAlign="center";x.fillText("μB·B (débil) →",padL+pw/2,H-10);
+  x.save();x.translate(12,padT+ph/2);x.rotate(-Math.PI/2);x.fillText("energía",0,0);x.restore();
+  const used=[];
+  [[l+0.5,delta/2],[l-0.5,-delta/2]].forEach(([j,E0])=>{ if(j<0) return; const g=gj(l,j);
+    mlist(j).forEach(mj=>{const isS=Math.abs(j-jsel)<1e-9&&Math.abs(mj-msel)<1e-9; x.strokeStyle=isS?css("--accent"):(j>l?css("--pos"):css("--neg")); x.globalAlpha=isS?1:0.6; x.lineWidth=isS?2.5:1.5;
+      x.beginPath();x.moveTo(X(0),Y(E0));x.lineTo(X(1),Y(E0+g*mj*1.0));x.stroke(); x.globalAlpha=1;
+      let yy=Y(E0+g*mj); while(used.some(u=>Math.abs(u-yy)<11)) yy+=11; used.push(yy);
+      x.fillStyle=css("--muted");x.textAlign="left";x.fillText(`${fr(mj)}${j<l?" (j="+fr(j)+")":""}`,X(1)+4,yy);});
+    x.fillStyle=css("--ink");x.textAlign="right";x.fillText(`j=${fr(j)}`,padL-4,Y(E0));
+  });
+}
+function pTick(t){ if(pRun){pT+=(t-pLast)/1000;} pLast=t; drawProj(); requestAnimationFrame(pTick); }
+$("p-l").onchange=()=>{pSetup();drawZeeman();}; $("p-j").onchange=()=>{pM();drawZeeman();}; $("p-m").onchange=drawZeeman;
+
+// ================= 6. Cuadrupolo =================
+function levelPlot(cv,levels,title,ymax){
+  const W=cv.clientWidth||320,H=Math.round(Math.min(W,340)); const dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px"; const x=cv.getContext("2d"); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+  const padT=28,padB=16,ph=H-padT-padB; const Y=E=>padT+ph*(1-(E+ymax)/(2*ymax));
+  x.fillStyle=css("--ink");x.font="600 13px 'IBM Plex Sans', sans-serif";x.textAlign="left";x.fillText(title,6,16);
+  x.strokeStyle=css("--line");x.setLineDash([3,4]);x.beginPath();x.moveTo(8,Y(0));x.lineTo(W-8,Y(0));x.stroke();x.setLineDash([]);
+  x.fillStyle=css("--muted");x.font="11px 'IBM Plex Mono', monospace";x.fillText("sin perturbar",10,Y(0)-5);
+  const x0=W*0.36,x1=W*0.66;
+  levels.forEach(L=>{x.strokeStyle=L.c;x.lineWidth=2.5;x.beginPath();x.moveTo(x0,Y(L.E));x.lineTo(x1,Y(L.E));x.stroke();
+    x.strokeStyle=css("--line");x.lineWidth=1;x.beginPath();x.moveTo(x0-30,Y(0));x.lineTo(x0,Y(L.E));x.stroke();
+    if(L.deg>1){x.fillStyle=L.c;x.beginPath();x.arc(x1-10,Y(L.E)-7,3,0,7);x.arc(x1-20,Y(L.E)-7,3,0,7);x.fill();}
+    x.fillStyle=css("--ink");x.textAlign="left";
+    if(L.lab.startsWith("p_")){x.font="italic 14px Spectral, Georgia, serif";x.fillText("p",x1+8,Y(L.E)+4);x.font="italic 11px Spectral, Georgia, serif";x.fillText(L.lab.slice(2),x1+16,Y(L.E)+8);x.font="11px 'IBM Plex Mono', monospace";}
+    else x.fillText(L.lab,x1+8,Y(L.E)+4);
+    x.fillStyle=css("--muted");x.textAlign="left";x.fillText(L.E.toFixed(3),x0,Y(L.E)-6);});
+}
+function drawQ(){
+  const Q0=+$("q-q0").value,Q2=+$("q-q2").value,BA=+$("q-ba").value;
+  $("q-q0v").textContent=Q0.toFixed(2);$("q-q2v").textContent=Q2.toFixed(2);$("q-bav").textContent=BA.toFixed(2);
+  const a=-Q0/(2*Math.sqrt(5*Math.PI)), bb=-Q2*Math.sqrt(3/(10*Math.PI)), e0=Q0/Math.sqrt(5*Math.PI);
+  const lv=[{E:a+bb,lab:"p_y",c:css("--pos"),deg:1},{E:a-bb,lab:"p_x",c:css("--neg"),deg:1},{E:e0,lab:"p_z",c:css("--ink"),deg:1}];
+  levelPlot($("q-p"),lv,"2p: unidades de 30 a₀²",Math.max(0.5,...lv.map(v=>Math.abs(v.E)))*1.15);
+  const A=1,B=BA, E=Math.sqrt(9*A*A+12*B*B);
+  levelPlot($("q-s"),[{E:E,lab:"doblete",c:css("--pos"),deg:2},{E:-E,lab:"doblete",c:css("--neg"),deg:2}],"espín 3/2: unidades de Aħ²",Math.max(4,E*1.2));
+  const vplus=[2*Math.sqrt(3)*B,E-3*A]; const n=Math.hypot(...vplus)||1;
+  $("q-read").innerHTML=`p<sub>x</sub> = (|1⟩−|−1⟩)/√2, p<sub>y</sub> ∝ (|1⟩+|−1⟩)/√2, p<sub>z</sub> = |0⟩.<br>2p: E(p<sub>z</sub>) = Q₀/√(5π) = ${e0.toFixed(4)}; E(p<sub>x,y</sub>) = −Q₀/(2√(5π)) ± Q₂√(3/(10π)) · traza = ${(lv.reduce((s,v)=>s+v.E,0)).toFixed(4)} (H′ es de rango 2: sin traza)<br>espín 3/2: E<sub>±</sub> = ±√(9A²+12B²) = ±${E.toFixed(4)} · estado superior = ${(vplus[0]/n).toFixed(3)}|3/2⟩ + ${(vplus[1]/n).toFixed(3)}|−1/2⟩ (y su compañero de Kramers con m → −m)`;
+}
+["q-q0","q-q2","q-ba"].forEach(id=>$(id).oninput=drawQ);
+
+// ---------- arranque y tema ----------
+function all(){ updY(); drawCG(); drawWE(); rKey=""; buildRMesh(); drawBars(); drawZeeman(); drawQ(); yv.drawAxes(); rv.drawAxes(); yv.render(); rv.render(); }
+weSetup(); $("we-j").value=1; $("we-k").value=1; $("we-jp").value=2; weSel={q:0,mp:0,m:0};
+pSetup();
+all();
+requestAnimationFrame(pTick);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",all);
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+let rt=null; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{drawCG();drawBars();drawZeeman();drawQ();},150);});
+})();
+</script>
+</body></html>
