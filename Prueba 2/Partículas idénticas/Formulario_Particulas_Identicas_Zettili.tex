@@ -1,0 +1,362 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[a4paper,landscape,margin=1.1cm,top=1.45cm,bottom=1.3cm,headheight=12pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{multicol}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=NavyBlue]{hyperref}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\hb}{\hbar}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\dn}{{\downarrow}}
+\newcommand{\Zec}[1]{\text{\scriptsize\color{Gray}[Z~#1]}}
+
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.1em}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\allowdisplaybreaks
+\titleformat{\section}{\normalsize\bfseries\color{NavyBlue!85!black}}{\thesection.}{0.4em}{}[\vspace{-3pt}{\color{NavyBlue!60}\rule{\columnwidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\subsection}{\small\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\tcbset{boxrule=0.5pt,arc=1.5pt,left=3pt,right=3pt,top=2pt,bottom=2pt,colback=NavyBlue!4,colframe=NavyBlue!60!black}
+\newtcolorbox{caja}{}
+\newtcolorbox{ojo}{colback=BrickRed!4,colframe=BrickRed!70!black}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\bfseries Formulario: partículas idénticas (Zettili, Cap.~8)}
+\fancyhead[R]{\small Mecánica Cuántica II · Prueba 2}
+\fancyfoot[C]{\small\thepage}
+
+\begin{document}
+\small
+\begin{center}
+{\Large\bfseries Formulario --- Partículas idénticas}\\[1pt]
+{\footnotesize Basado en Zettili, \emph{Quantum Mechanics: Concepts and Applications}, 2.ª ed., Cap.~8 · \Zec{x.y} = ecuación de Zettili · incluye correcciones a algunas fórmulas del libro (cajas rojas)}
+\end{center}
+\vspace{-4pt}
+\raggedcolumns
+\begin{multicols}{2}
+
+%=====================================================
+\section{Sistemas de $N$ partículas}
+Coordenadas de la partícula $i$: $\xi_i=(\vec r_i,\vec S_i,\dots)$ (posición, espín, otros grados internos).
+\[
+H=\sum_{j=1}^{N}\frac{\vec P_j^{\,2}}{2m_j}+V(\vec r_1,\dots,\vec r_N)\quad\Zec{8.3},\qquad
+[X_j,P_{x_k}]=i\hb\,\delta_{jk}\quad\Zec{8.4}
+\]
+Estados estacionarios: $\Psi=\psi(\vec r_1,\dots,\vec r_N)\,e^{-iEt/\hb}$, con $H\psi=E\psi$ \Zec{8.5--8.6}.
+
+\subsection*{Distinguibles, no interactuantes \Zec{8.19--8.24}}
+\begin{caja}
+$H=\sum_i H_i$, \ $H_i\psi_{n_i}(\xi_i)=\varepsilon_{n_i}\psi_{n_i}(\xi_i)$:
+\[
+E_{n_1\cdots n_N}=\sum_{i=1}^N\varepsilon_{n_i},\qquad
+\psi_{n_1\cdots n_N}=\prod_{i=1}^N\psi_{n_i}(\xi_i)
+\]
+Sin (anti)simetrizar: la partícula $i$ está en $\psi_{n_i}$. Los estados individuales se llaman \emph{orbitales}.
+\end{caja}
+\textbf{Pozo con masas distintas} \Zec{8.28}: $E=\frac{\pi^2\hb^2}{2a^2}\sum_i \frac{n_i^2}{m_i}$. El 1.er excitado sube a $n=2$ la partícula \textbf{más masiva}, porque el costo $3/m_i$ es el mínimo.
+
+%=====================================================
+\section{Operador de intercambio y simetría}
+\begin{caja}
+\[
+P_{ij}\,\psi(\dots,\xi_i,\dots,\xi_j,\dots)=\psi(\dots,\xi_j,\dots,\xi_i,\dots)\quad\Zec{8.9}
+\]
+$P_{ij}=P_{ji}$, \quad $P_{ij}^2=1\Rightarrow$ autovalores $\pm1$ \Zec{8.14--8.15}, \quad $[P_{ij},P_{kl}]\neq0$ en general \Zec{8.11}.\\
+Partículas idénticas $\Rightarrow$ $H$ simétrico $\Rightarrow$ $[H,P_{ij}]=0$ \Zec{8.40}: la simetría se conserva en el tiempo.
+\end{caja}
+Por indistinguibilidad, $|\psi(\dots\xi_i\dots\xi_j\dots)|^2=|\psi(\dots\xi_j\dots\xi_i\dots)|^2$, y por tanto $\psi\to\pm\psi$ \Zec{8.34--8.35}.\\
+\textbf{Degeneración de intercambio}: $\psi(\xi_1,\xi_2)$ y $\psi(\xi_2,\xi_1)$ tienen la misma $E$.
+
+\subsection*{Postulado de simetrización \Zec{8.41}}
+\begin{caja}
+\begin{tabular}{@{}lll@{}}
+\textbf{Bosones} & espín entero $0,1,2,\dots$ & $\psi$ \textbf{totalmente simétrica} (Bose--Einstein)\\
+\textbf{Fermiones} & espín $\tfrac12,\tfrac32,\dots$ & $\psi$ \textbf{totalmente antisimétrica} (Fermi--Dirac)
+\end{tabular}\\[2pt]
+No existen estados \emph{totales} de simetría mixta. La simetría se refiere a la función \textbf{total} (espacio $\times$ espín).
+\end{caja}
+\textbf{Partículas compuestas}: un número impar de fermiones forma un fermión; un número par, un bosón. Ejemplos: $^4$He es bosón, $^3$He es fermión, el átomo de H es bosón, los nucleones (3 quarks) son fermiones y los mesones ($q\bar q$) son bosones.
+
+%=====================================================
+\section{Construcción de funciones S y A}
+\subsection*{A partir de una función arbitraria \Zec{8.42--8.45}}
+\[
+\psi_{s,a}(\xi_1,\xi_2)=\tfrac{1}{\sqrt2}\big[\psi(\xi_1,\xi_2)\pm\psi(\xi_2,\xi_1)\big]
+\]
+\[
+\begin{aligned}
+\psi_{s,a}(\xi_1,\xi_2,\xi_3)=\tfrac{1}{\sqrt6}\big[&\psi(123)+\psi(231)+\psi(312)\\
+\pm\,&\psi(213)\pm\psi(132)\pm\psi(321)\big]
+\end{aligned}
+\]
+Las permutaciones cíclicas son pares (signo $+$); las transposiciones son impares (signo $\pm$).
+
+\subsection*{Fórmula general (no interactuantes) \Zec{8.56--8.60}}
+\begin{caja}
+Lista de estados ocupados $k_1,\dots,k_N$; $N_k$ = ocupación del estado $k$, con $\sum_k N_k=N$.
+\[
+\boxed{\;\Psi_\zeta=\frac{1}{\sqrt{N!\prod_k N_k!}}\sum_{P\in S_N}\zeta^P\prod_{i=1}^N\phi_{k_{P(i)}}(\xi_i)\;}
+\qquad
+\zeta^P=\begin{cases}+1 & \text{bosones}\\(-1)^P & \text{fermiones}\end{cases}
+\]
+Si se suman solo los términos \textbf{distintos}, la constante es $\sqrt{\prod_k N_k!/N!}$ \Zec{8.60}.\\
+Fermiones: $N_k\in\{0,1\}\Rightarrow\prod N_k!=1\Rightarrow 1/\sqrt{N!}$. \ Bosones: $\Psi_S\propto\operatorname{perm}[\phi_{k_j}(\xi_i)]$ (``determinante'' con todos los signos $+$).
+\end{caja}
+\textbf{Ejemplos bosónicos}:
+\begin{itemize}
+\item Todos en el mismo estado: $\psi_s=\prod_i\phi_n(\xi_i)$ \Zec{8.59}.
+\item Ocupación $(n,n,n')$ \Zec{8.61}:
+\[
+\psi_s=\tfrac{1}{\sqrt3}\big[\phi_n(\xi_1)\phi_n(\xi_2)\phi_{n'}(\xi_3)+\phi_n(\xi_1)\phi_{n'}(\xi_2)\phi_n(\xi_3)+\phi_{n'}(\xi_1)\phi_n(\xi_2)\phi_n(\xi_3)\big]
+\]
+\end{itemize}
+
+\subsection*{Determinante de Slater \Zec{8.58}}
+\begin{caja}
+\[
+\psi_a(\xi_1,\dots,\xi_N)=\frac{1}{\sqrt{N!}}
+\begin{vmatrix}
+\phi_{k_1}(\xi_1) & \phi_{k_1}(\xi_2) & \cdots & \phi_{k_1}(\xi_N)\\
+\phi_{k_2}(\xi_1) & \phi_{k_2}(\xi_2) & \cdots & \phi_{k_2}(\xi_N)\\
+\vdots & & \ddots & \vdots\\
+\phi_{k_N}(\xi_1) & \phi_{k_N}(\xi_2) & \cdots & \phi_{k_N}(\xi_N)
+\end{vmatrix}
+\]
+\textbf{Filas} = estados (espín-orbitales); \textbf{columnas} = partículas. La traspuesta es equivalente, porque $\det M^T=\det M$.\\
+Intercambiar dos partículas intercambia dos columnas, lo que da un signo $-$. Si hay dos estados iguales, hay dos filas iguales y $\psi_a=0$: esto es \textbf{Pauli}.\\
+Cada uno de los $N!$ términos (fórmula de Leibniz) es un \emph{reparto} de partículas entre estados, con signo $(-1)^P$.
+\end{caja}
+
+%=====================================================
+\needspace{12\baselineskip}
+\section{Espín y principio de Pauli}
+\subsection*{Espín-orbitales}
+\begin{caja}
+\[
+\phi_{n,s}(\xi_i)=\psi_n(\vec r_i)\,\chi_s(i),\qquad s=\pm\tfrac12,\qquad
+\braket{\phi_{n,s}}{\phi_{n',s'}}=\delta_{nn'}\delta_{ss'}
+\]
+\textbf{Pauli} \Zec{\S8.3}: dos fermiones no pueden ocupar el mismo estado individual completo $(n,s)$. Cada nivel espacial admite $2s+1$ fermiones; para espín $\tfrac12$, dos ($\up\dn$).\\
+Bosones: no hay restricción, y tienden a condensarse en el estado fundamental (condensación de Bose--Einstein).
+\end{caja}
+
+\begin{ojo}
+\textbf{Regla del Slater con espín.} El espín pertenece al \textbf{estado} (fila), no a la partícula: el elemento $(k,i)$ es
+\[
+\phi_{k}(\xi_i)=\psi_{n_k}(x_i)\,\chi_{s_k}(i).
+\]
+Todas las entradas de una fila deben llevar \textbf{el mismo} $\chi_{s_k}$.
+
+En (8.88), (8.89) y (8.109), Zettili asigna el espín por columna, $\chi(S_i)$, y en (8.89) lo cambia entrada por entrada. Ese ``determinante'' no es antisimétrico, viola Pauli (contiene el término $\psi_1\up\,\psi_1\up\,\psi_2\dn$), no es autoestado de $S_z$ y es ortogonal al estado correcto.
+\end{ojo}
+
+\subsection*{Dos partículas: separación espacio $\times$ espín \Zec{8.62--8.68}}
+\begin{caja}
+\[
+\psi_{s,a}(\vec r_1,\vec r_2)=\tfrac{1}{\sqrt2}\big[\psi_{n_1}(\vec r_1)\psi_{n_2}(\vec r_2)\pm\psi_{n_1}(\vec r_2)\psi_{n_2}(\vec r_1)\big]
+\]
+Si $n_1=n_2=n$: $\psi_s=\psi_n(\vec r_1)\psi_n(\vec r_2)$ y $\psi_a=0$.\\[2pt]
+\begin{tabular}{@{}ll@{}}
+Bosones \Zec{8.63}: & $\psi_s\chi_s$ \ o \ $\psi_a\chi_a$\\
+Fermiones \Zec{8.64}: & $\psi_s\chi_a$ \ o \ $\psi_a\chi_s$
+\end{tabular}\\[2pt]
+\textbf{Espín $\tfrac12\otimes\tfrac12$}:
+\begin{itemize}
+\item Triplete $S=1$ (simétrico) \Zec{8.67}: $\ket{\up\up}$, \ $\tfrac{1}{\sqrt2}(\ket{\up\dn}+\ket{\dn\up})$, \ $\ket{\dn\dn}$.
+\item Singlete $S=0$ (antisimétrico) \Zec{8.68}: $\tfrac{1}{\sqrt2}(\ket{\up\dn}-\ket{\dn\up})$.
+\end{itemize}
+\textbf{Espín $1\otimes1$} \Zec{8.126--8.130}: $S=2$ y $S=0$ son simétricos (6 estados); $S=1$ es antisimétrico (3 estados).\\
+En general, en $j\otimes j$ el estado de espín total $J$ tiene simetría $(-1)^{2j-J}$.
+\end{caja}
+
+\subsection*{Tres o más partículas: cuidado}
+\begin{ojo}
+La factorización ``$\psi_{\text{esp}}\times\chi$'' de (8.62) vale en general solo para $N=2$. Con 3 fermiones de espín $\tfrac12$ \textbf{no existe} ningún estado de espín totalmente antisimétrico, porque hay solo 2 estados de espín. Aparece la \textbf{simetría mixta} (pares $\rho$, antisimétrico bajo $1\leftrightarrow2$, y $\lambda$, simétrico bajo $1\leftrightarrow2$).
+
+Para la configuración $(a,a,b)$:
+\[
+\phi_\rho=\tfrac{1}{\sqrt2}(a_1b_2-b_1a_2)a_3,\quad
+\phi_\lambda=\tfrac{1}{\sqrt6}(2a_1a_2b_3-a_1b_2a_3-b_1a_2a_3)
+\]
+\[
+\chi_\rho=\tfrac{1}{\sqrt2}(\alpha_1\beta_2-\beta_1\alpha_2)\alpha_3,\quad
+\chi_\lambda=\tfrac{1}{\sqrt6}(2\alpha_1\alpha_2\beta_3-\alpha_1\beta_2\alpha_3-\beta_1\alpha_2\alpha_3)
+\]
+\[
+\boxed{\Psi_{S=\frac12,M_S=+\frac12}=\tfrac{1}{\sqrt2}\big(\phi_\lambda\chi_\rho-\phi_\rho\chi_\lambda\big)}
+\]
+Este estado coincide con el Slater de filas $(a\up),(a\dn),(b\up)$. Aquí $\alpha=\up$, $\beta=\dn$, $a_i=\psi_a(x_i)$.
+\end{ojo}
+
+\subsection*{Números cuánticos de un Slater}
+$M_S=\sum_k s_k$ (suma sobre las filas). El Slater es siempre autoestado de $S_z$, pero no siempre de $\vec S^2$. Sí lo es cuando hay capas cerradas más a lo sumo un electrón desapareado. Una capa llena aporta $S=0$ (singlete).
+
+%=====================================================
+\section{Pozo infinito $0<x<a$}
+\begin{caja}
+\[
+\psi_n(x)=\sqrt{\tfrac2a}\sin\tfrac{n\pi x}{a},\qquad \varepsilon_n=n^2\varepsilon,\qquad \varepsilon\equiv\frac{\pi^2\hb^2}{2ma^2}
+\]
+\end{caja}
+
+\subsection*{Problema 8.1: tres partículas}
+\textbf{(a) Distinguibles, sin espín, $m_1<m_2<m_3$}: $E=\frac{\pi^2\hb^2}{2a^2}\sum_i n_i^2/m_i$, con $\psi$ producto y estados no degenerados.
+\begin{itemize}
+\item Fundamental: $(1,1,1)$.
+\item 1.er excitado: $(1,1,2)$.
+\item 2.º excitado: $(1,2,1)$ si $m_3<\tfrac83 m_2$; en caso contrario, $(1,1,3)$.
+\end{itemize}
+
+\textbf{(b) Bosones idénticos sin espín} (no degenerados):\\[2pt]
+\begin{tabular}{@{}lll@{}}
+\toprule
+Estado & Ocup. & $E$\\\midrule
+Fund. & $(1,1,1)$ & $3\varepsilon$ \quad $\psi_1\psi_1\psi_1$\\
+1.er & $(1,1,2)$ & $6\varepsilon$ \quad $\tfrac{1}{\sqrt3}[\psi_1\psi_1\psi_2+\psi_1\psi_2\psi_1+\psi_2\psi_1\psi_1]$\\
+2.º & $(1,2,2)$ & $9\varepsilon$ \quad $\tfrac{1}{\sqrt3}[\psi_1\psi_2\psi_2+\psi_2\psi_1\psi_2+\psi_2\psi_2\psi_1]$\\\bottomrule
+\end{tabular}
+
+\needspace{10\baselineskip}
+\textbf{(c) Fermiones de espín $\tfrac12$} (Slater de 3 filas):\\[2pt]
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Estado & Filas (espín-orbitales) & $E$ & $S$ & deg.\\\midrule
+Fund. & $1\up,\,1\dn,\,2\pm$ & $6\varepsilon$ & $\tfrac12$ & 2\\
+1.er & $1\pm,\,2\up,\,2\dn$ & $9\varepsilon$ & $\tfrac12$ & 2\\
+2.º & $1\up,\,1\dn,\,3\pm$ & $11\varepsilon$ & $\tfrac12$ & 2\\\bottomrule
+\end{tabular}\\[2pt]
+El cuarteto $S=\tfrac32$ necesita espacio totalmente antisimétrico, es decir, $(1,2,3)$ con $E=14\varepsilon$.
+
+\begin{ojo}
+Zettili afirma que el fundamental de (c) es \textbf{4 veces} degenerado. Es \textbf{2}: con $1\up,1\dn,2\up,2\dn$ hay $\binom43=4$ Slaters, pero solo 2 tienen $E=6\varepsilon$; los otros 2 tienen $9\varepsilon$.
+\end{ojo}
+
+Expansión del fundamental ($M_S=+\tfrac12$), con $a=\psi_1$, $b=\psi_2$:
+\[
+\begin{aligned}
+\Psi=\tfrac{1}{\sqrt6}\big\{&a_1a_2b_3\,[\alpha_1\beta_2-\beta_1\alpha_2]\,\alpha_3\\
+-&a_1b_2a_3\,[\alpha_1\beta_3-\beta_1\alpha_3]\,\alpha_2\\
++&b_1a_2a_3\,[\alpha_2\beta_3-\beta_2\alpha_3]\,\alpha_1\big\}
+\end{aligned}
+\]
+Las dos partículas en $n=1$ están siempre en singlete.
+
+\textbf{(d) Distinguibles de espín $\tfrac12$}: mismas $E$ que en (a); $\Psi=\psi_{n_1}\psi_{n_2}\psi_{n_3}\,\chi_{s_1}(1)\chi_{s_2}(2)\chi_{s_3}(3)$. Cada nivel tiene degeneración $\times\,2^3=8$.\\
+Si las masas son iguales: $3\varepsilon$ (deg.~8), $6\varepsilon$ (deg.~24), $9\varepsilon$ (deg.~24).
+
+\subsection*{Problema 8.2: tres fermiones con el mismo espín $\ket{\tfrac12,\tfrac12}$}
+El espín es simétrico, así que el espacio debe ser antisimétrico (un fermión por nivel):
+\begin{itemize}
+\item $(1,2,3)$: $14\varepsilon=7\pi^2\hb^2/ma^2$.
+\item $(1,2,4)$: $21\varepsilon$.
+\item $(1,3,4)$: $26\varepsilon$.
+\end{itemize}
+En cada caso, $\psi=\tfrac{1}{\sqrt{3!}}\det[\psi_{n_k}(x_i)]\otimes\ket{\up\up\up}$ \Zec{8.98--8.103}.
+
+\subsection*{Problema 8.3: $N$ partículas, estado fundamental}
+\begin{caja}
+\begin{itemize}
+\item \textbf{Bosones}: todas en $n=1$, $E_0=N\varepsilon$, $\ \psi_0=\prod_i\psi_1(x_i)$ \Zec{8.104--8.105}.
+\item \textbf{Fermiones $\tfrac12$} ($N$ par): dos por nivel hasta $n=N/2$ \Zec{8.106--8.108}:
+\[
+E_0=2\varepsilon\sum_{n=1}^{N/2}n^2\ \xrightarrow{N\gg1}\ \frac{N^3\pi^2\hb^2}{24ma^2},\qquad \frac{E_0}{N}\propto N^2
+\]
+\end{itemize}
+El Slater correspondiente tiene filas $1\up,1\dn,2\up,2\dn,\dots,(N/2)\up,(N/2)\dn$, con el espín fijo en cada fila (no por columna, como en (8.109)).
+\end{caja}
+
+%=====================================================
+\needspace{12\baselineskip}
+\section{Oscilador armónico, dos partículas (Prob.~8.5)}
+$\varepsilon_n=(n+\tfrac12)\hb\omega$, \ $\psi_0=\frac{e^{-x^2/2x_0^2}}{\sqrt{\sqrt\pi x_0}}$, \ $\psi_1=\sqrt{\tfrac{2}{\sqrt\pi x_0^3}}\,x\,e^{-x^2/2x_0^2}$, \ $x_0=\sqrt{\hb/m\omega}$.\\[2pt]
+\begin{tabular}{@{}llll@{}}
+\toprule
+Partículas & Estado & $E$ & Estructura (deg.)\\\midrule
+Espín 1 (bosones) & $n_1=n_2=0$ & $\hb\omega$ & $\psi_0\psi_0\,\chi_s$ \quad (6)\\
+ & $\{0,1\}$ & $2\hb\omega$ & $\psi_s\chi_s$ (6) $+\ \psi_a\chi_a$ (3) \quad (9)\\
+Espín $\tfrac12$ & $n_1=n_2=0$ & $\hb\omega$ & $\psi_0\psi_0\,\chi_{\text{singl}}$ \quad (1)\\
+ & $\{0,1\}$ & $2\hb\omega$ & $\psi_s\chi_{\text{singl}}$ (1) $+\ \psi_a\chi_{\text{tripl}}$ (3) \quad (4)\\\bottomrule
+\end{tabular}
+
+%=====================================================
+\section{Átomo de dos electrones sin $e^2/r_{12}$ (Prob.~8.4)}
+\[
+E_{n_1n_2}=-13.6\,Z^2\Big(\tfrac{1}{n_1^2}+\tfrac{1}{n_2^2}\Big)\ \text{eV}\quad\Zec{8.112}
+\]
+\begin{itemize}
+\item Fundamental $1s^2$: $E=-27.2\,Z^2$ eV, $\ \psi_{100}(\vec r_1)\psi_{100}(\vec r_2)\,\chi_{\text{singlete}}$ \Zec{8.116--8.117}.
+\item Excitado $1s\,2s$: $E=-17.0\,Z^2$ eV, con dos opciones: $\psi_a\,\chi_{\text{triplete}}$ (orto, 3 estados) o $\psi_s\,\chi_{\text{singlete}}$ (para, 1 estado).
+\end{itemize}
+Para He, la teoría da $-108.8$ eV frente a $-78.98$ eV experimental: despreciar $e^2/r_{12}$ es una mala aproximación.
+\begin{ojo}
+\begin{itemize}
+\item Zettili (8.119) da solo el triplete para $1s2s$. Sin la interacción $e^2/r_{12}$ también existe el singlete con espacio simétrico, y el nivel tiene 4 estados (más los de $1s2p$).
+\item Su ``2.º excitado'' $2s^2$ ($-6.8Z^2$ eV) \textbf{no} es el 2.º nivel. Los estados $1s\,n\ell$ con $n\ge3$ ($-15.1Z^2$ eV para $n=3$) están por debajo, y $2s^2$ queda sobre el umbral de ionización ($-13.6Z^2$ eV).
+\end{itemize}
+\end{ojo}
+
+%=====================================================
+\section{Pauli y tabla periódica (\S8.4)}
+\begin{caja}
+\begin{itemize}
+\item Cada electrón tiene números cuánticos $(n,l,m_l,m_s)$. Cada orbital $(n,l,m_l)$ admite 2 electrones, y cada subcapa $nl$ admite $2(2l+1)$: s:2, p:6, d:10, f:14.
+\item Orden de llenado \Zec{8.72}: $1s\,2s\,2p\,3s\,3p\,4s\,3d\,4p\,5s\,4d\,5p\,6s\,4f\,5d\,6p\,7s\,5f\,6d\,7p$. La $4s$ va antes que la $3d$ por el apantallamiento.
+\item Notación espectroscópica \Zec{8.69}: $^{2S+1}L_J$, con $|L-S|\le J\le L+S$.
+\item Las capas cerradas tienen $L=S=J=0$ y dan $^1S_0$ (He, Be, Ne, Ar, \dots).
+\end{itemize}
+\end{caja}
+\textbf{Reglas de Hund}:
+\begin{enumerate}[label=(\alph*)]
+\item El nivel más bajo tiene $S$ máximo.
+\item A igual $S$, el más bajo tiene $L$ máximo.
+\item Subcapa a menos de la mitad: $J=|L-S|$; a más de la mitad: $J=L+S$.
+\end{enumerate}
+\textbf{Ejemplos}:
+\begin{itemize}
+\item B, Al ($np^1$): $^2P_{1/2}$. \ Sc ($3d^1$): $^2D_{3/2}$.
+\item C ($2p^2$): los términos permitidos son $^1S_0$, $^3P_{0,1,2}$ y $^1D_2$. Con espín triplete (simétrico) hace falta $L=1$ (antisimétrico), y el fundamental es $^3P_0$.
+\end{itemize}
+
+%=====================================================
+\needspace{12\baselineskip}
+\section{Conteo de estados y chequeos rápidos}
+\begin{caja}
+Con $g$ estados individuales (espín-orbitales) y $N$ partículas:\\[2pt]
+\begin{tabular}{@{}ll@{}}
+Distinguibles: & $g^N$\\
+Bosones: & $\binom{N+g-1}{N}$\\
+Fermiones: & $\binom{g}{N}$
+\end{tabular}\\[2pt]
+Energía (si $H$ no depende del espín): $E=\sum_k N_k\varepsilon_k$. La estadística solo restringe las ocupaciones permitidas $N_k$.
+\end{caja}
+\begin{minipage}{\columnwidth}
+\textbf{Checklist}:
+\begin{enumerate}
+\item ¿La función es antisimétrica (o simétrica) bajo \emph{cada} $P_{ij}$?
+\item ¿Hay algún término con dos fermiones en el mismo $(n,s)$? Si lo hay, la función está mal.
+\item ¿En cada fila del Slater el espín es el mismo?
+\item ¿La norma vale 1? Los términos con repartos distintos son ortogonales, por el espacio o por el espín.
+\item ¿Todos los términos tienen el mismo $M_S$?
+\item Degeneración: cuenta cuántas ocupaciones permitidas dan la misma $E$.
+\end{enumerate}
+\end{minipage}
+
+\end{multicols}
+\end{document}

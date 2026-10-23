@@ -1,0 +1,410 @@
+% Compilar dos veces:
+%   pdflatex -jobname=Prototipos_Pruebas_Particulas_Identicas Prototipos_Pruebas_Particulas_Identicas.tex
+%   pdflatex -jobname=Prototipos_Pruebas_Particulas_Identicas_Pautas "\def\conpauta{1}\input{Prototipos_Pruebas_Particulas_Identicas.tex}"
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[a4paper,margin=2.0cm,top=2.2cm,bottom=2.0cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{comment}
+\usepackage[colorlinks=true,linkcolor=NavyBlue]{hyperref}
+
+\newif\ifpauta
+\ifdefined\conpauta \pautatrue \fi
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\hb}{\hbar}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\dn}{{\downarrow}}
+\newcommand{\pts}[1]{\hfill{\small\bfseries[#1 pts]}}
+\newcommand{\ptsi}[1]{{\small\bfseries[#1 pts]}\ }
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.6em}
+\titleformat{\section}{\Large\bfseries\color{NavyBlue!85!black}}{}{0em}{}[\vspace{-4pt}{\color{NavyBlue!60}\rule{\textwidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\tcbset{boxrule=0.5pt,arc=1.5pt,left=5pt,right=5pt,top=4pt,bottom=4pt,breakable}
+\newtcolorbox{datos}{colback=gray!5,colframe=gray!55,title={Datos útiles},fonttitle=\bfseries\small,fontupper=\small}
+\newtcolorbox{instr}{colback=NavyBlue!5,colframe=NavyBlue!60!black,fontupper=\small}
+
+\ifpauta
+  \newenvironment{sol}{\begin{tcolorbox}[colback=ForestGreen!5,colframe=ForestGreen!60!black,title={Pauta},fonttitle=\bfseries\small]}{\end{tcolorbox}}
+\else
+  \excludecomment{sol}
+\fi
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\bfseries Mecánica Cuántica II --- Partículas idénticas}
+\fancyhead[R]{\small\ifpauta Prototipos de prueba con pauta\else Prototipos de prueba\fi}
+\fancyfoot[C]{\small\thepage}
+
+\newcommand{\encabezado}[2]{%
+\section{#1}
+{\large #2}\par\smallskip
+\begin{instr}
+\textbf{Tiempo:} 45 minutos \quad\textbullet\quad \textbf{Puntaje total:} 60 puntos \quad\textbullet\quad Sin interacción entre partículas salvo que se indique.\\
+Justifique cada respuesta. Indique energías, funciones de onda normalizadas y degeneraciones cuando se pidan.
+\end{instr}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Prototipos de prueba: Partículas idénticas}\\[4pt]
+{\large\ifpauta Enunciados y pautas de corrección\else Enunciados\fi}\\[4pt]
+{\small Basado en Zettili, Cap.~8, y Sakurai, Cap.~6/7 \textbullet\ 4 pruebas independientes de 45 minutos}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l p{4.6cm} p{8.6cm}}
+\toprule
+Prueba & Tema central & Problemas\\\midrule
+A & Fermiones en potenciales 1D & Conceptos · 3 fermiones en el oscilador · función de onda dada en el pozo\\
+B & Bosones y espín entero & Conteo de espín · 3 bosones en el pozo · 2 bosones de espín 1 en el oscilador\\
+C & Átomos y principio de Pauli & Ion de dos electrones · configuraciones y términos · electrones de espín $\tfrac32$\\
+D & Muchas partículas y Slater & Determinante mal construido · 6 fermiones en el oscilador · 4 fermiones con espín fijo\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{datos}
+\textbf{Pozo infinito} $0<x<L$: $\psi_n(x)=\sqrt{2/L}\,\sin(n\pi x/L)$, $\ \varepsilon_n=n^2\varepsilon$, $\ \varepsilon=\pi^2\hb^2/2mL^2$.\\
+\textbf{Oscilador 1D}: $\varepsilon_n=(n+\tfrac12)\hb\omega$, $\ \psi_0=(\sqrt\pi x_0)^{-1/2}e^{-x^2/2x_0^2}$, $\ \psi_1=\sqrt{2/(\sqrt\pi x_0^3)}\,x\,e^{-x^2/2x_0^2}$, $\ x_0=\sqrt{\hb/m\omega}$.\\
+\textbf{Átomo hidrogenoide}: $E_n=-13.6\,Z^2/n^2$ eV; cada nivel $n$ tiene $n^2$ orbitales $(n,l,m)$.\\
+\textbf{Espín}: singlete $\tfrac1{\sqrt2}(\ket{\up\dn}-\ket{\dn\up})$; triplete $\ket{\up\up},\ \tfrac1{\sqrt2}(\ket{\up\dn}+\ket{\dn\up}),\ \ket{\dn\dn}$. En $j\otimes j$, el estado de espín total $S$ tiene simetría de intercambio $(-1)^{2j-S}$.\\
+\textbf{Normalización simétrica}: $\sqrt{\prod_kN_k!/N!}$ sumando solo los términos distintos. \textbf{Slater}: $\frac{1}{\sqrt{N!}}\det[\phi_{k}(\xi_i)]$.
+\end{datos}
+
+%=====================================================================
+\newpage
+\encabezado{Prueba A}{Fermiones en potenciales unidimensionales}
+
+\subsection{Problema 1 --- Conceptos \pts{15}}
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{4} Demuestre que los autovalores del operador de intercambio $P_{ij}$ son $\pm1$. Si $[H,P_{ij}]=0$, ¿qué implica para la simetría del estado a lo largo del tiempo?
+\item \ptsi{4} Clasifique como bosón o fermión, justificando: $^3$He, $^4$He, el deuterón ($p+n$), el átomo de hidrógeno y el átomo de $^6$Li.
+\item \ptsi{7} Dos partículas idénticas ocupan los orbitales $\phi_a$ y $\phi_b$. Escriba las partes espaciales simétrica y antisimétrica normalizadas. ¿Qué ocurre si $a=b$? Explique por qué cambia el coeficiente de normalización.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} Aplicar $P_{ij}$ dos veces deja el estado igual: $P_{ij}^2=1$. Si $P_{ij}\psi=\lambda\psi$, entonces $\lambda^2=1$, así que $\lambda=\pm1$ \textbf{(2)}. Si $[H,P_{ij}]=0$, $P_{ij}$ es una constante de movimiento: un estado simétrico (o antisimétrico) lo sigue siendo en todo tiempo, y existen autoestados comunes de $H$ y $P_{ij}$ \textbf{(2)}.
+
+\textbf{(b)} Un número impar de fermiones forma un fermión; un número par, un bosón. $^3$He (2p+1n+2e $=5$): \textbf{fermión}. $^4$He (2p+2n+2e $=6$): \textbf{bosón}. Deuterón (p+n $=2$): \textbf{bosón}. H (p+e $=2$): \textbf{bosón}. $^6$Li (3p+3n+3e $=9$): \textbf{fermión}. \textbf{(0.8 pts c/u, con justificación)}
+
+\textbf{(c)}
+\[
+\phi_{S,A}=\tfrac{1}{\sqrt2}\big[\phi_a(1)\phi_b(2)\pm\phi_b(1)\phi_a(2)\big]\ \textbf{(3)}.
+\]
+Si $a=b$: $\phi_A=0$ (los dos términos se cancelan; es Pauli si además los espines coinciden) y $\phi_S=\phi_a(1)\phi_a(2)$ \textbf{(2)}. Con $a=b$, los dos términos de $\phi_S$ son iguales: $\tfrac1{\sqrt2}\cdot2\phi_a\phi_a$ tendría norma$^2=2$. El coeficiente correcto es $\sqrt{N_a!/N!}=\sqrt{2!/2!}=1$, con un solo término distinto \textbf{(2)}.
+\end{sol}
+
+\subsection{Problema 2 --- Tres fermiones en un oscilador armónico \pts{25}}
+Tres fermiones idénticos de espín $\tfrac12$, de masa $m$, se mueven en un oscilador armónico 1D de frecuencia $\omega$.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{8} Determine la configuración, la energía y la degeneración del estado fundamental.
+\item \ptsi{5} Escriba el determinante de Slater del fundamental con $M_S=+\tfrac12$ (indique qué representan filas y columnas).
+\item \ptsi{12} Determine la energía del primer estado excitado. Encuentre \emph{todas} las configuraciones con esa energía y la degeneración total del nivel.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} Pauli: como máximo 2 fermiones por nivel. Configuración $0^2\,1^1$ \textbf{(3)}:
+\[
+E_0=2\cdot\tfrac12\hb\omega+\tfrac32\hb\omega=\tfrac52\hb\omega\ \textbf{(3)},
+\]
+con degeneración 2 (el espín del fermión en $n=1$ puede ser $\up$ o $\dn$; $S=\tfrac12$) \textbf{(2)}.
+
+\textbf{(b)} Filas = espín-orbitales (con el espín fijo en cada fila); columnas = partículas \textbf{(2)}:
+\[
+\Psi_0=\frac{1}{\sqrt6}\begin{vmatrix}
+\psi_0(x_1)\ket{+}_1&\psi_0(x_2)\ket{+}_2&\psi_0(x_3)\ket{+}_3\\
+\psi_0(x_1)\ket{-}_1&\psi_0(x_2)\ket{-}_2&\psi_0(x_3)\ket{-}_3\\
+\psi_1(x_1)\ket{+}_1&\psi_1(x_2)\ket{+}_2&\psi_1(x_3)\ket{+}_3
+\end{vmatrix}\ \textbf{(3)}
+\]
+
+\textbf{(c)} Excitaciones posibles desde $0^2\,1^1$ \textbf{(4)}:
+\begin{itemize}
+\item el fermión de $n=1$ sube a $n=2$: $0^2\,2^1$, con $E=\tfrac12+\tfrac12+\tfrac52=\tfrac72$;
+\item uno de $n=0$ sube a $n=1$: $0^1\,1^2$, con $E=\tfrac12+\tfrac32+\tfrac32=\tfrac72$.
+\end{itemize}
+Las dos tienen la \textbf{misma} energía:
+\[
+E_1=\tfrac72\hb\omega\ \textbf{(3)}.
+\]
+Degeneración: $0^2\,2^1$ aporta 2 estados (el espín en $n=2$) y $0^1\,1^2$ aporta 2 estados (el espín en $n=0$). Total $=\mathbf{4}$ \textbf{(5)}. (Verificado por enumeración. El siguiente nivel, $\tfrac92\hb\omega$, tiene degeneración 10.)
+\end{sol}
+
+\subsection{Problema 3 --- Función de onda dada en un pozo infinito \pts{20}}
+Dos fermiones idénticos de espín $\tfrac12$ están en un pozo infinito de ancho $L$ con
+\[
+\Psi(x_1,x_2)=\frac{\sqrt2}{L}\Big[\sin\frac{\pi x_1}{L}\sin\frac{3\pi x_2}{L}-\sin\frac{3\pi x_1}{L}\sin\frac{\pi x_2}{L}\Big]\chi(s_1,s_2).
+\]
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{6} ¿El estado de espín $\chi$ es singlete o triplete? Justifique.
+\item \ptsi{5} Encuentre la energía del sistema.
+\item \ptsi{4} ¿Cuántos estados tiene el nivel de energía de (b) si no se fija el espín? Descríbalos.
+\item \ptsi{5} Se agrega una interacción $V=-\lambda\,\delta(x_1-x_2)$, con $\lambda>0$. Calcule a primer orden el corrimiento de energía del estado dado y del estado con espín opuesto de la misma configuración. Use $\int_0^L\sin^2\frac{\pi x}{L}\sin^2\frac{3\pi x}{L}dx=\frac L4$.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} La parte espacial es $\tfrac1{\sqrt2}[\psi_1(x_1)\psi_3(x_2)-\psi_3(x_1)\psi_1(x_2)]$, que es \textbf{antisimétrica} (signo $-$) \textbf{(3)}. Para fermiones la función total es antisimétrica, así que el espín es simétrico: \textbf{triplete} ($S=1$) \textbf{(3)}.
+
+\textbf{(b)} Niveles $n=1$ y $n=3$:
+\[
+E=(1+9)\varepsilon=10\varepsilon=\frac{5\pi^2\hb^2}{mL^2}\ \textbf{(5)}.
+\]
+
+\textbf{(c)} Con $\{1,3\}$ hay $\phi_A\chi_{\rm triplete}$ (3 estados) y $\phi_S\chi_{\rm singlete}$ (1 estado): degeneración 4 \textbf{(4)}.
+
+\textbf{(d)} $\Delta E=-\lambda\int|\phi(x,x)|^2dx$. Para el triplete, $\phi_A(x,x)=0$, así que $\Delta E=0$ \textbf{(2)}. Para el singlete, $\phi_S(x,x)=\sqrt2\,\psi_1\psi_3$ y
+\[
+\Delta E=-\lambda\cdot2\cdot\frac{4}{L^2}\cdot\frac L4=-\frac{2\lambda}{L}\ \textbf{(3)}.
+\]
+La atracción de contacto solo afecta a la parte espacial simétrica.
+\end{sol}
+
+%=====================================================================
+\newpage
+\encabezado{Prueba B}{Bosones y espín entero}
+
+\subsection{Problema 1 --- Conteo de estados de espín \pts{15}}
+Dos partículas idénticas de espín $s$ ocupan el \emph{mismo} orbital espacial.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{5} Para $s=1$: ¿qué valores del espín total $S$ están permitidos y cuántos estados hay? Justifique con la simetría de intercambio.
+\item \ptsi{5} Para $s=\tfrac32$: ídem. Verifique el número de estados contando de otra forma.
+\item \ptsi{5} Muestre que, en general, el número de estados permitidos es $\tfrac{(2s+1)(2s+2)}{2}$ para bosones y $\tfrac{(2s+1)(2s)}{2}$ para fermiones.
+\end{enumerate}
+
+\begin{sol}
+La parte espacial $\phi(1)\phi(2)$ es \textbf{simétrica}. Bosones: espín simétrico. Fermiones: espín antisimétrico. Simetría del espín $S$: $(-1)^{2s-S}$ \textbf{(1)}.
+
+\textbf{(a)} $s=1$ (bosones): $S=2$ (sim), $1$ (antisim), $0$ (sim). Se permiten $S=2,0$: $5+1=\mathbf 6$ estados \textbf{(4)}.
+
+\textbf{(b)} $s=\tfrac32$ (fermiones): $S=3,1$ simétricos y $S=2,0$ antisimétricos. Se permiten $S=2,0$: $5+1=\mathbf6$ estados \textbf{(3)}. Comprobación: los 4 estados $m_s$ forman 4 espín-orbitales para 2 fermiones, $\binom42=6$ \checkmark\ \textbf{(2)}.
+
+\textbf{(c)} Hay $d=2s+1$ estados de una partícula. Los estados simétricos de dos partículas son los pares no ordenados con repetición, $\binom{d+1}{2}=\tfrac{d(d+1)}2=\tfrac{(2s+1)(2s+2)}{2}$. Los antisimétricos son los pares sin repetición, $\binom d2=\tfrac{(2s+1)(2s)}{2}$ \textbf{(5)}.
+\end{sol}
+
+\subsection{Problema 2 --- Tres bosones en un pozo infinito \pts{25}}
+Tres bosones idénticos sin espín, de masa $m$, en un pozo infinito de ancho $a$.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{12} Encuentre la energía y la función de onda normalizada del fundamental, del primer excitado y del segundo excitado.
+\item \ptsi{5} Dé la degeneración de cada nivel y compare con tres partículas \emph{distinguibles} de igual masa.
+\item \ptsi{8} Para $N$ bosones, dé la energía del fundamental y la energía media por partícula. Compare con $N=4$ fermiones de espín $\tfrac12$ en el mismo pozo.
+\end{enumerate}
+
+\begin{sol}
+Con $\varepsilon=\pi^2\hb^2/2ma^2$ y $E=\varepsilon\sum n_i^2$; la función debe ser totalmente simétrica.
+
+\textbf{(a)}
+\begin{itemize}
+\item $(1,1,1)$: $E_0=3\varepsilon$, $\ \Psi_0=\psi_1(x_1)\psi_1(x_2)\psi_1(x_3)$ \textbf{(3)}.
+\item $(1,1,2)$: $E_1=6\varepsilon$,
+\[
+\Psi_1=\tfrac{1}{\sqrt3}\big[\psi_1\psi_1\psi_2+\psi_1\psi_2\psi_1+\psi_2\psi_1\psi_1\big]\ \textbf{(4)}.
+\]
+\item $(1,2,2)$: $E_2=9\varepsilon$ (menor que $(1,1,3)$, que da $11\varepsilon$),
+\[
+\Psi_2=\tfrac{1}{\sqrt3}\big[\psi_1\psi_2\psi_2+\psi_2\psi_1\psi_2+\psi_2\psi_2\psi_1\big]\ \textbf{(5)}.
+\]
+\end{itemize}
+El coeficiente es $\sqrt{2!1!/3!}=1/\sqrt3$. El orden de los factores indica las partículas 1, 2, 3.
+
+\textbf{(b)} Bosones: los tres niveles son no degenerados (1, 1, 1). Distinguibles de igual masa: 1, 3, 3, porque importa qué partícula está excitada. La simetrización funde esas 3 configuraciones en un único estado \textbf{(5)}.
+
+\textbf{(c)} Todos en $n=1$: $E_0=N\varepsilon$ y $E_0/N=\varepsilon$, constante \textbf{(4)}. Con 4 fermiones de espín $\tfrac12$ la configuración es $1^2\,2^2$: $E_0=2\varepsilon+8\varepsilon=10\varepsilon$, frente a $4\varepsilon$ de los bosones. La diferencia es la presión de Pauli \textbf{(4)}.
+\end{sol}
+
+\subsection{Problema 3 --- Dos bosones de espín 1 en un oscilador \pts{20}}
+Dos partículas idénticas de espín 1 (sin momento angular orbital) están en un oscilador armónico 1D.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{8} Encuentre la energía, la función de onda y la degeneración del fundamental. Liste los estados de espín permitidos.
+\item \ptsi{12} Ídem para el primer excitado. Escriba explícitamente el estado con $S=1$, $M=0$ (use la base $\ket{m_1,m_2}$).
+\end{enumerate}
+
+\begin{sol}
+Bosones: la función total es simétrica, así que se combina $\phi_S\chi_S$ o $\phi_A\chi_A$. Para $1\otimes1$: $S=2,0$ son simétricos (6 estados) y $S=1$ es antisimétrico (3 estados) \textbf{(2)}.
+
+\textbf{(a)} $n_1=n_2=0$: $E_0=\hb\omega$ \textbf{(2)}. Como $\phi_A=0$:
+\[
+\Psi_0=\frac{1}{\sqrt\pi x_0}e^{-(x_1^2+x_2^2)/2x_0^2}\,\chi_S\ \textbf{(2)},
+\]
+con $\chi_S\in\{\ket{2,M}\ (M=-2..2),\ \ket{0,0}\}$. Degeneración 6 \textbf{(2)}.
+
+\textbf{(b)} $\{0,1\}$: $E_1=2\hb\omega$ \textbf{(2)}.
+\[
+\phi_{S,A}=\tfrac1{\sqrt2}[\psi_0(x_1)\psi_1(x_2)\pm\psi_1(x_1)\psi_0(x_2)]=\frac{x_2\pm x_1}{\sqrt\pi x_0^2}e^{-(x_1^2+x_2^2)/2x_0^2}\ \textbf{(3)}.
+\]
+Estados: $\phi_S\chi_S$ (6) y $\phi_A\chi_A$ (3), degeneración 9 \textbf{(3)}. El estado pedido es
+\[
+\Psi=\frac{x_2-x_1}{\sqrt\pi x_0^2}\,e^{-(x_1^2+x_2^2)/2x_0^2}\;\tfrac{1}{\sqrt2}\big(\ket{1,-1}-\ket{-1,1}\big)\ \textbf{(4)},
+\]
+que es simétrico en total porque $(-)(-)=+$.
+\end{sol}
+
+%=====================================================================
+\newpage
+\encabezado{Prueba C}{Átomos y principio de Pauli}
+
+\subsection{Problema 1 --- Ion de dos electrones \pts{25}}
+Considere un ion de dos electrones de carga nuclear $Ze$, despreciando la interacción $e^2/r_{12}$ y el espín--órbita.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{6} Encuentre la energía, la función de onda (espacial y de espín) y la degeneración del fundamental.
+\item \ptsi{10} Encuentre la energía del primer nivel excitado, escriba sus funciones de onda y determine su degeneración total.
+\item \ptsi{5} Para He ($Z=2$), dé los valores numéricos. Usando $\langle e^2/r_{12}\rangle_{1s^2}=\tfrac58\,Z\,\tfrac{e^2}{a_0}$, corrija la energía del fundamental a primer orden y compárela con el valor experimental $-79.0$ eV.
+\item \ptsi{4} ¿Cuál sería la degeneración del primer excitado si los electrones fueran bosones sin espín?
+\end{enumerate}
+
+\begin{sol}
+$E_{n_1n_2}=-13.6Z^2\big(\tfrac1{n_1^2}+\tfrac1{n_2^2}\big)$ eV.
+
+\textbf{(a)} $1s^2$: $E_0=-27.2Z^2$ eV \textbf{(2)}.
+\[
+\Psi_0=\phi_{100}(\vec r_1)\phi_{100}(\vec r_2)\,\chi_{\rm singlete},\qquad \phi_{100}=\tfrac{1}{\sqrt\pi}(Z/a_0)^{3/2}e^{-Zr/a_0}.
+\]
+El espacio es simétrico, así que el espín es singlete. Degeneración 1 \textbf{(4)}.
+
+\textbf{(b)} $1s\,2l$: $E_1=-13.6Z^2(1+\tfrac14)=-17.0Z^2$ eV \textbf{(3)}.
+\[
+\Psi=\tfrac1{\sqrt2}\big[\phi_{100}(\vec r_1)\phi_{2lm}(\vec r_2)\pm\phi_{2lm}(\vec r_1)\phi_{100}(\vec r_2)\big]\times\begin{cases}\chi_{\rm singlete}&(+)\\\chi_{\rm triplete}&(-)\end{cases}\ \textbf{(4)}
+\]
+Hay 4 orbitales con $n=2$ ($2s$, $2p_{-1,0,1}$), cada uno con $1+3$ estados de espín: degeneración $4\times4=\mathbf{16}$ \textbf{(3)}.
+
+\textbf{(c)} $Z=2$: $E_0=-108.8$ eV y $E_1=-68.0$ eV \textbf{(2)}. Corrección: $\tfrac58\cdot2\cdot27.2=34.0$ eV, así que $E_0^{(1)}=-74.8$ eV, frente a $-79.0$ eV experimental (error de $\sim5\%$, contra $38\%$ a orden cero) \textbf{(3)}.
+
+\textbf{(d)} Solo sobrevive $\phi_S$, uno por orbital: degeneración 4 \textbf{(4)}.
+\end{sol}
+
+\subsection{Problema 2 --- Configuraciones y términos \pts{20}}
+Para los átomos con $Z=14$ (Si), $Z=17$ (Cl) y $Z=23$ (V):
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{9} Escriba la configuración electrónica del estado fundamental.
+\item \ptsi{11} Usando las reglas de Hund, determine el término fundamental $^{2S+1}L_J$ de cada uno.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} (3 pts c/u)
+\begin{itemize}
+\item Si: $1s^22s^22p^63s^23p^2=[\text{Ne}]3s^23p^2$.
+\item Cl: $[\text{Ne}]3s^23p^5$.
+\item V: $[\text{Ar}]3d^34s^2$ (la $4s$ se llena antes que la $3d$).
+\end{itemize}
+
+\textbf{(b)}
+\begin{itemize}
+\item \textbf{Si} ($p^2$): $S=1$; con espín simétrico la parte espacial es antisimétrica, $L=1$; la subcapa está a menos de la mitad, $J=|L-S|=0$. Término $\mathbf{^3P_0}$ \textbf{(4)}.
+\item \textbf{Cl} ($p^5$, un hueco): $S=\tfrac12$, $L=1$; más de la mitad, $J=L+S=\tfrac32$. Término $\mathbf{^2P_{3/2}}$ \textbf{(3)}.
+\item \textbf{V} ($d^3$): $S=\tfrac32$ (tres espines paralelos); $L$ máximo con $m_l=2,1,0$, $L=3$ (F); menos de la mitad, $J=|L-S|=\tfrac32$. Término $\mathbf{^4F_{3/2}}$ \textbf{(4)}.
+\end{itemize}
+\end{sol}
+
+\subsection{Problema 3 --- ``Electrones'' de espín $\tfrac32$ \pts{15}}
+Suponga que los electrones fueran fermiones de espín $\tfrac32$.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{4} ¿Cuántos electrones caben en un orbital $(n,l,m_l)$? ¿Y en una subcapa $p$?
+\item \ptsi{5} Escriba la configuración del Li ($Z=3$) y determine su término fundamental.
+\item \ptsi{6} Escriba la configuración del C ($Z=6$) y determine su término fundamental.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} $2s+1=4$ por orbital; una subcapa $p$ tiene $3\times4=12$ \textbf{(4)}.
+
+\textbf{(b)} Li: $(1s)^3$ \textbf{(2)}. Tres fermiones en el mismo orbital: el espacio es simétrico, así que el espín debe ser totalmente antisimétrico. Hay $\binom43=4$ estados antisimétricos, que forman un solo multiplete $S=\tfrac32$ (verificado: $\langle\mathbf S^2\rangle=\tfrac{15}4\hb^2$). Con $L=0$ y $J=S$, el término es $\mathbf{^4S_{3/2}}$ \textbf{(3)}.
+
+\textbf{(c)} C: $(1s)^4(2s)^2$ \textbf{(2)}. La $1s$ está llena ($S=0$). En la $2s$ hay dos fermiones en el mismo orbital, así que el espín es antisimétrico: $S=2$ o $0$ (con simetría $(-1)^{3-S}$). Por Hund, $S=2$, $L=0$, $J=2$: término $\mathbf{^5S_2}$ \textbf{(4)}.
+\end{sol}
+
+%=====================================================================
+\newpage
+\encabezado{Prueba D}{Sistemas de muchas partículas y determinantes de Slater}
+
+\subsection{Problema 1 --- Un determinante mal construido \pts{20}}
+Para tres fermiones de espín $\tfrac12$ en un pozo infinito (configuración $1^2\,2^1$), un estudiante escribe
+\[
+\Psi\overset{?}{=}\frac{1}{\sqrt6}\begin{vmatrix}
+\psi_1(x_1)\ket+ & \psi_1(x_2)\ket- & \psi_1(x_3)\ket+\\
+\psi_1(x_1)\ket- & \psi_1(x_2)\ket+ & \psi_1(x_3)\ket+\\
+\psi_2(x_1)\ket+ & \psi_2(x_2)\ket+ & \psi_2(x_3)\ket-
+\end{vmatrix}
+\]
+(filas = estados, columnas = partículas).
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{5} Encuentre un término del desarrollo que viole el principio de Pauli. ¿Cuál es el error conceptual?
+\item \ptsi{6} Escriba el determinante correcto con $M_S=+\tfrac12$.
+\item \ptsi{4} ¿Cuál es la energía y la degeneración de este nivel?
+\item \ptsi{5} Agrupando los dos términos del determinante correcto en que la partícula 3 está en $n=2$, muestre que las partículas en $n=1$ forman un singlete.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} El término diagonal $M_{11}M_{22}M_{33}=\psi_1(x_1)\ket+_1\,\psi_1(x_2)\ket+_2\,\psi_2(x_3)\ket-_3$ pone dos fermiones en $(1,\up)$ \textbf{(2)}. El error es que el espín cambia dentro de una fila: el espín pertenece al \emph{estado} (fila), no a la partícula. Con espines distintos en una fila se pierde la antisimetría \textbf{(3)}.
+
+\textbf{(b)}
+\[
+\Psi=\frac{1}{\sqrt6}\begin{vmatrix}
+\psi_1(x_1)\ket+_1&\psi_1(x_2)\ket+_2&\psi_1(x_3)\ket+_3\\
+\psi_1(x_1)\ket-_1&\psi_1(x_2)\ket-_2&\psi_1(x_3)\ket-_3\\
+\psi_2(x_1)\ket+_1&\psi_2(x_2)\ket+_2&\psi_2(x_3)\ket+_3
+\end{vmatrix}\ \textbf{(6)}
+\]
+
+\textbf{(c)} $E=(1+1+4)\varepsilon=6\varepsilon$. Degeneración 2 (fila 3 con $\ket\pm$); $S=\tfrac12$ \textbf{(4)}.
+
+\textbf{(d)} Los términos con $\psi_2(x_3)$ son $+\psi_1\psi_1\psi_2\,\alpha_1\beta_2\alpha_3$ y $-\psi_1\psi_1\psi_2\,\beta_1\alpha_2\alpha_3$. Sumados dan
+\[
+\psi_1(x_1)\psi_1(x_2)\psi_2(x_3)\,\big[\alpha_1\beta_2-\beta_1\alpha_2\big]\alpha_3 ,
+\]
+donde el corchete es el singlete de 1 y 2 \textbf{(5)}.
+\end{sol}
+
+\subsection{Problema 2 --- Seis fermiones en un oscilador \pts{20}}
+Seis electrones (sin interacción) en un oscilador armónico 1D.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{6} Energía del fundamental, energía de Fermi, degeneración y espín total.
+\item \ptsi{8} Configuración, energía y degeneración del primer excitado. ¿Qué valores de $S$ aparecen?
+\item \ptsi{6} Calcule la energía de excitación y compárela con la de 6 bosones sin espín en el mismo potencial. Compare también las energías de los estados fundamentales.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} $0^2\,1^2\,2^2$: $E_0=2(\tfrac12+\tfrac32+\tfrac52)\hb\omega=9\hb\omega$ (coincide con $N^2/4$) \textbf{(3)}. $E_F=\varepsilon_2=\tfrac52\hb\omega$. Las capas están cerradas: degeneración 1, $S=0$ \textbf{(3)}.
+
+\textbf{(b)} Lo más barato es subir un electrón de $n=2$ a $n=3$: $0^2\,1^2\,2^1\,3^1$, con $E_1=10\hb\omega$ \textbf{(3)}. Hay dos niveles semillenos: $2^2=4$ estados \textbf{(3)}, que forman un triplete ($S=1$) y un singlete ($S=0$) \textbf{(2)}. (Verificado por enumeración.)
+
+\textbf{(c)} $\Delta E=\hb\omega$ \textbf{(2)}. Bosones: el fundamental tiene los 6 en $n=0$, $E_0=3\hb\omega$; el primer excitado sube uno a $n=1$, también con $\Delta E=\hb\omega$ \textbf{(2)}. La diferencia está en el fundamental: $9\hb\omega$ frente a $3\hb\omega$, por el principio de exclusión \textbf{(2)}.
+\end{sol}
+
+\subsection{Problema 3 --- Cuatro fermiones con espín fijo \pts{20}}
+Cuatro fermiones idénticos de espín $\tfrac12$, todos en el estado de espín $\ket{\tfrac12,\tfrac12}$, en un pozo infinito de ancho $L$.
+\begin{enumerate}[label=(\alph*)]
+\item \ptsi{5} ¿Qué simetría debe tener la parte espacial? ¿Qué implica para la ocupación de los niveles?
+\item \ptsi{10} Encuentre las energías del fundamental, del primer excitado y del segundo excitado. Justifique por qué el segundo excitado no es $\{1,2,3,6\}$.
+\item \ptsi{5} Escriba la función de onda del fundamental. Compare su energía con la de 4 fermiones sin restricción de espín.
+\end{enumerate}
+
+\begin{sol}
+\textbf{(a)} $\ket{\up\up\up\up}$ es simétrico, así que la parte espacial es totalmente antisimétrica: un fermión por nivel, todos los $n$ distintos \textbf{(5)}.
+
+\textbf{(b)} Con $E=\varepsilon\sum n^2$:
+\begin{itemize}
+\item $\{1,2,3,4\}$: $30\varepsilon$ \textbf{(3)}.
+\item $\{1,2,3,5\}$: $39\varepsilon$ \textbf{(3)}.
+\item $\{1,2,4,5\}$: $46\varepsilon$ \textbf{(2)}.
+\end{itemize}
+$\{1,2,3,6\}$ da $50\varepsilon>46\varepsilon$: mover dos fermiones un nivel cada uno cuesta menos que mover uno dos niveles \textbf{(2)}.
+
+\textbf{(c)}
+\[
+\Psi_0=\tfrac{1}{\sqrt{24}}\det[\psi_n(x_i)]_{n=1..4}\ \ket{\up\up\up\up}\ \textbf{(3)}.
+\]
+Sin restricción de espín: $1^2\,2^2$ da $10\varepsilon$, tres veces menos \textbf{(2)}.
+\end{sol}
+
+\end{document}
