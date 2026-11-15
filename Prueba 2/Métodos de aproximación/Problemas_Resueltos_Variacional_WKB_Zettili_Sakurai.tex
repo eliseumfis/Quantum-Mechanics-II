@@ -1,0 +1,991 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{resultado}{enhanced,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Ai}{\mathrm{Ai}}
+\newcommand{\sol}{\par\medskip\noindent\textbf{Solución.}\ }
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Problemas resueltos: variacional y WKB}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Problemas resueltos: método variacional y método WKB}\\[4pt]
+\large Zettili (cap.~9) y Sakurai--Napolitano (caps.~2 y 5, con el manual de soluciones)}
+\author{Mecánica Cuántica II}
+\date{}
+
+\AtBeginDocument{\spanishplainpercent}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Qué contiene.}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Partes I--III:} los problemas resueltos de Zettili (\S9.6) sobre estos dos métodos (9.6, 9.7, 9.8, 9.9,
+9.13, 9.15 y 9.17) y los problemas de Sakurai--Napolitano que el manual de soluciones cubre (5.20, 5.21 y 2.26).
+Las soluciones siguen las de los libros, redactadas en español y con los pasos intermedios completos.
+\item \textbf{Parte IV:} los ejercicios propuestos de Zettili (\S9.7) sobre variacional y WKB. El libro \emph{no} trae
+sus soluciones: las de este documento son propias, y cada resultado final fue verificado simbólica o numéricamente.
+\end{itemize}
+La teoría está en \texttt{Teoria\_Variacional\_WKB\_Zettili\_Sakurai.pdf}. Fórmulas que se usan en todo el documento:
+\[
+E[\psi]=\frac{\mel{\psi}{\hat H}{\psi}}{\braket{\psi}{\psi}}\ge E_0,\qquad
+\langle T\rangle=\frac{\hbar^2}{2m}\frac{\int|\psi'|^2\dd x}{\int|\psi|^2\dd x},\qquad
+\int_0^\infty x^ne^{-bx}\dd x=\frac{n!}{b^{n+1}},
+\]
+\[
+\int_{x_1}^{x_2}p\,\dd x=\Big(n+\tfrac12\Big)\pi\hbar,\ \Big(n+\tfrac34\Big)\pi\hbar,\ (n+1)\pi\hbar
+\ \ \text{(0, 1, 2 paredes rígidas)},
+\]
+\[
+T\simeq e^{-2\gamma},\ \ \gamma=\frac1\hbar\int_{x_1}^{x_2}\!\!\sqrt{2m(V-E)}\,\dd x .
+\]
+
+\tableofcontents
+
+%======================================================================
+\newpage
+\section{Parte I: método variacional}
+
+%----------------------------------------------------------------------
+\subsection{Zettili 9.6 --- Oscilador armónico con dos funciones de prueba «malas»}
+\begin{enunciado}[Zettili, problema 9.6]
+Estime con el método variacional la energía del estado fundamental de un oscilador armónico unidimensional usando
+las funciones de prueba (a) $\psi_0(x,\alpha)=Ae^{-\alpha|x|}$ y (b) $\psi_0(x,\alpha)=A/(x^2+\alpha)$, con $\alpha>0$ y
+$A$ la constante de normalización.
+\end{enunciado}
+
+\sol \textbf{(a)} Esta función tiene un pico en $x=0$: su primera derivada es discontinua allí.
+
+\emph{Normalización:} $\braket{\psi_0}{\psi_0}=2A^2\int_0^\infty e^{-2\alpha x}\dd x=A^2/\alpha$, luego $A=\sqrt\alpha$.
+
+\emph{Energía potencial:}
+\[
+\langle V\rangle=\tfrac12m\omega^2A^2\int_{-\infty}^{\infty}x^2e^{-2\alpha|x|}\dd x=m\omega^2\alpha\,\frac{2!}{(2\alpha)^3}=\frac{m\omega^2}{4\alpha^2}.
+\]
+
+\emph{Energía cinética.} Con la forma segura,
+\[
+\langle T\rangle=\frac{\hbar^2}{2m}A^2\int_{-\infty}^{\infty}\Big|\frac{\dd}{\dd x}e^{-\alpha|x|}\Big|^2\dd x
+=\frac{\hbar^2\alpha^2}{2m}A^2\int_{-\infty}^{\infty}e^{-2\alpha|x|}\dd x=\frac{\hbar^2\alpha^2}{2m}.
+\]
+
+\begin{ojo}[La trampa]
+El cálculo «directo» $-\frac{\hbar^2}{2m}\int\psi_0\psi_0''\,\dd x$ usando $\psi_0''=\alpha^2\psi_0$ para $x\neq0$ da
+$-\hbar^2\alpha^2/2m$: ¡una energía cinética negativa! La razón es que la derivada correcta es
+$\psi_0'=-\alpha\,[\Theta(x)-\Theta(-x)]\,\psi_0$, y como $\dd\Theta/\dd x=\delta(x)$,
+\[
+\psi_0''(x)=\alpha^2\psi_0(x)-2\alpha\,\psi_0(x)\,\delta(x).
+\]
+Con la delta incluida,
+$-\frac{\hbar^2}{2m}\int\psi_0\psi_0''\,\dd x=-\frac{\hbar^2\alpha^2}{2m}+\frac{\hbar^2}{m}\alpha|\psi_0(0)|^2
+=-\frac{\hbar^2\alpha^2}{2m}+\frac{\hbar^2\alpha^2}{m}=+\frac{\hbar^2\alpha^2}{2m}$, que coincide con la forma segura.
+\end{ojo}
+
+\emph{Minimización:}
+\[
+E_0(\alpha)=\frac{\hbar^2\alpha^2}{2m}+\frac{m\omega^2}{4\alpha^2},\qquad
+\frac{\partial E_0}{\partial\alpha}=\frac{\hbar^2\alpha}{m}-\frac{m\omega^2}{2\alpha^3}=0\;\Rightarrow\;\alpha_0^2=\frac{m\omega}{\sqrt2\,\hbar}.
+\]
+\begin{resultado}
+\[
+E_0(\alpha_0)=\frac{\hbar\omega}{2\sqrt2}+\frac{\hbar\omega}{2\sqrt2}=\frac{\hbar\omega}{\sqrt2}\simeq0.707\,\hbar\omega
+\qquad(\text{exacto: }0.5\,\hbar\omega;\ \text{error }41\,\%).
+\]
+\end{resultado}
+El resultado es pobre por el pico en $x=0$, que cuesta mucha energía cinética.
+
+\medskip
+\textbf{(b)} Aquí la derivada es continua, así que cualquiera de las dos formas de $\langle T\rangle$ sirve. Con
+$\int_{-\infty}^\infty\frac{\dd x}{(x^2+\alpha)^2}=\frac{\pi}{2\alpha^{3/2}}$ se obtiene $A=(4\alpha^3/\pi^2)^{1/4}$. Además
+\[
+\int_{-\infty}^{\infty}\frac{x^2\,\dd x}{(x^2+\alpha)^2}=\frac{\pi}{2\sqrt\alpha},\qquad
+\int_{-\infty}^{\infty}\Big|\frac{\dd}{\dd x}\frac{1}{x^2+\alpha}\Big|^2\dd x=\int_{-\infty}^{\infty}\frac{4x^2\,\dd x}{(x^2+\alpha)^4}=\frac{\pi}{4\alpha^{5/2}},
+\]
+de modo que
+\[
+E_0(\alpha)=\frac{\hbar^2}{2m}\frac{\pi/4\alpha^{5/2}}{\pi/2\alpha^{3/2}}+\frac12m\omega^2\frac{\pi/2\sqrt\alpha}{\pi/2\alpha^{3/2}}
+=\frac{\hbar^2}{4m\alpha}+\frac12m\omega^2\alpha .
+\]
+\begin{resultado}
+\[
+\frac{\partial E_0}{\partial\alpha}=0\Rightarrow\alpha_0=\frac{\hbar}{\sqrt2\,m\omega},\qquad E_0(\alpha_0)=\frac{\hbar\omega}{\sqrt2}.
+\]
+\end{resultado}
+Coincide con (a) por pura casualidad. El error ahora se debe a que la lorentziana decae como $1/x^2$, mucho más lento
+que la gaussiana exacta, y eso infla $\langle x^2\rangle$.
+
+%----------------------------------------------------------------------
+\subsection{Sakurai 5.20 --- El mismo oscilador con $e^{-\beta|x|}$}
+\begin{enunciado}[Sakurai--Napolitano, problema 5.20]
+Estime la energía del estado fundamental de un oscilador armónico simple unidimensional usando
+$\braket{x}{\tilde0}=e^{-\beta|x|}$ como función de prueba, con $\beta$ a variar.
+\end{enunciado}
+
+\sol Es el problema anterior, parte (a); el manual lo resuelve tratando explícitamente la discontinuidad:
+\[
+\bar H(\beta)=\frac{-\frac{\hbar^2}{2m}\int_{-\infty}^{\infty}e^{-\beta|x|}\frac{\dd^2}{\dd x^2}e^{-\beta|x|}\dd x
++\int_{-\infty}^{\infty}e^{-2\beta|x|}\,\frac12m\omega^2x^2\,\dd x}{\int_{-\infty}^{\infty}e^{-2\beta|x|}\dd x}.
+\]
+El denominador vale $1/\beta$ y la integral del potencial $m\omega^2\cdot2/(8\beta^3)=m\omega^2/4\beta^3$. La integral
+cinética se separa en la parte regular y un entorno del origen:
+\[
+\int_{-\infty}^{\infty}e^{-\beta|x|}\frac{\dd^2}{\dd x^2}e^{-\beta|x|}\dd x
+=2\int_\epsilon^\infty e^{-\beta x}\beta^2e^{-\beta x}\dd x+\int_{-\epsilon}^{\epsilon}e^{-\beta|x|}\frac{\dd^2}{\dd x^2}e^{-\beta|x|}\dd x .
+\]
+Cuando $\epsilon\to0$ el primer término tiende a $\beta$; en el segundo el factor $e^{-\beta|x|}\to1$ y queda
+$\big[\frac{\dd}{\dd x}e^{-\beta|x|}\big]_{-\epsilon}^{\epsilon}=-\beta-(+\beta)=-2\beta$. Por lo tanto
+\[
+\bar H(\beta)=\frac{-\frac{\hbar^2}{2m}(\beta-2\beta)+\frac{m\omega^2}{4\beta^3}}{1/\beta}=\frac{\hbar^2\beta^2}{2m}+\frac{m\omega^2}{4\beta^2}.
+\]
+\begin{resultado}
+\[
+\frac{\dd\bar H}{\dd\beta}=0\Rightarrow\beta^2=\frac{m\omega}{\sqrt2\,\hbar},\qquad
+\bar H_{\min}=\frac{\sqrt2}{2}\hbar\omega\simeq0.707\,\hbar\omega\ \ge\ \tfrac12\hbar\omega .
+\]
+\end{resultado}
+
+%----------------------------------------------------------------------
+\subsection{Sakurai 5.21 --- Autovalor más bajo de $\psi''+(\lambda-|x|)\psi=0$}
+\begin{enunciado}[Sakurai--Napolitano, problema 5.21]
+Estime el autovalor más bajo $\lambda$ de la ecuación diferencial
+\[
+\frac{\dd^2\psi}{\dd x^2}+(\lambda-|x|)\psi=0,\qquad\psi\to0\ \text{para }|x|\to\infty,
+\]
+usando el método variacional con la función de prueba $\psi=c(\alpha-|x|)$ para $|x|<\alpha$ y $\psi=0$ para $|x|>\alpha$
+($\alpha$ a variar). Cuidado: $\dd\psi/\dd x$ es discontinua en $x=0$. El valor exacto es $\lambda=1.019$.
+\end{enunciado}
+
+\sol La ecuación es $\hat H\psi=\lambda\psi$ con el «hamiltoniano» $\hat H=-\dfrac{\dd^2}{\dd x^2}+|x|$.
+
+\emph{Denominador:} $\displaystyle\int\psi^2\dd x=2c^2\int_0^\alpha(\alpha-x)^2\dd x=\frac{2c^2\alpha^3}{3}$.
+
+\emph{Potencial:} $\displaystyle\int\psi^2|x|\,\dd x=2c^2\int_0^\alpha(\alpha-x)^2x\,\dd x=2c^2\Big(\frac{\alpha^4}{2}-\frac{2\alpha^4}{3}+\frac{\alpha^4}{4}\Big)=\frac{c^2\alpha^4}{6}$.
+
+\emph{Cinética:} para $x\neq0$ se tiene $\psi''=0$, así que toda la contribución proviene de la discontinuidad de
+$\psi'$ en $x=0$:
+\[
+-\int_{-\epsilon}^{\epsilon}\psi\,\psi''\,\dd x\to-c\alpha\Big[\psi'\Big]_{-\epsilon}^{\epsilon}=-c\alpha\,(-c-c)=2c^2\alpha .
+\]
+(Lo mismo da la forma segura: $\int|\psi'|^2\dd x=c^2\cdot2\alpha$.) Entonces
+\[
+\bar H(\alpha)=\frac{2\alpha+\alpha^4/6}{2\alpha^3/3}=\frac{3}{\alpha^2}+\frac{\alpha}{4},\qquad
+\frac{\dd\bar H}{\dd\alpha}=-\frac{6}{\alpha^3}+\frac14=0\Rightarrow\alpha=24^{1/3}=2\cdot3^{1/3}.
+\]
+\begin{resultado}
+\[
+\lambda\le\bar H_{\min}=\frac{3}{4\cdot3^{2/3}}+\frac{3^{1/3}}{2}=\frac34\,3^{1/3}\simeq1.082
+\qquad(\text{exacto: }1.019;\ \text{error }6\,\%).
+\]
+\end{resultado}
+El valor exacto es el primer cero de $\Ai'(-z)$: la solución par es $\Ai(|x|-\lambda)$ con derivada nula en el origen.
+
+%----------------------------------------------------------------------
+\subsection{Zettili 9.7 --- Partícula en una caja: fundamental y primer excitado}
+\begin{enunciado}[Zettili, problema 9.7]
+Para una partícula de masa $m$ en una caja unidimensional con paredes en $x=0$ y $x=L$, estime con el método
+variacional (a) la energía del estado fundamental y (b) la del primer estado excitado.
+\end{enunciado}
+
+\sol Valores exactos: $E_n^{\text{exacto}}=\pi^2\hbar^2n^2/2mL^2$.
+
+\textbf{(a)} La función de prueba debe anularse en las paredes, no tener nodos y ser simétrica respecto de $x=L/2$.
+La parábola $\psi_0(x)=x(L-x)$ cumple todo, sin parámetros:
+\[
+\braket{\psi_0}{\psi_0}=\int_0^Lx^2(L-x)^2\dd x=\frac{L^5}{30},\qquad
+\mel{\psi_0}{\hat H}{\psi_0}=\frac{\hbar^2}{2m}\int_0^L(L-2x)^2\dd x=\frac{\hbar^2L^3}{6m}.
+\]
+\begin{resultado}
+\[
+E_0^{\text{VM}}=\frac{\hbar^2L^3/6m}{L^5/30}=10\,\frac{\hbar^2}{2mL^2}=\frac{10}{\pi^2}E_1^{\text{exacto}}\simeq1.013\,E_1^{\text{exacto}}\qquad(\text{error }1.3\,\%).
+\]
+\end{resultado}
+
+\textbf{(b)} El primer excitado tiene un nodo en $x=L/2$ y es impar respecto de ese punto, lo que lo hace ortogonal al
+fundamental. Debe anularse en $0$, $L/2$ y $L$: el polinomio más simple es cúbico,
+$\psi_1(x)=x\big(x-\tfrac L2\big)(x-L)$.
+\[
+\braket{\psi_1}{\psi_1}=\int_0^Lx^2\Big(x-\frac L2\Big)^2(x-L)^2\dd x=\frac{L^7}{840},\qquad
+\mel{\psi_1}{\hat H}{\psi_1}=\frac{\hbar^2}{2m}\int_0^L\Big(3x^2-3Lx+\frac{L^2}{2}\Big)^2\dd x=\frac{\hbar^2L^5}{40m}.
+\]
+\begin{resultado}
+\[
+E_1^{\text{VM}}=42\,\frac{\hbar^2}{2mL^2}=\frac{42}{(2\pi)^2}E_2^{\text{exacto}}\simeq1.064\,E_2^{\text{exacto}}\qquad(\text{error }6\,\%).
+\]
+\end{resultado}
+
+%----------------------------------------------------------------------
+\subsection{Zettili 9.17 --- Átomo de dos electrones (helio): perturbaciones vs.\ variacional}
+\begin{enunciado}[Zettili, problema 9.17]
+Despreciando la interacción espín--órbita, halle la energía del estado fundamental de un átomo de dos electrones
+(a) con teoría de perturbaciones a primer orden, tratando la repulsión entre electrones como perturbación, y
+(b) con el método variacional. Compare y discuta.
+\end{enunciado}
+
+\sol Ejemplos: He ($Z=2$), Li$^+$ ($Z=3$), Be$^{2+}$ ($Z=4$). Con el núcleo en el origen,
+\[
+\hat H=\hat H_0+\hat V_{12},\qquad
+\hat H_0=-\frac{\hbar^2}{2\mu}\big(\nabla_1^2+\nabla_2^2\big)-Ze^2\Big(\frac1{r_1}+\frac1{r_2}\Big),\qquad
+\hat V_{12}=\frac{e^2}{|\vec r_1-\vec r_2|}.
+\]
+Sin $\hat V_{12}$, cada electrón ocupa el estado $1s$ hidrogenoide. El estado fundamental es espacialmente simétrico
+con espín singlete:
+\[
+\psi_0(\vec r_1,\vec r_2)=\phi_{100}(\vec r_1)\phi_{100}(\vec r_2)=\frac1\pi\Big(\frac Za\Big)^3e^{-Z(r_1+r_2)/a},\qquad
+E_0=-2\,\frac{Z^2e^2}{2a}=-27.2\,Z^2\ \text{eV},
+\]
+con $a=\hbar^2/\mu e^2$ el radio de Bohr.
+
+\textbf{(a) Perturbaciones.} $E=E_0+\mel{\psi_0}{\hat V_{12}}{\psi_0}$. La integral es la energía electrostática entre dos
+nubes de carga $\rho(r)=\frac{Z^3}{\pi a^3}e^{-2Zr/a}$. El potencial que crea una de ellas (Gauss) es, con $\beta=Z/a$,
+\[
+\Phi(r)=\frac1r\Big[1-(1+\beta r)e^{-2\beta r}\Big],
+\]
+y entonces
+\[
+\Big\langle\frac{1}{r_{12}}\Big\rangle=\int\rho(r)\Phi(r)\,\dd^3r
+=4\beta^3\!\int_0^\infty\!\Big[re^{-2\beta r}-re^{-4\beta r}-\beta r^2e^{-4\beta r}\Big]\dd r
+=4\beta\Big(\frac14-\frac1{16}-\frac1{32}\Big)=\frac58\beta .
+\]
+\begin{resultado}
+\[
+\mel{\psi_0}{\hat V_{12}}{\psi_0}=\frac58\frac{Ze^2}{a},\qquad
+E^{\text{PT}}=-\frac{Ze^2}{a}\Big(Z-\frac58\Big)\ \xrightarrow{\ Z=2\ }\ -108.8+34.0=-74.8\ \text{eV}.
+\]
+\end{resultado}
+El valor experimental es $-78.975$ eV: error de 4 eV (5.3\,\%). Falta el \emph{apantallamiento}: cada electrón tapa
+parcialmente la carga nuclear que ve el otro.
+
+\textbf{(b) Variacional.} Se incorpora el apantallamiento reemplazando $Z$ por un parámetro $\alpha$ (carga efectiva):
+\[
+\psi_\alpha(r_1,r_2)=\frac1\pi\Big(\frac\alpha a\Big)^3e^{-\alpha(r_1+r_2)/a}\quad(\text{normalizada}).
+\]
+El resultado de (a) con $Z\to\alpha$ da $\mel{\psi_\alpha}{\hat V_{12}}{\psi_\alpha}=\frac58\frac{\alpha e^2}{a}$. Para $\hat H_0$ se suma y
+resta $\alpha e^2(1/r_1+1/r_2)$:
+\[
+\mel{\psi_\alpha}{\hat H_0}{\psi_\alpha}=
+\underbrace{\Big\langle-\frac{\hbar^2}{2\mu}(\nabla_1^2+\nabla_2^2)-\alpha e^2\Big(\frac1{r_1}+\frac1{r_2}\Big)\Big\rangle}_{=\,-2\alpha^2e^2/2a\ \text{(dos hidrogenoides de carga }\alpha)}
+-(Z-\alpha)e^2\Big\langle\frac1{r_1}+\frac1{r_2}\Big\rangle ,
+\]
+y con $\langle1/r_1\rangle=\langle1/r_2\rangle=4(\alpha/a)^3\int_0^\infty re^{-2\alpha r/a}\dd r=\alpha/a$:
+\[
+E(\alpha)=-\frac{\alpha^2e^2}{a}-2(Z-\alpha)\frac{\alpha e^2}{a}+\frac58\frac{\alpha e^2}{a}
+=\Big[\alpha^2-2\Big(Z-\frac5{16}\Big)\alpha\Big]\frac{e^2}{a}.
+\]
+\begin{resultado}
+\[
+\frac{\dd E}{\dd\alpha}=0\Rightarrow\alpha_0=Z-\frac5{16},\qquad
+E(\alpha_0)=-\Big(Z-\frac5{16}\Big)^2\frac{e^2}{a}\ \xrightarrow{\ Z=2\ }\ -77.5\ \text{eV}.
+\]
+\end{resultado}
+\textbf{Comparación.} El variacional queda a 1.9\,\% del valor experimental (y por encima, como debe), mucho mejor
+que el 5.3\,\% del primer orden perturbativo. La función de onda óptima muestra que cada electrón no ve la carga
+$Ze$ sino $(Z-\tfrac5{16})e$: el parámetro variacional capturó el apantallamiento.
+
+%======================================================================
+\newpage
+\section{Parte II: método WKB}
+
+%----------------------------------------------------------------------
+\subsection{Zettili 9.8 --- Pozo infinito con un escalón: perturbaciones vs.\ WKB}
+\begin{enunciado}[Zettili, problema 9.8]
+Un pozo infinito unidimensional de ancho $L$ (paredes en $x=0$ y $x=L$) se modifica en el fondo con
+$V_p(x)=V_0$ para $0\le x\le L/2$ y $V_p=0$ en el resto, con $V_0$ pequeño.
+(a) Calcule $E_n$ con teoría de perturbaciones a primer orden. (b) Calcule $E_n$ en la aproximación WKB y compare.
+\end{enunciado}
+
+\sol \textbf{(a)} Con $\phi_n=\sqrt{2/L}\sin(n\pi x/L)$:
+\[
+E_n^{(1)}=\frac{2V_0}{L}\int_0^{L/2}\sin^2\Big(\frac{n\pi x}{L}\Big)\dd x=\frac{V_0}{L}\int_0^{L/2}\Big[1-\cos\frac{2n\pi x}{L}\Big]\dd x=\frac{V_0}{2},
+\qquad E_n^{\text{PT}}=\frac{\pi^2\hbar^2n^2}{2mL^2}+\frac{V_0}{2}.
+\]
+
+\textbf{(b)} Dos paredes rígidas: $\int_0^Lp\,\dd x=n\pi\hbar$, con $p$ constante a trozos (se supone $E_n>V_0$):
+\[
+\int_0^Lp\,\dd x=\frac L2\sqrt{2m}\Big(\sqrt{E_n-V_0}+\sqrt{E_n}\Big)=n\pi\hbar
+\;\Longrightarrow\;\sqrt{E_n-V_0}+\sqrt{E_n}=s,\qquad s\equiv\frac{2n\pi\hbar}{L\sqrt{2m}}.
+\]
+Multiplicando por el conjugado, $\sqrt{E_n}-\sqrt{E_n-V_0}=V_0/s$. Sumando ambas: $\sqrt{E_n}=\frac12(s+V_0/s)$, y
+\[
+E_n=\frac{s^2}{4}+\frac{V_0}{2}+\frac{V_0^2}{4s^2},\qquad s^2=\frac{2\pi^2\hbar^2n^2}{mL^2}.
+\]
+\begin{resultado}
+\[
+E_n^{\text{WKB}}=\frac{\pi^2\hbar^2n^2}{2mL^2}+\frac{V_0}{2}+\frac{mL^2V_0^2}{8\pi^2\hbar^2n^2}.
+\]
+\end{resultado}
+Para $n\gg1$ o $V_0$ pequeño el último término es despreciable y $E_n^{\text{WKB}}\simeq E_n^{\text{PT}}$. El término extra es de
+orden $V_0^2$, como una corrección de segundo orden.
+
+%----------------------------------------------------------------------
+\subsection{Zettili 9.15 --- Penetración de la barrera de Coulomb}
+\begin{enunciado}[Zettili, problema 9.15]
+Un protón de energía $E$ incide desde la derecha sobre un núcleo de carga $Ze$. Estime el coeficiente de
+transmisión asociado a la penetración del protón dentro del núcleo.
+\end{enunciado}
+
+\sol El protón debe atravesar la barrera coulombiana repulsiva $V(r)=Ze^2/r$ desde el punto de retorno
+$r=a$, con $E=V(a)\Rightarrow a=Ze^2/E$, hasta $r\simeq0$ (núcleo puntual).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (0,0)--(6.5,0) node[right]{$r$};
+\draw[->] (0,0)--(0,3.6) node[above]{$V(r)=Ze^2/r$};
+\draw[very thick,azul,domain=0.42:6.2,samples=60] plot (\x,{1.5/\x});
+\draw[dashed] (0,1) node[left]{$E$}--(4.5,1);
+\draw[dashed] (1.5,0) node[below]{$a$}--(1.5,1);
+\draw[<-,rojo,thick] (2.0,1.25)--(3.6,1.25) node[right,font=\small]{protón};
+\end{tikzpicture}
+\end{center}
+
+\[
+\gamma=\frac1\hbar\int_0^a\sqrt{2m\Big(\frac{Ze^2}{r}-E\Big)}\,\dd r=\frac{\sqrt{2mE}}{\hbar}\int_0^{a}\sqrt{\frac{a}{r}-1}\;\dd r .
+\]
+Con $x=r/a$ y $\int_0^1\sqrt{1/x-1}\,\dd x=\pi/2$ (sustitución $x=\sin^2\theta$: $2\int_0^{\pi/2}\cos^2\theta\,\dd\theta$):
+\[
+\gamma=\frac{\sqrt{2mE}}{\hbar}\,\frac{Ze^2}{E}\,\frac\pi2=\frac{\pi Ze^2}{\hbar}\sqrt{\frac{m}{2E}} .
+\]
+\begin{resultado}
+\[
+T\simeq e^{-2\gamma}=\exp\!\Big[-\frac{\pi Ze^2}{\hbar}\sqrt{\frac{2m}{E}}\Big].
+\]
+\end{resultado}
+Es el factor de Gamow. $T$ cae muy rápido al bajar $E$ o al aumentar $Z$: por eso es tan difícil acercar una
+partícula cargada positivamente a un núcleo.
+
+%----------------------------------------------------------------------
+\subsection{Sakurai 2.26 --- Potencial lineal $V=\lambda x$ y $V=\lambda|x|$}
+\begin{enunciado}[Sakurai--Napolitano, problema 2.26]
+Una partícula en una dimensión ($-\infty<x<\infty$) está sometida a una fuerza constante derivada de $V=\lambda x$
+($\lambda>0$). (a) ¿El espectro de energía es continuo o discreto? Escriba una expresión aproximada para la
+autofunción de energía $E$ y esbócela. (b) Discuta qué cambia si $V$ se reemplaza por $V=\lambda|x|$.
+\end{enunciado}
+
+\sol \textbf{(a)} El potencial no está acotado inferiormente hacia $x\to-\infty$: la partícula siempre puede escapar
+hacia la izquierda, así que el espectro es \textbf{continuo} (todo $E$ real está permitido). El punto de retorno clásico
+es $a=E/\lambda$: la función es oscilatoria para $x<a$ y decae para $x>a$.
+
+La ecuación $-\frac{\hbar^2}{2m}\psi''+\lambda x\psi=E\psi$ es la de Airy: con $z=(2m\lambda/\hbar^2)^{1/3}(x-a)$,
+\[
+\psi_E(x)\propto\Ai\Big[\Big(\frac{2m\lambda}{\hbar^2}\Big)^{1/3}\Big(x-\frac E\lambda\Big)\Big].
+\]
+La expresión aproximada pedida es la WKB. Con $p(x)=\sqrt{2m\lambda(a-x)}$ y
+$\frac1\hbar\int_x^ap\,\dd x'=\frac{2\sqrt{2m\lambda}}{3\hbar}(a-x)^{3/2}$:
+\[
+\psi_E(x)\simeq
+\begin{cases}
+\dfrac{2C}{[2m\lambda(a-x)]^{1/4}}\cos\!\Big[\dfrac{2\sqrt{2m\lambda}}{3\hbar}(a-x)^{3/2}-\dfrac\pi4\Big], & x<a,\\[12pt]
+\dfrac{C}{[2m\lambda(x-a)]^{1/4}}\exp\!\Big[-\dfrac{2\sqrt{2m\lambda}}{3\hbar}(x-a)^{3/2}\Big], & x>a .
+\end{cases}
+\]
+Hacia la izquierda la longitud de onda se acorta y la amplitud disminuye como $(a-x)^{-1/4}$ (la partícula va más
+rápido).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-7,0)--(3,0) node[right]{$x$};
+\draw[thick,gray] (-7,-1.4)--(2.6,1.48) node[right,font=\small]{$V=\lambda x$};
+\draw[dashed] (-7,0.9)--(2.6,0.9) node[right,font=\small]{$E$};
+\draw[dashed] (0.67,0)node[below]{$a$}--(0.67,0.9);
+\draw[very thick,azul,domain=-6.8:-0.25,samples=220,smooth] plot (\x,{0.9+0.62*cos(deg(0.9*(0.67-\x)^1.5-0.785))/((0.67-\x)^0.25)});
+\draw[very thick,azul] (-0.25,1.53)..controls (0.2,1.62) and (0.5,1.45)..(0.9,1.2)..controls (1.3,0.98) and (1.8,0.91)..(2.5,0.9);
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b)} Con $V=\lambda|x|$ la partícula queda confinada por ambos lados: el espectro pasa a ser \textbf{discreto}. El
+potencial es par, así que hay soluciones pares e impares. Para $x>0$ la solución sigue siendo $\Ai(z)$, con la condición
+en el origen
+\[
+\text{pares: }\psi'(0)=0\Rightarrow\Ai'(z_0)=0,\qquad\text{impares: }\psi(0)=0\Rightarrow\Ai(z_0)=0,
+\qquad z_0=-\Big(\frac{2m}{\hbar^2\lambda^2}\Big)^{1/3}E .
+\]
+\begin{resultado}
+\[
+E_n=\zeta_n\Big(\frac{\hbar^2\lambda^2}{2m}\Big)^{1/3},\qquad
+\zeta_n=1.019,\ 2.338,\ 3.248,\ 4.088,\dots
+\]
+donde $-\zeta_n$ son, alternadamente, los ceros de $\Ai'$ (pares) y de $\Ai$ (impares).
+\end{resultado}
+En WKB (pozo sin paredes rígidas):
+\[
+2\int_0^{E/\lambda}\sqrt{2m(E-\lambda x)}\,\dd x=\frac{4\sqrt{2m}}{3\lambda}E^{3/2}=\Big(n+\frac12\Big)\pi\hbar
+\;\Rightarrow\;E_n^{\text{WKB}}=\Big[\frac{3\pi}{4}\Big(n+\frac12\Big)\Big]^{2/3}\Big(\frac{\hbar^2\lambda^2}{2m}\Big)^{1/3},
+\]
+que da $1.116,\ 2.320,\ 3.262,\ 4.082$: 9.5\,\% de error en el fundamental y menos de 1\,\% desde $n=1$. Los niveles
+impares son los de la «pelota que rebota» ($V=mgx$ con piso rígido), confirmados con neutrones ultrafríos.
+
+%======================================================================
+\newpage
+\section{Parte III: problemas que comparan ambos métodos}
+
+%----------------------------------------------------------------------
+\subsection{Zettili 9.9 --- Partícula que rebota en el campo gravitatorio}
+\begin{enunciado}[Zettili, problema 9.9]
+Una partícula de masa $m$ rebota vertical y elásticamente sobre un piso duro reflectante: $V(z)=mgz$ para $z>0$ y
+$V=+\infty$ para $z\le0$. (a) Estime la energía del estado fundamental con el método variacional. (b) Estímela con el
+método WKB. (c) Compare con el valor exacto.
+\end{enunciado}
+
+\sol \textbf{(a)} La función de prueba debe anularse en $z=0$, no tener nodos y decaer en $z\to\infty$:
+$\psi_0(z,\alpha)=Aze^{-\alpha z}$. Normalización: $A^2\cdot2!/(2\alpha)^3=1\Rightarrow A=2\alpha^{3/2}$.
+\[
+\langle T\rangle=\frac{\hbar^2}{2m}4\alpha^3\int_0^\infty(1-\alpha z)^2e^{-2\alpha z}\dd z
+=\frac{\hbar^2}{2m}4\alpha^3\Big(\frac1{2\alpha}-\frac{2\alpha}{4\alpha^2}+\frac{2\alpha^2}{8\alpha^3}\Big)=\frac{\hbar^2\alpha^2}{2m},
+\]
+\[
+\langle V\rangle=4\alpha^3mg\int_0^\infty z^3e^{-2\alpha z}\dd z=4\alpha^3mg\,\frac{3!}{(2\alpha)^4}=\frac{3mg}{2\alpha}.
+\]
+\[
+E_0^{\text{VM}}(\alpha)=\frac{\hbar^2\alpha^2}{2m}+\frac{3mg}{2\alpha},\qquad
+\frac{\dd E}{\dd\alpha}=0\Rightarrow\alpha_0=\Big(\frac{3m^2g}{2\hbar^2}\Big)^{1/3}.
+\]
+\begin{resultado}
+\[
+E_0^{\text{VM}}=\frac32\Big(\frac92\Big)^{1/3}\Big(\frac12mg^2\hbar^2\Big)^{1/3}\simeq2.476\Big(\frac12mg^2\hbar^2\Big)^{1/3}.
+\]
+\end{resultado}
+
+\textbf{(b)} Hay una pared rígida en $z=0$ y un punto de retorno blando en $z=E/mg$: se usa $n+\frac34$.
+\[
+\int_0^{E/mg}\sqrt{2m(E-mgz)}\,\dd z=\sqrt{2mE}\int_0^{E/mg}\sqrt{1-\frac{mg}{E}z}\;\dd z=\sqrt{2mE}\,\frac{2E}{3mg}
+=\sqrt{\frac{8E^3}{9mg^2}}=\Big(n+\frac34\Big)\pi\hbar .
+\]
+\begin{resultado}
+\[
+E_n^{\text{WKB}}=\Big[\frac{9\pi^2}{8}mg^2\hbar^2\Big(n+\frac34\Big)^2\Big]^{1/3},\qquad
+E_0^{\text{WKB}}=\frac34(3\pi^2)^{1/3}\Big(\frac12mg^2\hbar^2\Big)^{1/3}\simeq2.320\Big(\frac12mg^2\hbar^2\Big)^{1/3}.
+\]
+\end{resultado}
+
+\textbf{(c)} El valor exacto (primer cero de la función de Airy) es $E_0^{\text{exacto}}=2.338\,(\frac12mg^2\hbar^2)^{1/3}$:
+\[
+E_0^{\text{VM}}\simeq1.059\,E_0^{\text{exacto}}\ (+5.9\,\%),\qquad E_0^{\text{WKB}}\simeq0.992\,E_0^{\text{exacto}}\ (-0.8\,\%).
+\]
+El variacional sobreestima, como siempre. El WKB es muy preciso porque se usó la regla correcta para una pared
+rígida; con la regla $n+\frac12$ se habría obtenido $E_0\simeq0.757\,E_0^{\text{exacto}}$ (24\,\% de error).
+
+%----------------------------------------------------------------------
+\subsection{Zettili 9.13 --- Medio oscilador armónico}
+\begin{enunciado}[Zettili, problema 9.13]
+Una partícula de masa $m$ se mueve en $V(x)=+\infty$ para $x\le0$ y $V(x)=\frac12m\omega^2x^2$ para $x>0$. Estime la
+energía del estado fundamental con (a) el método variacional y (b) el método WKB.
+\end{enunciado}
+
+\sol \textbf{(a)} La función debe anularse en $x=0$ y decaer en infinito: $\psi_0(x,\alpha)=xe^{-\alpha x^2}$. Con
+$I_0=\int_0^\infty e^{-2\alpha x^2}\dd x=\frac12\sqrt{\pi/2\alpha}$:
+\[
+\braket{\psi_0}{\psi_0}=\int_0^\infty x^2e^{-2\alpha x^2}\dd x=\frac{1}{8\alpha}\sqrt{\frac{\pi}{2\alpha}},
+\]
+\[
+\Big\langle\psi_0\Big|\tfrac12m\omega^2x^2\Big|\psi_0\Big\rangle=\frac12m\omega^2\int_0^\infty x^4e^{-2\alpha x^2}\dd x=\frac{3m\omega^2}{64\alpha^2}\sqrt{\frac{\pi}{2\alpha}},
+\]
+\[
+\Big\langle\psi_0\Big|-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2}\Big|\psi_0\Big\rangle=\frac{\hbar^2}{2m}\int_0^\infty\big(6\alpha x^2-4\alpha^2x^4\big)e^{-2\alpha x^2}\dd x=\frac{3\hbar^2}{16m}\sqrt{\frac{\pi}{2\alpha}} .
+\]
+\[
+E_0(\alpha)=\frac{3\hbar^2}{2m}\alpha+\frac{3m\omega^2}{8\alpha},\qquad\frac{\dd E_0}{\dd\alpha}=0\Rightarrow\alpha_0=\frac{m\omega}{2\hbar}.
+\]
+\begin{resultado}
+\[
+E_0(\alpha_0)=\tfrac34\hbar\omega+\tfrac34\hbar\omega=\tfrac32\hbar\omega .
+\]
+\end{resultado}
+Es exacto: los estados del medio oscilador son los estados \emph{impares} del oscilador completo (los únicos que se
+anulan en $x=0$), y la función de prueba es justamente el primero de ellos.
+
+\textbf{(b)} Una pared rígida en $x=0$; punto de retorno en $a=\sqrt{2E/m\omega^2}$:
+\[
+\int_0^ap\,\dd x=m\omega\int_0^a\sqrt{a^2-x^2}\,\dd x=m\omega\frac{\pi a^2}{4}=\frac{\pi E}{2\omega}=\Big(n+\frac34\Big)\pi\hbar .
+\]
+\begin{resultado}
+\[
+E_n^{\text{WKB}}=\Big(2n+\frac32\Big)\hbar\omega,\quad n=0,1,2,\dots\qquad E_0^{\text{WKB}}=\tfrac32\hbar\omega .
+\]
+\end{resultado}
+Idéntico al espectro exacto, $\frac32\hbar\omega,\frac72\hbar\omega,\frac{11}{2}\hbar\omega,\dots$
+
+%======================================================================
+\newpage
+\section{Parte IV: ejercicios propuestos de Zettili (\S9.7) con solución}
+
+\noindent\emph{Zettili no publica las soluciones de estos ejercicios; las que siguen son propias. Los resultados
+finales se verificaron con cálculo simbólico y, donde existe, se comparan con el valor exacto.}
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.5 --- Potencial lineal $V=kr$ en 3D, variacional}
+\begin{enunciado}[Zettili, ejercicio 9.5]
+Una partícula de masa $m$ se mueve en el potencial tridimensional $V(r)=kr$. Estime la energía del estado fundamental
+con el método variacional usando $R(r)=e^{-r^2/2\alpha^2}$.
+\end{enunciado}
+\sol Con $\int_0^\infty r^2e^{-r^2/\alpha^2}\dd r=\frac{\sqrt\pi}{4}\alpha^3$, $\int_0^\infty r^3e^{-r^2/\alpha^2}\dd r=\frac{\alpha^4}{2}$ y
+$R'=-(r/\alpha^2)R$:
+\[
+\langle T\rangle=\frac{\hbar^2}{2m}\frac{\int_0^\infty(r^2/\alpha^4)e^{-r^2/\alpha^2}r^2\dd r}{\int_0^\infty e^{-r^2/\alpha^2}r^2\dd r}=\frac{3\hbar^2}{4m\alpha^2},\qquad
+\langle V\rangle=k\,\frac{\alpha^4/2}{\sqrt\pi\alpha^3/4}=\frac{2k\alpha}{\sqrt\pi}.
+\]
+\[
+E(\alpha)=\frac{3\hbar^2}{4m\alpha^2}+\frac{2k\alpha}{\sqrt\pi},\qquad\frac{\dd E}{\dd\alpha}=0\Rightarrow\alpha_0^3=\frac{3\sqrt\pi\,\hbar^2}{4mk}.
+\]
+\begin{resultado}
+\[
+E_0\le\frac32\Big(\frac6\pi\Big)^{1/3}\Big(\frac{\hbar^2k^2}{m}\Big)^{1/3}\simeq1.861\Big(\frac{\hbar^2k^2}{m}\Big)^{1/3}
+\qquad(\text{exacto: }1.856;\ \text{error }0.3\,\%).
+\]
+\end{resultado}
+El valor exacto es el de la pelota que rebota con $mg\to k$, porque $u(r)=rR(r)$ obedece la ecuación 1D con $u(0)=0$.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.6 --- Potencial lineal $V=kr$ en 3D, WKB}
+\begin{enunciado}[Zettili, ejercicio 9.6]
+Estime con el método WKB la energía del estado fundamental de una partícula de masa $m$ en $V(r)=kr$.
+\end{enunciado}
+\sol El fundamental tiene $l=0$. La función $u(r)=rR(r)$ se anula en $r=0$ (pared rígida) y el punto de retorno externo
+es $r_2=E/k$:
+\[
+\int_0^{E/k}\sqrt{2m(E-kr)}\,\dd r=\frac{2\sqrt{2m}}{3k}E^{3/2}=\Big(n+\frac34\Big)\pi\hbar .
+\]
+\begin{resultado}
+\[
+E_n^{\text{WKB}}=\Big[\frac{3\pi}{2}\Big(n+\frac34\Big)\Big]^{2/3}\Big(\frac{\hbar^2k^2}{2m}\Big)^{1/3},\qquad
+E_0^{\text{WKB}}\simeq2.320\Big(\frac{\hbar^2k^2}{2m}\Big)^{1/3}=1.842\Big(\frac{\hbar^2k^2}{m}\Big)^{1/3}.
+\]
+\end{resultado}
+El exacto es $1.856$: WKB lo subestima en 0.8\,\%, mientras que el variacional (ej.~9.5) lo sobreestima en 0.3\,\%.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.12 --- Oscilador armónico esférico}
+\begin{enunciado}[Zettili, ejercicio 9.12]
+Estime la energía del estado fundamental del oscilador armónico esférico con las funciones radiales de prueba
+(a) $R(r)=Ae^{-\alpha r^2}$ y (b) $R(r)=Ae^{-\alpha r}$. (c) Dado $E_0^{\text{exacto}}=\frac32\hbar\omega$, halle los errores relativos.
+\end{enunciado}
+\sol \textbf{(a)} $A^2\int_0^\infty r^2e^{-2\alpha r^2}\dd r=1\Rightarrow A^2=8\alpha\sqrt{2\alpha/\pi}$. Es el producto de tres gaussianas
+unidimensionales, así que basta triplicar el resultado 1D:
+\[
+E(\alpha)=3\Big(\frac{\hbar^2\alpha}{2m}+\frac{m\omega^2}{8\alpha}\Big)\;\Rightarrow\;\alpha_0=\frac{m\omega}{2\hbar},\qquad E=\tfrac32\hbar\omega\ \ (\text{exacto}).
+\]
+\textbf{(b)} $A^2\cdot2!/(2\alpha)^3=1\Rightarrow A=2\alpha^{3/2}$. Con $R'=-\alpha R$:
+\[
+\langle T\rangle=\frac{\hbar^2\alpha^2}{2m},\qquad\langle r^2\rangle=4\alpha^3\frac{4!}{(2\alpha)^5}=\frac{3}{\alpha^2},\qquad
+E(\alpha)=\frac{\hbar^2\alpha^2}{2m}+\frac{3m\omega^2}{2\alpha^2}.
+\]
+\begin{resultado}
+\[
+\alpha_0^4=\frac{3m^2\omega^2}{\hbar^2},\qquad E(\alpha_0)=\sqrt3\,\hbar\omega\simeq1.732\,\hbar\omega .
+\]
+\end{resultado}
+\textbf{(c)} Error 0\,\% en (a) y $(\sqrt3-1.5)/1.5=15.5\,\%$ en (b): la exponencial tiene un pico en el origen y una cola
+demasiado larga.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.13 --- Rebote gravitacional con $\psi=z\,e^{-\alpha z^4}$}
+\begin{enunciado}[Zettili, ejercicio 9.13]
+Para la partícula que rebota ($V=mgz$, $z>0$; $V=\infty$, $z\le0$) estime la energía del fundamental con
+$\psi(z)=z\exp(-\alpha z^4)$ y compare con $E_0^{\text{exacto}}=2.338(\frac12mg^2\hbar^2)^{1/3}$.
+\end{enunciado}
+\sol Se usa $I_s\equiv\int_0^\infty z^{s-1}e^{-2\alpha z^4}\dd z=\dfrac{\Gamma(s/4)}{4(2\alpha)^{s/4}}$.
+
+\emph{Norma:} $I_3=\dfrac{\Gamma(3/4)}{4(2\alpha)^{3/4}}$.\qquad
+\emph{Potencial:} $\langle z\rangle=\dfrac{I_4}{I_3}=\dfrac{1/(8\alpha)}{I_3}=\dfrac{2^{3/4}}{2\,\Gamma(3/4)}\,\alpha^{-1/4}=0.6862\,\alpha^{-1/4}$.
+
+\emph{Cinética:} $\psi'=(1-4\alpha z^4)e^{-\alpha z^4}$, y con $\Gamma(\frac54)=\frac14\Gamma(\frac14)$, $\Gamma(\frac94)=\frac5{16}\Gamma(\frac14)$:
+\[
+\int_0^\infty\psi'^2\dd z=I_1-8\alpha I_5+16\alpha^2I_9=\frac{\Gamma(1/4)}{4(2\alpha)^{1/4}}\Big[1-1+\frac54\Big]=\frac{5\,\Gamma(1/4)}{16(2\alpha)^{1/4}},
+\]
+\[
+\langle T\rangle=\frac{\hbar^2}{2m}\frac{5\Gamma(1/4)}{16(2\alpha)^{1/4}}\frac{4(2\alpha)^{3/4}}{\Gamma(3/4)}
+=\frac{5\sqrt2}{8}\frac{\Gamma(1/4)}{\Gamma(3/4)}\frac{\hbar^2}{m}\sqrt\alpha=2.615\,\frac{\hbar^2}{m}\sqrt\alpha .
+\]
+\[
+E(\alpha)=c_1\frac{\hbar^2}{m}\alpha^{1/2}+c_2\,mg\,\alpha^{-1/4},\qquad
+\frac{\dd E}{\dd\alpha}=0\Rightarrow\alpha_0^{3/4}=\frac{c_2}{2c_1}\frac{m^2g}{\hbar^2},\qquad E(\alpha_0)=3c_1\frac{\hbar^2}{m}\alpha_0^{1/2}.
+\]
+\begin{resultado}
+\[
+\alpha_0=0.0667\Big(\frac{m^2g}{\hbar^2}\Big)^{4/3},\qquad
+E_0\le2.026\,(mg^2\hbar^2)^{1/3}=2.552\Big(\frac12mg^2\hbar^2\Big)^{1/3}\qquad(\text{error }+9.2\,\%).
+\]
+\end{resultado}
+Es peor que $ze^{-\alpha z}$ (5.9\,\%, problema 9.9): la función exacta decae como $\exp(-\text{cte}\cdot z^{3/2})$, y $e^{-\alpha z^4}$ se
+corta demasiado bruscamente.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.15 --- Cuantización de Bohr--Sommerfeld}
+\begin{enunciado}[Zettili, ejercicio 9.15]
+Un sistema semiclásico tiene energía
+$E=a^2+\dfrac12\Big(\dfrac{b^2}{4}-a^2\Big)p^2+\dfrac12\Big(\dfrac{4a^2}{b^2/4-a^2}\Big)q^2$, con $a,b>0$. Use la regla de
+Bohr--Sommerfeld para hallar $E_n$ en términos de $a$.
+\end{enunciado}
+\sol Es un oscilador armónico desplazado en energía: $E-a^2=\dfrac{p^2}{2M}+\dfrac12M\omega^2q^2$ con
+\[
+\frac1M=\frac{b^2}{4}-a^2,\qquad M\omega^2=\frac{4a^2}{b^2/4-a^2}\;\Longrightarrow\;\omega^2=4a^2,\quad\omega=2a .
+\]
+La órbita en el espacio de fases es una elipse de semiejes $\sqrt{2M(E-a^2)}$ y $\sqrt{2(E-a^2)/M\omega^2}$, cuya área
+es $\oint p\,\dd q=2\pi(E-a^2)/\omega$. Imponiendo $\oint p\,\dd q=(n+\frac12)h$:
+\begin{resultado}
+\[
+E_n=a^2+\Big(n+\frac12\Big)\hbar\omega=a^2+(2n+1)\,\hbar a,\qquad n=0,1,2,\dots
+\]
+\end{resultado}
+El resultado no depende de $b$ (se requiere $b>2a$ para que la masa efectiva sea positiva).
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.16 --- Oscilador cuártico $V=V_0x^4$, variacional}
+\begin{enunciado}[Zettili, ejercicio 9.16]
+Estime la energía del fundamental de una partícula en $V(x)=V_0x^4$ con $\psi_0(x,\alpha)=Ae^{-\alpha x^2/2}$.
+\end{enunciado}
+\sol Con $\langle x^2\rangle=1/2\alpha$ y $\langle x^4\rangle=3/4\alpha^2$ para esta gaussiana:
+\[
+\langle T\rangle=\frac{\hbar^2}{2m}\alpha^2\langle x^2\rangle=\frac{\hbar^2\alpha}{4m},\qquad\langle V\rangle=\frac{3V_0}{4\alpha^2},\qquad
+E(\alpha)=\frac{\hbar^2\alpha}{4m}+\frac{3V_0}{4\alpha^2}.
+\]
+$\dd E/\dd\alpha=0\Rightarrow\alpha_0^3=6mV_0/\hbar^2$. En el mínimo $\langle V\rangle=\frac12\langle T\rangle$ (virial para $x^4$), luego $E=\frac32\langle T\rangle$:
+\begin{resultado}
+\[
+E_0\le\frac{3\hbar^2\alpha_0}{8m}=\frac38\,6^{1/3}\Big(\frac{\hbar^4V_0}{m^2}\Big)^{1/3}\simeq0.681\Big(\frac{\hbar^4V_0}{m^2}\Big)^{1/3}
+\qquad(\text{numérico exacto: }0.668;\ \text{error }2\,\%).
+\]
+\end{resultado}
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.17 --- Oscilador cuártico $V=V_0x^4$, WKB}
+\begin{enunciado}[Zettili, ejercicio 9.17]
+Estime la energía del fundamental de una partícula en $V(x)=V_0x^4$ con el método WKB.
+\end{enunciado}
+\sol Sin paredes rígidas; puntos de retorno $\pm a$ con $a=(E/V_0)^{1/4}$. Con $x=au$:
+\[
+\int_{-a}^{a}\sqrt{2m(E-V_0x^4)}\,\dd x=2a\sqrt{2mE}\int_0^1\sqrt{1-u^4}\,\dd u=\Big(n+\frac12\Big)\pi\hbar ,
+\]
+\[
+J\equiv\int_0^1\sqrt{1-u^4}\,\dd u=\frac14B\Big(\frac14,\frac32\Big)=\frac{\Gamma(1/4)\,\Gamma(3/2)}{4\,\Gamma(7/4)}=0.8740 .
+\]
+Como $a\sqrt E=E^{3/4}V_0^{-1/4}$:
+\begin{resultado}
+\[
+E_n^{\text{WKB}}=\Big[\frac{\pi\hbar\,V_0^{1/4}}{2J\sqrt{2m}}\Big(n+\frac12\Big)\Big]^{4/3},\qquad
+E_0^{\text{WKB}}\simeq0.546\Big(\frac{\hbar^4V_0}{m^2}\Big)^{1/3}.
+\]
+\end{resultado}
+Frente al exacto $0.668$, WKB subestima el fundamental en 18\,\%: el potencial cuártico varía rápido y $n=0$ es el
+peor caso para una aproximación semiclásica. Para $n$ grande el error cae rápidamente. Aquí el variacional gana.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.19 --- Ion Be$^{2+}$}
+\begin{enunciado}[Zettili, ejercicio 9.19]
+Calcule la energía del estado fundamental del berilio doblemente ionizado, Be$^{2+}$, (a) con perturbaciones a primer
+orden y (b) con el método variacional usando $\psi(r_1,r_2)=A\exp[-\alpha(r_1+r_2)/a]$. Compare.
+\end{enunciado}
+\sol Es el problema 9.17 con $Z=4$ ($e^2/a=27.21$ eV):
+\begin{resultado}
+\[
+\text{(a)}\ E^{\text{PT}}=-Z\Big(Z-\frac58\Big)\frac{e^2}{a}=-13.5\,\frac{e^2}{a}=-367.4\ \text{eV};
+\]
+\[
+\text{(b)}\ E^{\text{VM}}=-\Big(Z-\frac5{16}\Big)^2\frac{e^2}{a}=-13.60\,\frac{e^2}{a}=-370.0\ \text{eV}.
+\]
+\end{resultado}
+con $\alpha_0=Z-\frac5{16}=3.6875$ y $A=(\alpha_0/a)^3/\pi$. El valor experimental es $\approx-371.6$ eV. El variacional es más
+bajo y por lo tanto mejor; la diferencia entre ambos métodos (2.6 eV, 0.7\,\%) es relativamente menor que en el
+helio porque la repulsión electrónica pesa menos al crecer $Z$.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.20 --- Segundo estado excitado de la caja}
+\begin{enunciado}[Zettili, ejercicio 9.20]
+Estime con el método variacional la energía del segundo estado excitado de una partícula en un pozo infinito con
+paredes en $x=0$ y $x=L$. Calcule el error relativo respecto de $E_3^{\text{exacto}}=9\pi^2\hbar^2/2mL^2$.
+\end{enunciado}
+\sol El segundo excitado es par respecto de $L/2$ (ortogonal al primero, impar), tiene dos nodos interiores y debe ser
+ortogonal al fundamental. Con $u=x/L-\frac12\in[-\frac12,\frac12]$ se propone el polinomio de cuarto grado
+\[
+\psi_2(u)=\Big(\frac14-u^2\Big)\big(u^2-c^2\big),
+\]
+que se anula en las paredes y tiene nodos en $u=\pm c$. La ortogonalidad con el fundamental del problema 9.7,
+$\psi_0=\frac14-u^2$, fija $c$:
+\[
+\int_{-1/2}^{1/2}\Big(\frac14-u^2\Big)^2(u^2-c^2)\,\dd u=\frac1{840}-\frac{c^2}{30}=0\;\Rightarrow\;c^2=\frac1{28}.
+\]
+No queda parámetro libre. Con $\psi_2=-u^4+\frac27u^2-\frac1{112}$:
+\[
+\int_{-1/2}^{1/2}\psi_2^2\,\dd u=\frac{1}{17640},\qquad\int_{-1/2}^{1/2}\Big(\frac{\dd\psi_2}{\dd u}\Big)^2\dd u=\frac{17}{2940}.
+\]
+\begin{resultado}
+\[
+E_2^{\text{VM}}=\frac{\hbar^2}{2mL^2}\,\frac{17/2940}{1/17640}=102\,\frac{\hbar^2}{2mL^2}=\frac{102}{9\pi^2}E_3^{\text{exacto}}\simeq1.148\,E_3^{\text{exacto}}\qquad(\text{error }14.8\,\%).
+\]
+\end{resultado}
+En $x$: $\psi_2\propto x(L-x)\big[(x-\frac L2)^2-\frac{L^2}{28}\big]$. Imponer la ortogonalidad con el fundamental
+\emph{exacto}, $\cos\pi u$, cambia muy poco ($c^2=0.0341$, $E=102.1\,\hbar^2/2mL^2$). La secuencia de errores
+$1.3\,\%\to6\,\%\to15\,\%$ muestra cómo se degrada el método para estados excitados.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.23 --- Hidrógeno con dos funciones de prueba}
+\begin{enunciado}[Zettili, ejercicio 9.23]
+Estime la energía del fundamental del hidrógeno con (a) $\phi_\alpha(r)=1-r/\alpha$ para $r\le\alpha$ y $0$ para $r>\alpha$;
+(b) $\phi_\alpha(r)=Ae^{-\alpha r^2}$. Halle los errores, compare y relacione $\alpha_{\min}$ con el radio de Bohr.
+\end{enunciado}
+\sol $E=\dfrac{\frac{\hbar^2}{2m}\int|\phi'|^2r^2\dd r-e^2\int\phi^2r\,\dd r}{\int\phi^2r^2\dd r}$ (los $4\pi$ se cancelan).
+
+\textbf{(a)}
+$\displaystyle\int_0^\alpha\Big(1-\frac r\alpha\Big)^2r^2\dd r=\frac{\alpha^3}{30},\quad
+\int_0^\alpha\Big(1-\frac r\alpha\Big)^2r\,\dd r=\frac{\alpha^2}{12},\quad\int_0^\alpha\frac{r^2}{\alpha^2}\dd r=\frac\alpha3$.
+\[
+E(\alpha)=\frac{5\hbar^2}{m\alpha^2}-\frac{5e^2}{2\alpha},\qquad\frac{\dd E}{\dd\alpha}=0\Rightarrow\alpha_{\min}=\frac{4\hbar^2}{me^2}=4a_0 .
+\]
+\begin{resultado}
+\[
+E(\alpha_{\min})=-\frac{5}{16}\frac{e^2}{a_0}=-\frac58\Big(\frac{e^2}{2a_0}\Big)=-8.5\ \text{eV}\qquad(\text{error }37.5\,\%).
+\]
+\end{resultado}
+\textbf{(b)} Con $\int_0^\infty r^2e^{-2\alpha r^2}\dd r=\frac{1}{8\alpha}\sqrt{\frac{\pi}{2\alpha}}$, $\int_0^\infty re^{-2\alpha r^2}\dd r=\frac1{4\alpha}$ y
+$\int_0^\infty4\alpha^2r^4e^{-2\alpha r^2}\dd r=\frac{3}{8}\sqrt{\frac{\pi}{2\alpha}}$:
+\[
+E(\alpha)=\frac{3\hbar^2\alpha}{2m}-2e^2\sqrt{\frac{2\alpha}{\pi}},\qquad\frac{\dd E}{\dd\alpha}=0\Rightarrow\alpha_{\min}=\frac{8}{9\pi a_0^2}.
+\]
+\begin{resultado}
+\[
+E(\alpha_{\min})=-\frac{4}{3\pi}\frac{e^2}{a_0}=-\frac{8}{3\pi}\Big(\frac{e^2}{2a_0}\Big)=-11.5\ \text{eV}\qquad(\text{error }15.1\,\%).
+\]
+\end{resultado}
+\textbf{Discusión.} La función lineal (a) reproduce el pico en $r=0$ pero se corta en un radio finito ($4a_0$) y no tiene
+cola; la gaussiana (b) es suave en el origen (sin pico) y decae demasiado rápido, pero se extiende a todo el espacio y
+resulta bastante mejor. Ninguna compite con $e^{-r/\alpha}$, que da el valor exacto.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.25 --- Oscilador armónico con $(\alpha^2-x^2)^2$}
+\begin{enunciado}[Zettili, ejercicio 9.25]
+Use $\psi_0(x,\alpha)=A(\alpha^2-x^2)^2$ para $|x|\le\alpha$ y $0$ para $|x|\ge\alpha$ para estimar la energía del fundamental del
+oscilador armónico. Calcule el error relativo.
+\end{enunciado}
+\sol Con $x=\alpha u$:
+\[
+\int\psi^2\dd x=2\alpha^9\!\int_0^1(1-u^2)^4\dd u=\frac{256}{315}\alpha^9,\quad
+\int\psi'^2\dd x=32\alpha^7\!\int_0^1u^2(1-u^2)^2\dd u=\frac{256}{105}\alpha^7,
+\]
+\[
+\int x^2\psi^2\dd x=2\alpha^{11}\!\int_0^1u^2(1-u^2)^4\dd u=\frac{256}{3465}\alpha^{11}.
+\]
+\[
+E(\alpha)=\frac{\hbar^2}{2m}\frac{3}{\alpha^2}+\frac12m\omega^2\frac{\alpha^2}{11}=\frac{3\hbar^2}{2m\alpha^2}+\frac{m\omega^2\alpha^2}{22},\qquad
+\alpha_0^4=\frac{33\hbar^2}{m^2\omega^2}.
+\]
+\begin{resultado}
+\[
+E(\alpha_0)=\sqrt{\frac{3}{11}}\,\hbar\omega\simeq0.522\,\hbar\omega\qquad(\text{error }4.4\,\%).
+\]
+\end{resultado}
+Es una buena estimación: la función es par, sin nodos, y tanto ella como su derivada se anulan suavemente en
+$\pm\alpha$, imitando razonablemente a una gaussiana. El error residual proviene de la falta de cola para $|x|>\alpha$.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.26 --- Túnel por una barrera triangular}
+\begin{enunciado}[Zettili, ejercicio 9.26]
+Estime con WKB el coeficiente de transmisión de una partícula de masa $m$ y energía $E$ ($0<E<V_0$) en la barrera
+$V=V_0(x/a+1)$ para $-a<x<0$, $V=V_0(1-x/a)$ para $0<x<a$ y $V=0$ en el resto. Esboce el potencial.
+\end{enunciado}
+\sol Es un triángulo isósceles: $V=V_0(1-|x|/a)$ para $|x|<a$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (-3.4,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,0)--(0,2.9) node[above]{$V$};
+\draw[very thick,azul] (-3.2,0)--(-2.2,0)--(0,2.2)--(2.2,0)--(3.2,0);
+\draw[dashed] (-3.2,0.9)--(3.2,0.9) node[right,font=\small]{$E$};
+\draw[dashed] (-1.3,0) node[below]{$-x_0$}--(-1.3,0.9);
+\draw[dashed] (1.3,0) node[below]{$x_0$}--(1.3,0.9);
+\node[below] at (-2.2,0){$-a$}; \node[below] at (2.2,0){$a$}; \node[left] at (0,2.3){$V_0$};
+\end{tikzpicture}
+\end{center}
+Puntos de retorno: $\pm x_0$ con $x_0=a(1-E/V_0)$. Por simetría,
+\[
+\gamma=\frac{2\sqrt{2m}}{\hbar}\int_0^{x_0}\sqrt{V_0-E-\frac{V_0}{a}x}\;\dd x=\frac{2\sqrt{2m}}{\hbar}\cdot\frac{2a}{3V_0}(V_0-E)^{3/2}.
+\]
+\begin{resultado}
+\[
+T\simeq e^{-2\gamma}=\exp\!\Big[-\frac{8a\sqrt{2m}}{3\hbar V_0}(V_0-E)^{3/2}\Big].
+\]
+\end{resultado}
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.27 --- Oscilador armónico con $(1+\alpha|x|)e^{-\alpha|x|}$}
+\begin{enunciado}[Zettili, ejercicio 9.27]
+Estime la energía del fundamental del oscilador armónico con $\psi_0(x,\alpha)=A(1+\alpha|x|)e^{-\alpha|x|}$.
+\end{enunciado}
+\sol Para $x>0$, $\psi'=-A\alpha^2xe^{-\alpha x}$, que se anula en $x=0$: a diferencia de $e^{-\alpha|x|}$, esta función \emph{no} tiene
+pico. Por paridad se integra en $x>0$ y se duplica:
+\[
+\int\psi^2=2A^2\Big(\frac1{2\alpha}+\frac{2\alpha}{4\alpha^2}+\frac{2\alpha^2}{8\alpha^3}\Big)=\frac{5A^2}{2\alpha},\qquad
+\int\psi'^2=2A^2\alpha^4\frac{2}{8\alpha^3}=\frac{A^2\alpha}{2},
+\]
+\[
+\int x^2\psi^2=2A^2\Big(\frac{2}{8\alpha^3}+\frac{2\alpha\cdot6}{16\alpha^4}+\frac{24\alpha^2}{32\alpha^5}\Big)=\frac{7A^2}{2\alpha^3}.
+\]
+\[
+E(\alpha)=\frac{\hbar^2\alpha^2}{10m}+\frac{7m\omega^2}{10\alpha^2},\qquad\alpha_0^4=\frac{7m^2\omega^2}{\hbar^2}.
+\]
+\begin{resultado}
+\[
+E(\alpha_0)=\frac{\sqrt7}{5}\hbar\omega\simeq0.529\,\hbar\omega\qquad(\text{error }5.8\,\%).
+\]
+\end{resultado}
+Quitar el pico baja el error de 41\,\% (problema 9.6a) a 5.8\,\%.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.28 --- Túnel por una barrera parabólica}
+\begin{enunciado}[Zettili, ejercicio 9.28]
+Estime con WKB el coeficiente de transmisión para la barrera $V=V_0(1-x^2/a^2)$ si $|x|<a$ y $V=0$ si $|x|>a$, con
+$0<E\le V_0$.
+\end{enunciado}
+\sol Puntos de retorno: $\pm x_0$, con $x_0=a\sqrt{1-E/V_0}$. Entonces $V-E=\dfrac{V_0}{a^2}(x_0^2-x^2)$ y
+\[
+\gamma=\frac1\hbar\sqrt{\frac{2mV_0}{a^2}}\int_{-x_0}^{x_0}\sqrt{x_0^2-x^2}\,\dd x=\frac{\sqrt{2mV_0}}{\hbar a}\,\frac{\pi x_0^2}{2}
+=\frac{\pi a}{2\hbar}\sqrt{\frac{2m}{V_0}}\,(V_0-E).
+\]
+\begin{resultado}
+\[
+T\simeq\exp\!\Big[-\frac{\pi a}{\hbar}\sqrt{\frac{2m}{V_0}}\,(V_0-E)\Big].
+\]
+\end{resultado}
+Con $\Omega\equiv\sqrt{2V_0/ma^2}$ (frecuencia del oscilador invertido) queda $T\simeq e^{-2\pi(V_0-E)/\hbar\Omega}$.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.29 --- Niveles de un pozo parabólico truncado}
+\begin{enunciado}[Zettili, ejercicio 9.29]
+Halle con WKB los niveles de energía de una partícula en $V=V_0(x^2/a^2-1)$ si $|x|<a$ y $V=0$ si $|x|>a$.
+\end{enunciado}
+\sol Los estados ligados tienen $-V_0<E<0$. Los puntos de retorno son $\pm x_0$ con $x_0=a\sqrt{1+E/V_0}<a$, dentro del
+tramo parabólico y sin paredes rígidas. Como $E-V=\dfrac{V_0}{a^2}(x_0^2-x^2)$:
+\[
+\int_{-x_0}^{x_0}p\,\dd x=\frac{\sqrt{2mV_0}}{a}\,\frac{\pi x_0^2}{2}=\frac{\pi a}{2}\sqrt{\frac{2m}{V_0}}\,(E+V_0)=\Big(n+\frac12\Big)\pi\hbar .
+\]
+\begin{resultado}
+\[
+E_n^{\text{WKB}}=-V_0+\Big(n+\frac12\Big)\hbar\omega,\qquad\omega=\sqrt{\frac{2V_0}{ma^2}},\qquad
+n=0,1,\dots\ \text{mientras }E_n<0 .
+\]
+\end{resultado}
+Son niveles de oscilador armónico medidos desde el fondo del pozo. El número de estados ligados es finito:
+$n_{\max}<V_0/\hbar\omega-\frac12$. Cerca de $E=0$ la fórmula pierde precisión porque el potencial real deja de ser
+parabólico en $|x|=a$.
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.33 --- Potencial $V=\lambda|x|$ con dos funciones de prueba}
+\begin{enunciado}[Zettili, ejercicio 9.33]
+Use (a) $Ae^{-\alpha|x|}$ y (b) $A(1+\alpha|x|)e^{-\alpha|x|}$ para estimar con el método variacional la energía del
+fundamental de una partícula en $V(x)=\lambda|x|$. Compare.
+\end{enunciado}
+\sol El valor exacto es $E_0=1.019\,(\hbar^2\lambda^2/2m)^{1/3}=0.809\,(\hbar^2\lambda^2/m)^{1/3}$ (Sakurai 2.26).
+
+\textbf{(a)} $\langle T\rangle=\hbar^2\alpha^2/2m$ (problema 9.6) y $\langle|x|\rangle=2\alpha\cdot\frac{1}{(2\alpha)^2}=\frac1{2\alpha}$:
+\[
+E(\alpha)=\frac{\hbar^2\alpha^2}{2m}+\frac{\lambda}{2\alpha},\qquad\alpha_0^3=\frac{m\lambda}{2\hbar^2},\qquad
+E(\alpha_0)=\frac{3\hbar^2\alpha_0^2}{2m}=\frac{3}{2^{5/3}}\Big(\frac{\hbar^2\lambda^2}{m}\Big)^{1/3}\simeq0.945\Big(\frac{\hbar^2\lambda^2}{m}\Big)^{1/3}.
+\]
+\textbf{(b)} $\langle T\rangle=\hbar^2\alpha^2/10m$ (ejercicio 9.27) y
+$\langle|x|\rangle=\frac{2\alpha}{5}\cdot2\Big(\frac1{4\alpha^2}+\frac{4\alpha}{8\alpha^3}+\frac{6\alpha^2}{16\alpha^4}\Big)=\frac{9}{10\alpha}$:
+\[
+E(\alpha)=\frac{\hbar^2\alpha^2}{10m}+\frac{9\lambda}{10\alpha},\qquad\alpha_0^3=\frac{9m\lambda}{2\hbar^2},\qquad
+E(\alpha_0)=\frac{3\hbar^2\alpha_0^2}{10m}=\frac{3}{10}\Big(\frac92\Big)^{2/3}\Big(\frac{\hbar^2\lambda^2}{m}\Big)^{1/3}.
+\]
+\begin{resultado}
+\[
+\text{(a)}\ E_0\le0.945\Big(\frac{\hbar^2\lambda^2}{m}\Big)^{1/3}\ (+16.9\,\%),\qquad
+\text{(b)}\ E_0\le0.818\Big(\frac{\hbar^2\lambda^2}{m}\Big)^{1/3}\ (+1.1\,\%).
+\]
+\end{resultado}
+De nuevo la función sin pico es muy superior. (En ambos mínimos se cumple el virial $2\langle T\rangle=\langle V\rangle$.)
+
+%----------------------------------------------------------------------
+\subsection{Ejercicio 9.38 --- Potencial $V=V_0|x|$: variacional vs.\ WKB}
+\begin{enunciado}[Zettili, ejercicio 9.38]
+Estime la energía del fundamental de una partícula de masa $m$ en $V(x)=V_0|x|$, $V_0>0$, con (a) el método variacional
+y (b) la aproximación WKB. Compare.
+\end{enunciado}
+\sol \textbf{(a)} Se elige una gaussiana $\psi=Ae^{-\alpha x^2}$ (par, sin nodos, suave):
+\[
+\langle T\rangle=\frac{\hbar^2\alpha}{2m},\qquad\langle|x|\rangle=2\sqrt{\frac{2\alpha}{\pi}}\int_0^\infty xe^{-2\alpha x^2}\dd x=\frac{1}{\sqrt{2\pi\alpha}},\qquad
+E(\alpha)=\frac{\hbar^2\alpha}{2m}+\frac{V_0}{\sqrt{2\pi\alpha}}.
+\]
+$\dd E/\dd\alpha=0\Rightarrow\alpha_0^{3/2}=\dfrac{mV_0}{\sqrt{2\pi}\,\hbar^2}$, y en el mínimo $\langle V\rangle=2\langle T\rangle$:
+\[
+E^{\text{VM}}=\frac{3\hbar^2\alpha_0}{2m}=\frac32\Big(\frac{1}{2\pi}\Big)^{1/3}\Big(\frac{\hbar^2V_0^2}{m}\Big)^{1/3}\simeq0.813\Big(\frac{\hbar^2V_0^2}{m}\Big)^{1/3}.
+\]
+\textbf{(b)} Sin paredes rígidas, puntos de retorno $\pm E/V_0$:
+\[
+2\int_0^{E/V_0}\sqrt{2m(E-V_0x)}\,\dd x=\frac{4\sqrt{2m}}{3V_0}E^{3/2}=\Big(n+\frac12\Big)\pi\hbar
+\;\Rightarrow\;E_n^{\text{WKB}}=\Big[\frac{3\pi\hbar V_0}{4\sqrt{2m}}\Big(n+\frac12\Big)\Big]^{2/3}.
+\]
+\begin{resultado}
+\[
+E_0^{\text{VM}}\simeq0.813\Big(\frac{\hbar^2V_0^2}{m}\Big)^{1/3}\ (+0.5\,\%),
+\]
+\[
+E_0^{\text{WKB}}=\Big(\frac{3\pi}{8\sqrt2}\Big)^{2/3}\Big(\frac{\hbar^2V_0^2}{m}\Big)^{1/3}\simeq0.885\Big(\frac{\hbar^2V_0^2}{m}\Big)^{1/3}\ (+9.5\,\%).
+\]
+\end{resultado}
+frente al exacto $0.809$. Para el estado fundamental el variacional con una buena función de prueba es claramente
+mejor; WKB mejora rápidamente al crecer $n$ (menos de 1\,\% ya en $n=1$) y además entrega todo el espectro de una vez.
+
+%======================================================================
+\section{Tabla resumen de resultados}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+Problema & Sistema y método & Resultado & Error\\
+\midrule
+Z 9.6a / S 5.20 & OA, $e^{-\alpha|x|}$ & $\hbar\omega/\sqrt2$ & 41\,\%\\
+Z 9.6b & OA, $1/(x^2+\alpha)$ & $\hbar\omega/\sqrt2$ & 41\,\%\\
+Z 9.25 & OA, $(\alpha^2-x^2)^2$ & $\sqrt{3/11}\,\hbar\omega$ & 4.4\,\%\\
+Z 9.27 & OA, $(1+\alpha|x|)e^{-\alpha|x|}$ & $(\sqrt7/5)\hbar\omega$ & 5.8\,\%\\
+S 5.21 & $-\psi''+|x|\psi=\lambda\psi$, triángulo & $\frac34 3^{1/3}=1.082$ & 6\,\%\\
+Z 9.7 & Caja, $x(L-x)$ / cúbico & $10$ y $42$ $\hbar^2/2mL^2$ & 1.3\,\% / 6\,\%\\
+Z 9.20 & Caja, 2.º excitado, cuártico & $102\,\hbar^2/2mL^2$ & 14.8\,\%\\
+Z 9.17 & He, pert. / variacional & $-74.8$ / $-77.5$ eV & 5.3\,\% / 1.9\,\%\\
+Z 9.19 & Be$^{2+}$, pert. / variacional & $-367.4$ / $-370.0$ eV & ---\\
+Z 9.23 & H, $1-r/\alpha$ / gaussiana & $-8.5$ / $-11.5$ eV & 37.5\,\% / 15.1\,\%\\
+Z 9.12b & OA 3D, $e^{-\alpha r}$ & $\sqrt3\,\hbar\omega$ & 15.5\,\%\\
+Z 9.9 & Rebote, var.\ $ze^{-\alpha z}$ / WKB & $2.476$ / $2.320$ (ex.\ 2.338) & $+5.9$ / $-0.8\,\%$\\
+Z 9.13 (ej.) & Rebote, $ze^{-\alpha z^4}$ & $2.552$ & $+9.2\,\%$\\
+Z 9.13 (prob.) & Medio OA, var.\ / WKB & $\frac32\hbar\omega$ / $(2n+\frac32)\hbar\omega$ & exacto\\
+Z 9.5 / 9.6 & $V=kr$, var.\ / WKB & $1.861$ / $1.842$ (ex.\ 1.856) & $+0.3$ / $-0.8\,\%$\\
+Z 9.16 / 9.17 & $V_0x^4$, var.\ / WKB & $0.681$ / $0.546$ (ex.\ 0.668) & $+2$ / $-18\,\%$\\
+Z 9.33 / 9.38 & $\lambda|x|$, var.\ (3 pruebas) / WKB & $0.945$, $0.818$, $0.813$ / $0.885$ (ex.\ 0.809) & ver texto\\
+Z 9.8 & Caja con escalón, WKB & $E_n^{(0)}+\frac{V_0}{2}+\frac{mL^2V_0^2}{8\pi^2\hbar^2n^2}$ & ---\\
+Z 9.15 & Barrera de Coulomb & $T=\exp[-\frac{\pi Ze^2}{\hbar}\sqrt{2m/E}]$ & ---\\
+Z 9.26 / 9.28 & Barrera triangular / parabólica & ver texto & ---\\
+Z 9.29 & Pozo parabólico truncado & $-V_0+(n+\frac12)\hbar\sqrt{2V_0/ma^2}$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

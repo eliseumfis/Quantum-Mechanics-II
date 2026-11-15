@@ -1,0 +1,683 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+
+\newtcolorbox{clave}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{ejemplo}[1][]{enhanced,breakable,colback=verde!4,colframe=verde,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Ai}{\mathrm{Ai}}
+\newcommand{\lambdabar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Método variacional y método WKB}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Método variacional y método WKB}\\[4pt]
+\large Apunte de teoría basado en Zettili (cap.~9, \S9.3--9.4) y Sakurai--Napolitano (\S2.5 y \S5.4)}
+\author{Mecánica Cuántica II}
+\date{}
+
+\AtBeginDocument{\spanishplainpercent}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Fuentes.} N.~Zettili, \emph{Quantum Mechanics: Concepts and Applications} (2.ª ed.), secciones
+9.3 (método variacional) y 9.4 (método WKB); J.~J.~Sakurai y J.~Napolitano, \emph{Modern Quantum Mechanics}
+(2.ª ed.), secciones 2.5 (aproximación semiclásica WKB) y 5.4 (métodos variacionales). La numeración
+«(Z~9.xxx)» remite a las ecuaciones de Zettili. Se usan unidades gaussianas ($V=-e^2/r$), como en ambos libros.
+Los problemas resueltos están en el documento compañero
+\texttt{Problemas\_Resueltos\_Variacional\_WKB\_Zettili\_Sakurai.pdf}.
+
+\tableofcontents
+
+%======================================================================
+\section{Panorama: ¿cuándo sirve cada método?}
+
+La teoría de perturbaciones necesita un hamiltoniano cercano $\hat H_0$ que se sepa resolver. Cuando eso no
+existe (o cuando el primer orden no basta), quedan dos herramientas complementarias:
+
+\begin{center}
+\begin{tabular}{p{3.1cm}p{5.9cm}p{5.9cm}}
+\toprule
+ & \textbf{Variacional} & \textbf{WKB}\\
+\midrule
+Qué se necesita & Solo $\hat H$ y una buena conjetura para la forma de la función de onda. &
+Un potencial que varíe lentamente en la escala de la longitud de onda de de Broglie.\\
+Qué entrega & Una \emph{cota superior} de la energía del estado fundamental (y una función de onda aproximada). &
+Niveles de energía $E_n$ (regla de cuantización), funciones de onda semiclásicas y coeficientes de transmisión por efecto túnel.\\
+Dónde es mejor & Estado fundamental (y primeros excitados con cuidado). & Números cuánticos grandes (límite semiclásico); barreras anchas.\\
+Punto débil & No dice qué tan lejos se está del valor exacto; los estados excitados son engorrosos. &
+Falla en los puntos de retorno clásicos; hay que usar fórmulas de conexión.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\section{Método variacional (Rayleigh--Ritz)}
+
+\subsection{El teorema variacional}
+
+Sea $\hat H$ un hamiltoniano con autoestados exactos (desconocidos) $\hat H\ket{\phi_n}=E_n\ket{\phi_n}$ y energía
+fundamental $E_0$. Para \emph{cualquier} estado de prueba $\ket{\psi}$ se define el funcional de energía
+\begin{equation}
+E[\psi]=\frac{\mel{\psi}{\hat H}{\psi}}{\braket{\psi}{\psi}} .
+\label{eq:funcional}
+\end{equation}
+
+\begin{clave}[Teorema variacional (Z~9.114; Sakurai 5.4.1--5.4.2)]
+Para todo estado de prueba $\ket{\psi}$,
+\[
+E[\psi]=\frac{\mel{\psi}{\hat H}{\psi}}{\braket{\psi}{\psi}}\;\ge\;E_0 ,
+\]
+y la igualdad se cumple solo si $\ket{\psi}$ es proporcional al estado fundamental exacto $\ket{\phi_0}$.
+\end{clave}
+
+\paragraph{Demostración.} Se expande el estado de prueba en la base exacta, $\ket{\psi}=\sum_n a_n\ket{\phi_n}$.
+Como $E_n\ge E_0$ para todo $n$,
+\begin{equation}
+E[\psi]=\frac{\sum_n |a_n|^2E_n}{\sum_n|a_n|^2}\;\ge\;\frac{E_0\sum_n|a_n|^2}{\sum_n|a_n|^2}=E_0 .
+\end{equation}
+La igualdad exige $a_n=0$ para todo estado con $E_n>E_0$. \hfill$\blacksquare$
+
+\paragraph{Por qué funciona tan bien (Sakurai).} Si la función de prueba difiere de la exacta en una cantidad pequeña,
+$\ket{\psi}=\ket{\phi_0}+\varepsilon\ket{\chi}$ con $\braket{\phi_0}{\chi}=0$, entonces
+\begin{equation}
+E[\psi]-E_0=\frac{\varepsilon^2\,\mel{\chi}{(\hat H-E_0)}{\chi}}{1+\varepsilon^2\braket{\chi}{\chi}}=\mathcal O(\varepsilon^2).
+\end{equation}
+Un error de primer orden en la función de onda produce un error de \emph{segundo} orden en la energía: una
+función de prueba mediocre puede dar una energía muy buena. La contrapartida es que la función de onda variacional
+es peor que la energía, y otros valores esperados calculados con ella heredan errores de primer orden.
+
+\subsection{El principio variacional equivale a la ecuación de Schrödinger}
+
+En el método variacional no se resuelve $\hat H\ket\psi=E\ket\psi$, sino la condición estacionaria
+\begin{equation}
+\delta E[\psi]=0 .
+\end{equation}
+Ambas son equivalentes (Zettili, ejemplo 9.4). Escribiendo \eqref{eq:funcional} como
+$\delta\big(\mel{\psi}{\hat H-E}{\psi}\big)=0$ y tratando $\ket{\psi}$ y $\bra{\psi}$ como variaciones independientes
+(función compleja), la variación sobre $\bra{\delta\psi}$ da
+\begin{equation}
+\mel{\delta\psi}{\hat H-E}{\psi}=0\quad\text{para todo }\bra{\delta\psi}\;\Longrightarrow\;\hat H\ket{\psi}=E\ket{\psi},
+\end{equation}
+y la variación sobre $\ket{\delta\psi}$ da la ecuación conjugada, $\bra{\psi}\hat H=E\bra{\psi}$ (porque $\hat H$ es
+hermítico). Todo autoestado es un punto estacionario de $E[\psi]$; el fundamental es además el mínimo absoluto.
+
+\subsection{Receta en cuatro pasos}
+
+\begin{clave}[Procedimiento (Zettili \S9.3)]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Elegir la función de prueba} $\psi_0(\alpha_1,\alpha_2,\dots)$ que respete lo que se sabe del estado
+fundamental: simetría (paridad), ausencia de nodos, suavidad, condiciones de borde, comportamiento en el infinito.
+Lo que no se sabe (ancho, alcance, \dots) se deja como parámetros ajustables $\alpha_i$.
+\item \textbf{Calcular la energía}
+\[
+E_0(\alpha_1,\alpha_2,\dots)=\frac{\mel{\psi_0(\alpha_i)}{\hat H}{\psi_0(\alpha_i)}}{\braket{\psi_0(\alpha_i)}{\psi_0(\alpha_i)}} .
+\]
+\item \textbf{Minimizar:} $\partial E_0/\partial\alpha_i=0$ para cada $i$, lo que fija $\alpha_{i0}$.
+\item \textbf{Sustituir:} $E_0(\alpha_{10},\alpha_{20},\dots)$ es la mejor cota superior de $E_0$ dentro de esa
+familia, y $\psi_0(\alpha_{i0})$ es la función de onda aproximada.
+\end{enumerate}
+\end{clave}
+
+Observaciones prácticas:
+\begin{itemize}[itemsep=1pt]
+\item Si la función de prueba no tiene parámetros, no hay nada que minimizar: $E[\psi]$ ya es la cota.
+\item Más parámetros nunca empeoran la cota (la familia crece), pero el álgebra se complica.
+\item El método no informa el error cometido. Solo dice que el valor exacto está \emph{por debajo}.
+\item Para un potencial homogéneo $V\propto x^{s}$ con un parámetro de escala, el mínimo satisface el teorema del
+virial, $2\langle T\rangle=s\langle V\rangle$. Es una verificación rápida de la minimización.
+\end{itemize}
+
+\subsection{Estados excitados}
+
+El teorema se extiende si se restringe el espacio de prueba. Si $\ket{\psi_1}$ es ortogonal al fundamental exacto,
+\begin{equation}
+\braket{\psi_1}{\phi_0}=0\;\Longrightarrow\;E[\psi_1]\ge E_1 ,
+\end{equation}
+porque en la expansión de $\ket{\psi_1}$ falta el término $n=0$. Para el segundo excitado se exige además
+ortogonalidad a $\ket{\phi_1}$, y así sucesivamente (Z~9.120--9.122); en general las restricciones se imponen con
+multiplicadores de Lagrange.
+
+En la práctica $\ket{\phi_0}$ no se conoce, y lo que se usa es:
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Simetría.} Si $\hat H$ conmuta con la paridad, una función de prueba impar es automáticamente ortogonal
+al fundamental (par), y $E[\psi_{\text{impar}}]$ acota el nivel impar más bajo. Lo mismo vale con el momento
+angular: una función de prueba con $l=1$ acota el nivel más bajo con $l=1$.
+\item \textbf{Ortogonalidad a la función variacional previa.} Si solo se impone $\braket{\psi_1}{\psi_0^{\text{var}}}=0$,
+el resultado es una estimación razonable, pero ya no una cota rigurosa.
+\end{itemize}
+El procedimiento se vuelve cada vez más pesado para niveles altos, por lo que el método se usa sobre todo para el
+estado fundamental.
+
+\subsection{Cuidado con la energía cinética: derivadas discontinuas}
+
+\begin{ojo}[Advertencia (Z~9.123--9.128)]
+Si $\psi'(x)$ es discontinua en algún punto (un «pico», como en $e^{-\alpha|x|}$), el uso directo de
+\[
+\langle T\rangle=-\frac{\hbar^2}{2m}\int_{-\infty}^{\infty}\psi^*(x)\,\frac{\dd^2\psi}{\dd x^2}\,\dd x
+\]
+ignorando el punto singular da resultados erróneos (¡incluso una energía cinética negativa!). La forma segura es
+\[
+\boxed{\;\langle T\rangle=\frac{\hbar^2}{2m}\int_{-\infty}^{\infty}\left|\frac{\dd\psi}{\dd x}\right|^2\dd x\;}
+\qquad\text{y en 3D}\qquad
+\boxed{\;\langle T\rangle=\frac{\hbar^2}{2m}\int\big|\vec\nabla\psi\big|^2\,\dd^3r\;}
+\]
+\end{ojo}
+
+Ambas formas coinciden por integración por partes cuando $\psi$ es un estado ligado:
+\begin{equation}
+\int_{-\infty}^{\infty}\left|\frac{\dd\psi}{\dd x}\right|^2\dd x
+=\Big[\psi^*\psi'\Big]_{-\infty}^{\infty}-\int_{-\infty}^{\infty}\psi^*\psi''\,\dd x
+=-\int_{-\infty}^{\infty}\psi^*\psi''\,\dd x ,
+\end{equation}
+siempre que $\psi''$ incluya la delta de Dirac que aparece en el pico. Por ejemplo, para $\psi=Ae^{-\alpha|x|}$,
+\begin{equation}
+\psi''(x)=\alpha^2\psi(x)-2\alpha\,\psi(x)\,\delta(x),
+\end{equation}
+y es el término con $\delta(x)$ el que se pierde en el cálculo descuidado. En tres dimensiones la identidad se obtiene
+con el teorema de Gauss: el término de superficie $\oint\psi^*\vec\nabla\psi\cdot\dd\vec S$ se anula en el infinito.
+
+\subsection{Ejemplo: oscilador armónico (Zettili, ejemplo 9.5)}
+
+$\hat H=\hat p^2/2m+\tfrac12m\omega^2x^2$, con energías exactas $E_n=(n+\tfrac12)\hbar\omega$.
+
+\begin{ejemplo}[(a) Estado fundamental]
+Función de prueba par, sin nodos y que decae: $\psi_0(x,\alpha)=Ae^{-\alpha x^2}$, con $A=(2\alpha/\pi)^{1/4}$. Usando
+$\int_{-\infty}^\infty e^{-2\alpha x^2}\dd x=\sqrt{\pi/2\alpha}$ y $\int_{-\infty}^\infty x^2e^{-2\alpha x^2}\dd x=\frac{1}{4\alpha}\sqrt{\pi/2\alpha}$:
+\[
+\langle T\rangle=\frac{\hbar^2\alpha}{2m},\qquad \langle V\rangle=\frac{m\omega^2}{8\alpha},\qquad
+E_0(\alpha)=\frac{\hbar^2\alpha}{2m}+\frac{m\omega^2}{8\alpha}.
+\]
+$\partial E_0/\partial\alpha=0\Rightarrow\alpha_0=m\omega/2\hbar$, y entonces
+\[
+E_0(\alpha_0)=\tfrac12\hbar\omega,\qquad \psi_0(x)=\Big(\frac{m\omega}{\pi\hbar}\Big)^{1/4}e^{-m\omega x^2/2\hbar}.
+\]
+El resultado es exacto porque la familia de prueba contiene a la solución exacta.
+\end{ejemplo}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (0,0)--(6.4,0) node[right]{$\alpha$};
+\draw[->] (0,0)--(0,3.6) node[above]{$E_0(\alpha)$};
+\draw[thick,azul,domain=0.33:6,samples=80] plot (\x,{0.5*\x/2+0.5*2/\x});
+\draw[dashed] (2,0) node[below]{$\alpha_0=m\omega/2\hbar$}--(2,1)--(0,1) node[left]{$\hbar\omega/2$};
+\draw[dashed,gray,domain=0.2:6] plot (\x,{0.25*\x}) node[right]{\small$\langle T\rangle$};
+\draw[dashed,gray,domain=0.33:6,samples=60] plot (\x,{1/\x}) node[above right]{\small$\langle V\rangle$};
+\fill[azul] (2,1) circle (2pt);
+\end{tikzpicture}
+
+\small Forma de $E_0(\alpha)=\hbar^2\alpha/2m+m\omega^2/8\alpha$: la cinética crece al estrechar la función; la potencial crece al ensancharla.
+\end{center}
+
+\begin{ejemplo}[(b) Primer estado excitado]
+Debe ser impar (ortogonal al fundamental), con un nodo: $\psi_1(x,\alpha)=Bxe^{-\alpha x^2}$, $B=(32\alpha^3/\pi)^{1/4}$.
+\[
+E_1(\alpha)=\frac{3\hbar^2\alpha}{2m}+\frac{3m\omega^2}{8\alpha}\;\Rightarrow\;\alpha_0=\frac{m\omega}{2\hbar},\qquad
+E_1(\alpha_0)=\tfrac32\hbar\omega .
+\]
+\end{ejemplo}
+
+\begin{ejemplo}[(c) Segundo estado excitado]
+Par, con dos nodos: $\psi_2(x,\alpha,\beta)=C(\beta x^2-1)e^{-\alpha x^2}$. Es ortogonal a $\psi_1$ por paridad. La
+ortogonalidad con $\psi_0$ exige
+\[
+\int_{-\infty}^{\infty}(\beta x^2-1)\,e^{-(\alpha+m\omega/2\hbar)x^2}\dd x=0\;\Longrightarrow\;\beta=\frac{m\omega}{\hbar}+2\alpha ,
+\]
+lo que deja un solo parámetro libre. Minimizando $E_2(\alpha)$ se obtiene $\alpha_0=m\omega/2\hbar$, $\beta_0=2m\omega/\hbar$ y
+\[
+E_2=\tfrac52\hbar\omega,\qquad \psi_2(x)=\Big(\frac{m\omega}{4\pi\hbar}\Big)^{1/4}\Big(\frac{2m\omega}{\hbar}x^2-1\Big)e^{-m\omega x^2/2\hbar},
+\]
+de nuevo exactos. Usar la condición de ortogonalidad para eliminar un parámetro \emph{antes} de minimizar ahorra
+mucho trabajo.
+\end{ejemplo}
+
+\subsection{Ejemplo: átomo de hidrógeno (Zettili, ejemplo 9.6; Sakurai \S5.4)}
+
+\begin{ejemplo}[Estado fundamental del hidrógeno]
+Función de prueba esférica, sin nodos: $\psi(r)=e^{-r/\alpha}$. Con $\int_0^\infty r^ne^{-br}\dd r=n!/b^{n+1}$:
+\[
+\braket{\psi}{\psi}=4\pi\!\int_0^\infty\! r^2e^{-2r/\alpha}\dd r=\pi\alpha^3,\qquad
+\Big\langle\psi\Big|\frac{e^2}{r}\Big|\psi\Big\rangle=4\pi e^2\!\int_0^\infty\! re^{-2r/\alpha}\dd r=\pi e^2\alpha^2 .
+\]
+Para la cinética se usa la forma con gradiente; $\dd\psi/\dd r=-e^{-r/\alpha}/\alpha$:
+\[
+\frac{\hbar^2}{2m}\int|\vec\nabla\psi|^2\dd^3r=\frac{\hbar^2}{2m}\frac{4\pi}{\alpha^2}\int_0^\infty r^2e^{-2r/\alpha}\dd r=\frac{\hbar^2}{2m}\pi\alpha .
+\]
+Por lo tanto
+\[
+E(\alpha)=\frac{\hbar^2}{2m\alpha^2}-\frac{e^2}{\alpha},\qquad
+\frac{\dd E}{\dd\alpha}=0\Rightarrow\alpha_0=\frac{\hbar^2}{me^2}=a_0,\qquad E(\alpha_0)=-\frac{me^4}{2\hbar^2}=-13.6\ \text{eV}.
+\]
+Es el valor exacto: el parámetro óptimo es el radio de Bohr.
+\end{ejemplo}
+
+Con una gaussiana $e^{-\alpha r^2}$ se obtiene en cambio $E=-\frac{8}{3\pi}\frac{e^2}{2a_0}=-11.5$ eV (15\,\% de error): la
+gaussiana no reproduce el pico en $r=0$ ni la cola exponencial.
+
+\subsection{Ejemplo: pozo infinito (Sakurai \S5.4)}
+
+\begin{ejemplo}[Partícula en una caja $|x|<a$]
+Exacto: $\braket{x}{0}=\frac{1}{\sqrt a}\cos\frac{\pi x}{2a}$, $E_0=\frac{\hbar^2\pi^2}{8ma^2}$.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Sin parámetros.} La parábola $\psi=a^2-x^2$ se anula en las paredes, es par y no tiene nodos:
+\[
+E[\psi]=\frac{-\frac{\hbar^2}{2m}\int_{-a}^{a}(a^2-x^2)\frac{\dd^2}{\dd x^2}(a^2-x^2)\,\dd x}{\int_{-a}^{a}(a^2-x^2)^2\dd x}
+=\frac{10}{\pi^2}\,E_0\simeq1.0132\,E_0 .
+\]
+Error de solo 1.3\,\% con una función sin parámetros.
+\item \textbf{Con un parámetro.} $\psi=|a|^\lambda-|x|^\lambda$ da
+\[
+E(\lambda)=\frac{(\lambda+1)(2\lambda+1)}{2\lambda-1}\,\frac{\hbar^2}{4ma^2},\quad
+\lambda_0=\frac{1+\sqrt6}{2}\simeq1.72,\quad E_{\min}=\frac{5+2\sqrt6}{\pi^2}E_0\simeq1.00298\,E_0 .
+\]
+Un solo parámetro reduce el error a 0.3\,\%.
+\end{itemize}
+\end{ejemplo}
+
+\subsection{Integrales que aparecen siempre}
+
+\begin{clave}[Formulario de integrales]
+\[
+\int_0^\infty x^n e^{-bx}\,\dd x=\frac{n!}{b^{n+1}},\quad
+\int_{-\infty}^{\infty}e^{-bx^2}\dd x=\sqrt{\frac{\pi}{b}},\quad
+\int_{-\infty}^{\infty}x^{2n}e^{-bx^2}\dd x=\frac{1\cdot3\cdot5\cdots(2n-1)}{(2b)^n}\sqrt{\frac{\pi}{b}},
+\]
+\[
+\int_0^\infty x^{2n+1}e^{-bx^2}\dd x=\frac{n!}{2b^{n+1}},\qquad
+\int_0^\infty x^{s-1}e^{-bx^{p}}\dd x=\frac{\Gamma(s/p)}{p\,b^{s/p}},\qquad
+\int_0^1\sqrt{\frac1x-1}\;\dd x=\frac\pi2,
+\]
+\[
+\int_0^a\sqrt{a^2-x^2}\,\dd x=\frac{\pi a^2}{4},\qquad
+\int_0^{a}\sqrt{a-x}\,\dd x=\frac23a^{3/2},\qquad
+\int_0^1 (1-u^2)^n\dd u=\frac{2^{2n}(n!)^2}{(2n+1)!}.
+\]
+\end{clave}
+
+%======================================================================
+\section{Método WKB (Wentzel--Kramers--Brillouin)}
+
+\subsection{Idea y formalismo general}
+
+El método WKB trata potenciales que varían \emph{lentamente}: casi constantes en distancias del orden de la longitud
+de onda de de Broglie. Es una aproximación \emph{semiclásica}, porque en el límite clásico $\lambda\to0$ la condición
+se cumple siempre.
+
+La ecuación de Schrödinger estacionaria se escribe
+\begin{equation}
+\nabla^2\psi(\vec r)+\frac{1}{\hbar^2}\,p^2(\vec r)\,\psi(\vec r)=0,\qquad p(\vec r)=\sqrt{2m\big(E-V(\vec r)\big)},
+\end{equation}
+donde $p$ es el momento clásico local. Si $V$ fuera constante la solución sería $Ae^{\pm i\vec p\cdot\vec r/\hbar}$. Para $V$
+lentamente variable se propone
+\begin{equation}
+\psi(\vec r)=A(\vec r)\,e^{iS(\vec r)/\hbar},\qquad A,\ S\ \text{reales}.
+\end{equation}
+Sustituyendo y separando partes real e imaginaria (Z~9.164--9.166):
+\begin{align}
+(\vec\nabla S)^2&=p^2(\vec r)=2m\big(E-V(\vec r)\big)
+&&\text{(se desprecia }\hbar^2\nabla^2A/A\text{)},\label{eq:HJ}\\
+2(\vec\nabla A)\cdot(\vec\nabla S)+A\nabla^2S&=0. \label{eq:cont}
+\end{align}
+La ecuación \eqref{eq:HJ} es la ecuación de Hamilton--Jacobi de la mecánica clásica ($S$ es la función principal de
+Hamilton), y \eqref{eq:cont} es la ecuación de continuidad para $\rho=A^2$ con velocidad $\vec\nabla S/m$
+(Sakurai \S2.4--2.5).
+
+\paragraph{Una dimensión.} Las ecuaciones se reducen a
+\begin{equation}
+\frac{\dd S}{\dd x}=\pm p(x)\;\Rightarrow\;S(x)=\pm\int^x p(x')\,\dd x',\qquad
+\frac{\dd}{\dd x}\big[2\ln A+\ln p\big]=0\;\Rightarrow\;A(x)=\frac{C}{\sqrt{|p(x)|}} .
+\end{equation}
+
+\begin{clave}[Funciones de onda WKB (Z~9.172--9.174)]
+\textbf{Región clásicamente permitida} ($E>V$, $p$ real):
+\[
+\psi(x)=\frac{C_+}{\sqrt{p(x)}}\exp\!\Big[\frac{i}{\hbar}\int^x p(x')\dd x'\Big]
++\frac{C_-}{\sqrt{p(x)}}\exp\!\Big[-\frac{i}{\hbar}\int^x p(x')\dd x'\Big].
+\]
+\textbf{Región clásicamente prohibida} ($E<V$, $p=i|p|$ imaginario):
+\[
+\psi(x)=\frac{C'_-}{\sqrt{|p(x)|}}\exp\!\Big[-\frac{1}{\hbar}\int^x |p(x')|\dd x'\Big]
++\frac{C'_+}{\sqrt{|p(x)|}}\exp\!\Big[\frac{1}{\hbar}\int^x |p(x')|\dd x'\Big],
+\qquad |p|=\sqrt{2m(V-E)} .
+\]
+\end{clave}
+
+\paragraph{Interpretación.} $|\psi|^2\propto1/p(x)$: la probabilidad de encontrar la partícula en $\dd x$ es
+proporcional al tiempo que pasa allí, $\dd t=\dd x/v$, como para una partícula clásica.
+
+\paragraph{Versión como expansión en $\hbar$ (Sakurai).} Escribiendo $\psi=\exp[iW(x)/\hbar]$ y expandiendo
+$W=W_0+\frac{\hbar}{i}W_1+\dots$, la ecuación de Schrödinger da, orden a orden,
+$W_0'^{\,2}=p^2$ y $W_1'=-W_0''/2W_0'$, es decir $W_0=\pm\int p\,\dd x$, $W_1=-\tfrac12\ln p$: se recupera el mismo
+resultado, y queda claro que WKB es el primer término no trivial de una expansión semiclásica.
+
+\subsection{Condición de validez}
+
+Los términos despreciados son pequeños si $|\hbar\nabla^2S|\ll(\vec\nabla S)^2$. En una dimensión, con $S'=\pm p$:
+\begin{clave}[Validez de WKB (Z~9.175--9.180)]
+\[
+\hbar\left|\frac{S''}{S'^{\,2}}\right|\ll1
+\quad\Longleftrightarrow\quad
+\left|\frac{\dd\lambdabar}{\dd x}\right|=\left|\frac{\dd}{\dd x}\Big(\frac{\hbar}{p(x)}\Big)\right|\ll1,
+\qquad \lambdabar(x)=\frac{\lambda(x)}{2\pi}=\frac{\hbar}{\sqrt{2m(E-V(x))}} .
+\]
+Equivalentemente (Sakurai): $\displaystyle\frac{m\hbar\,|\dd V/\dd x|}{|p|^3}\ll1$, o
+$\lambda\ll\dfrac{2\,(E-V)}{|\dd V/\dd x|}$.
+\end{clave}
+
+La longitud de onda debe cambiar poco en una distancia del orden de sí misma. La condición \emph{falla en los puntos
+de retorno clásicos} $x_i$, donde $E=V(x_i)$ y $p(x_i)=0$: allí $\lambda\to\infty$ y la amplitud $1/\sqrt p$ diverge.
+WKB vale en las regiones permitida y prohibida, pero no en los puntos de retorno, y se necesita una prescripción
+para \emph{conectar} las soluciones de ambos lados.
+
+\subsection{Puntos de retorno y fórmulas de conexión}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (-0.2,0)--(7.2,0) node[right]{$x$};
+\draw[->] (0,-0.2)--(0,3.5) node[above]{$V(x)$};
+\draw[very thick,azul,domain=1:6,samples=60] plot (\x,{0.45+0.42*(\x-3.5)^2});
+\draw[dashed] (0,1.5) node[left]{$E$}--(6.6,1.5);
+\draw[dashed] (1.92,0) node[below]{$x_1$}--(1.92,1.5);
+\draw[dashed] (5.08,0) node[below]{$x_2$}--(5.08,1.5);
+\node at (1.1,0.35){(1)}; \node at (3.5,0.2){(2)}; \node at (5.9,0.35){(3)};
+\node[font=\small] at (3.5,2.6){oscilatoria};
+\node[font=\small,rojo] at (0.95,2.0){decae};
+\node[font=\small,rojo] at (6.2,2.0){decae};
+\end{tikzpicture}
+
+\small Pozo sin paredes rígidas: regiones (1) y (3) prohibidas, región (2) permitida; $x_1$, $x_2$ son los puntos de retorno.
+\end{center}
+
+En un pozo como el de la figura, las soluciones WKB físicamente aceptables son
+\begin{align}
+\psi_1(x)&=\frac{C_1}{\sqrt{|p|}}\exp\!\Big[-\frac1\hbar\int_x^{x_1}|p|\,\dd x'\Big], & x&<x_1,\\
+\psi_2(x)&=\frac{C_2}{\sqrt{p}}\sin\!\Big(\frac1\hbar\int_x^{x_2}p\,\dd x'+\alpha\Big), & x_1&<x<x_2,\\
+\psi_3(x)&=\frac{C_3}{\sqrt{|p|}}\exp\!\Big[-\frac1\hbar\int_{x_2}^{x}|p|\,\dd x'\Big], & x&>x_2 ,
+\end{align}
+y hay que determinar la fase $\alpha$ y la relación entre constantes.
+
+\paragraph{Solución exacta cerca de un punto de retorno.} Cerca de $x_2$ se linealiza el potencial,
+\begin{equation}
+V(x)\simeq E+(x-x_2)F_0,\qquad F_0=\frac{\dd V}{\dd x}\Big|_{x_2}>0 ,
+\end{equation}
+y con el cambio de variable $y=(2mF_0/\hbar^2)^{1/3}(x-x_2)$ la ecuación de Schrödinger se convierte en la
+\textbf{ecuación de Airy}
+\begin{equation}
+\frac{\dd^2\psi}{\dd y^2}-y\,\psi=0,\qquad \psi(y)=A'\,\Ai(y),\qquad \Ai(y)=\frac1\pi\int_0^\infty\cos\Big(\frac{z^3}{3}+yz\Big)\dd z .
+\end{equation}
+La otra solución, $\mathrm{Bi}(y)$, crece exponencialmente para $y>0$ y se descarta. El comportamiento asintótico es
+\begin{equation}
+\Ai(y)\simeq
+\begin{cases}
+\dfrac{1}{\sqrt\pi\,|y|^{1/4}}\sin\!\Big[\dfrac23(-y)^{3/2}+\dfrac\pi4\Big], & y\ll0\quad\text{(lado permitido)},\\[10pt]
+\dfrac{1}{2\sqrt\pi\,y^{1/4}}\exp\!\Big[-\dfrac23y^{3/2}\Big], & y\gg0\quad\text{(lado prohibido)}.
+\end{cases}
+\end{equation}
+Cerca de $x_2$ se tiene $p^2=-(2m\hbar F_0)^{2/3}y$, de modo que
+$\frac1\hbar\int_x^{x_2}p\,\dd x'=\frac23(-y)^{3/2}$ y análogamente en el lado prohibido. Las formas asintóticas de
+Airy son, entonces, exactamente de la forma WKB, y comparando se leen la fase y las amplitudes.
+
+\begin{clave}[Fórmulas de conexión (Z~9.197--9.204; Sakurai 2.5.x)]
+\textbf{Punto de retorno derecho} $x_2$ (prohibido a la derecha):
+\[
+\frac{A}{2\sqrt{|p(x)|}}\exp\!\Big[-\frac1\hbar\int_{x_2}^{x}|p|\,\dd x'\Big]\ (x\gg x_2)
+\quad\longleftrightarrow\quad
+\frac{A}{\sqrt{p(x)}}\sin\!\Big(\frac1\hbar\int_x^{x_2}p\,\dd x'+\frac\pi4\Big)\ (x\ll x_2).
+\]
+\textbf{Punto de retorno izquierdo} $x_1$ (prohibido a la izquierda):
+\[
+\frac{A}{2\sqrt{|p(x)|}}\exp\!\Big[-\frac1\hbar\int_{x}^{x_1}|p|\,\dd x'\Big]\ (x\ll x_1)
+\quad\longleftrightarrow\quad
+\frac{A}{\sqrt{p(x)}}\sin\!\Big(\frac1\hbar\int_{x_1}^{x}p\,\dd x'+\frac\pi4\Big)\ (x\gg x_1).
+\]
+Regla mnemotécnica: la exponencial decreciente de amplitud $\tfrac12$ se conecta con un seno de amplitud 1 cuya fase,
+medida desde el punto de retorno, lleva un desfase $\pi/4$. Como $\sin(\theta+\frac\pi4)=\cos(\theta-\frac\pi4)$, es
+la misma fórmula que Sakurai escribe con $2\cos(\theta-\pi/4)$.
+\end{clave}
+
+\begin{ojo}[Fase según el tipo de punto de retorno (Zettili, observación de \S9.4.3)]
+La fase $\alpha$ de la solución oscilatoria $\frac{A}{\sqrt p}\sin\big(\frac1\hbar\int p\,\dd x'+\alpha\big)$, medida desde
+el punto de retorno, vale
+\begin{itemize}[itemsep=0pt]
+\item $\alpha=\pi/4$ si el punto de retorno es «blando» (potencial suave),
+\item $\alpha=0$ si el punto de retorno es una \textbf{pared rígida} (allí $\psi=0$ exactamente).
+\end{itemize}
+\end{ojo}
+
+\subsection{Reglas de cuantización para estados ligados}
+
+En la región (2) hay dos expresiones para la misma función: una con fase medida desde $x_1$ y otra desde $x_2$,
+\begin{equation}
+\frac{D}{\sqrt p}\sin\!\Big(\frac1\hbar\int_{x_1}^{x}p\,\dd x'+\alpha_1\Big)
+=\frac{C_2}{\sqrt p}\sin\!\Big(\frac1\hbar\int_{x}^{x_2}p\,\dd x'+\alpha_2\Big).
+\end{equation}
+Una igualdad del tipo $D\sin\theta_1=C_2\sin\theta_2$ para todo $x$, con $\theta_1+\theta_2$ independiente de $x$, exige
+$\theta_1+\theta_2=(n+1)\pi$ y $D=(-1)^nC_2$. Por lo tanto
+\begin{equation}
+\frac1\hbar\int_{x_1}^{x_2}p(x)\,\dd x+\alpha_1+\alpha_2=(n+1)\pi,\qquad n=0,1,2,\dots
+\end{equation}
+Poniendo $\alpha_i=\pi/4$ o $0$ según el tipo de cada punto de retorno se obtienen las tres reglas:
+
+\begin{clave}[Reglas de cuantización WKB (Z~9.210, 9.224, 9.229)]
+\begin{center}
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{lll}
+\toprule
+Tipo de pozo & Regla & $n$\\
+\midrule
+Sin paredes rígidas & $\displaystyle\int_{x_1}^{x_2}p(x)\,\dd x=\Big(n+\frac12\Big)\pi\hbar$ & $0,1,2,\dots$\\
+Una pared rígida & $\displaystyle\int_{x_1}^{x_2}p(x)\,\dd x=\Big(n+\frac34\Big)\pi\hbar$ & $0,1,2,\dots$\\
+Dos paredes rígidas & $\displaystyle\int_{x_1}^{x_2}p(x)\,\dd x=(n+1)\,\pi\hbar$ & $0,1,2,\dots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+con $p(x)=\sqrt{2m\big(E_n-V(x)\big)}$. La última suele escribirse $\int p\,\dd x=n\pi\hbar$ con $n=1,2,3,\dots$
+\end{clave}
+
+\paragraph{Bohr--Sommerfeld.} Como $\int_{x_1}^{x_2}p\,\dd x=\frac12\oint p\,\dd x$, la primera regla es
+\begin{equation}
+\oint p(x,E_n)\,\dd x=2\int_{x_1}^{x_2}\sqrt{2m\big(E_n-V(x)\big)}\,\dd x=\Big(n+\frac12\Big)h ,
+\end{equation}
+la regla de Bohr--Sommerfeld mejorada: la regla original de Wilson--Sommerfeld, $\oint p\,\dd x=nh$, no contiene el
+término de punto cero $h/2$. Interpretación: $\oint p\,\dd x$ es el área encerrada por la órbita en el espacio de fases
+$(x,p)$; entre dos estados ligados consecutivos el área aumenta en $h$, así que cada estado ocupa un área $h$. El
+entero $n$ es el número de nodos de $\psi_n$.
+
+Las tres reglas difieren solo en la constante ($\frac12$, $\frac34$, $1$) sumada a $n$; para $n\gg1$ coinciden, que es
+precisamente donde la aproximación semiclásica es más precisa.
+
+\paragraph{Función de onda del $n$-ésimo estado ligado (Z~9.211--9.212).} Sin paredes rígidas,
+\begin{equation}
+\psi_n^{\text{WKB}}(x)=
+\begin{cases}
+\dfrac{(-1)^nC_3}{\sqrt{|p|}}\exp\!\Big[-\dfrac1\hbar\displaystyle\int_x^{x_1}|p|\,\dd x'\Big], & x<x_1,\\[10pt]
+\dfrac{2C_3}{\sqrt{p}}\sin\!\Big(\dfrac1\hbar\displaystyle\int_x^{x_2}p\,\dd x'+\dfrac\pi4\Big), & x_1<x<x_2,\\[10pt]
+\dfrac{C_3}{\sqrt{|p|}}\exp\!\Big[-\dfrac1\hbar\displaystyle\int_{x_2}^{x}|p|\,\dd x'\Big], & x>x_2,
+\end{cases}
+\end{equation}
+con $C_3$ fijada por normalización.
+
+\paragraph{Potenciales centrales (Z~9.213--9.214).} Para el movimiento radial se usa el potencial efectivo
+$V_{\text{ef}}(r)=V(r)+\hbar^2l(l+1)/2mr^2$:
+\begin{equation}
+\int_{r_1}^{r_2}\dd r\,\sqrt{2m\Big(E-V(r)-\frac{\hbar^2}{2m}\frac{l(l+1)}{r^2}\Big)}=\Big(n+\frac12\Big)\pi\hbar ,
+\qquad E=V_{\text{ef}}(r_1)=V_{\text{ef}}(r_2).
+\end{equation}
+Para estados $s$ ($l=0$) la función radial reducida $u(r)=rR(r)$ debe anularse en $r=0$: el origen actúa como una
+pared rígida.
+
+\subsection{Ejemplos de cuantización}
+
+\begin{ejemplo}[Oscilador armónico (Zettili, ejemplo 9.7): sin paredes]
+$p(x)=\sqrt{2mE-m^2\omega^2x^2}$, puntos de retorno $\pm a$ con $a=\sqrt{2E/m\omega^2}$:
+\[
+\oint p\,\dd x=4m\omega\int_0^a\sqrt{a^2-x^2}\,\dd x=4m\omega\,\frac{\pi a^2}{4}=\frac{2\pi E}{\omega}
+=\Big(n+\frac12\Big)h\;\Longrightarrow\;E_n^{\text{WKB}}=\Big(n+\frac12\Big)\hbar\omega .
+\]
+Coincide con el resultado exacto para todo $n$.
+\end{ejemplo}
+
+\begin{ejemplo}[Pozo infinito $0<x<L$ (Zettili, ejemplo 9.8): dos paredes]
+$p=\sqrt{2mE}$ es constante:
+$\int_0^Lp\,\dd x=L\sqrt{2mE}=n\pi\hbar\;\Rightarrow\;E_n^{\text{WKB}}=\dfrac{\pi^2\hbar^2n^2}{2mL^2}$, exacto.
+\end{ejemplo}
+
+\begin{ejemplo}[Potencial de Coulomb, estados $s$ (Zettili, ejemplo 9.9)]
+Electrón ligado a un núcleo $Ze$: $V=-Ze^2/r$, $E<0$. El movimiento radial ocurre en $0\le r\le a$ con
+$a=-Ze^2/E$, tratado como pozo con dos paredes rígidas:
+\[
+\int_0^a\sqrt{2m\Big(E+\frac{Ze^2}{r}\Big)}\,\dd r=\sqrt{-2mE}\,a\int_0^1\sqrt{\frac1x-1}\,\dd x
+=\frac\pi2a\sqrt{-2mE}=\pi Ze^2\sqrt{-\frac{m}{2E}}=n\pi\hbar ,
+\]
+\[
+\Longrightarrow\quad E_n=-\frac{mZ^2e^4}{2\hbar^2}\frac1{n^2}=-\frac{Z^2e^2}{2a_0}\frac{1}{n^2},
+\]
+la fórmula de Bohr exacta.
+\end{ejemplo}
+
+\begin{ejemplo}[Pelota que rebota (Sakurai \S2.5; Zettili, problema 9.9): una pared]
+$V=mgx$ para $x>0$, pared rígida en $x=0$; punto de retorno $x_2=E/mg$:
+\[
+\int_0^{E/mg}\sqrt{2m(E-mgx)}\,\dd x=\frac{2\sqrt{2m}}{3mg}E^{3/2}=\Big(n+\frac34\Big)\pi\hbar ,
+\]
+\[
+E_n^{\text{WKB}}=\Big[\frac{3\pi}{2}\Big(n+\frac34\Big)\Big]^{2/3}\Big(\frac{mg^2\hbar^2}{2}\Big)^{1/3} .
+\]
+Sakurai llega a lo mismo por reflexión: extiende el problema a $V=mg|x|$ y se queda con las soluciones impares,
+$\oint p\,\dd x=(n_{\text{impar}}+\frac12)h$. La solución exacta es $\psi\propto\Ai\big[(2m^2g/\hbar^2)^{1/3}(x-E/mg)\big]$ con
+$\psi(0)=0$, o sea $E_n=\lambda_n(mg^2\hbar^2/2)^{1/3}$ donde $-\lambda_n$ son los ceros de $\Ai$:
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & 0 & 1 & 2 & 3\\
+\midrule
+WKB & 2.320 & 4.082 & 5.517 & 6.784\\
+Exacto & 2.338 & 4.088 & 5.521 & 6.787\\
+\bottomrule
+\end{tabular}
+\end{center}
+El error es 0.8\,\% ya en el fundamental y disminuye al crecer $n$. Estos niveles se han observado con neutrones
+ultrafríos que rebotan sobre un espejo.
+\end{ejemplo}
+
+\subsection{Efecto túnel a través de una barrera}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (-0.2,0)--(7.2,0) node[right]{$x$};
+\draw[->] (0,-0.2)--(0,3.3) node[above]{$V(x)$};
+\draw[very thick,azul] (0,0)--(1.2,0);
+\draw[very thick,azul,domain=1.2:5.8,samples=60] plot (\x,{2.8*exp(-0.35*(\x-3.5)^2)-0.44});
+\draw[very thick,azul] (5.8,0)--(6.8,0);
+\draw[dashed] (0,1.2) node[left]{$E$}--(6.8,1.2);
+\draw[dashed] (2.26,0) node[below]{$x_1$}--(2.26,1.2);
+\draw[dashed] (4.74,0) node[below]{$x_2$}--(4.74,1.2);
+\node at (1.0,0.5){(1)}; \node at (3.5,0.5){(2)}; \node at (6.0,0.5){(3)};
+\draw[->,rojo,thick] (0.3,1.5)--(1.5,1.5) node[midway,above,font=\small]{incidente};
+\draw[->,rojo,thick] (5.2,1.5)--(6.4,1.5) node[midway,above,font=\small]{transmitida};
+\end{tikzpicture}
+
+\small Barrera de potencial: regiones (1) y (3) permitidas; región (2), $x_1<x<x_2$, prohibida.
+\end{center}
+
+Una partícula de energía $E<V_{\max}$ incide desde la izquierda. En (1) y (3),
+\begin{equation}
+\psi_1=Ae^{ip_0x/\hbar}+Be^{-ip_0x/\hbar},\qquad \psi_3=Fe^{ip_0x/\hbar},
+\end{equation}
+y dentro de la barrera vale la forma WKB prohibida. Si la barrera es ancha, la exponencial creciente es despreciable y
+\begin{equation}
+\psi_2(x)\simeq\frac{C}{\sqrt{|p(x)|}}\exp\!\Big[-\frac1\hbar\int_{x_1}^{x}|p(x')|\,\dd x'\Big].
+\end{equation}
+Empalmando $\psi$ y $\psi'$ en $x_1$ y $x_2$ (Z~9.241--9.246), el cociente $|F|^2/|A|^2$ queda como un prefactor de
+orden uno multiplicado por la exponencial de la integral sobre toda la barrera:
+
+\begin{clave}[Coeficiente de transmisión WKB (Z~9.247)]
+\[
+T\simeq e^{-2\gamma},\qquad \gamma=\frac1\hbar\int_{x_1}^{x_2}\sqrt{2m\big(V(x)-E\big)}\;\dd x ,
+\]
+con $x_1$, $x_2$ los puntos de retorno, $V(x_{1,2})=E$. Válido para barreras anchas o altas ($\gamma\gg1$, $T\ll1$).
+\end{clave}
+
+\begin{ejemplo}[Emisión fría de electrones (Zettili, ejemplo 9.10)]
+$V(x)=0$ para $x<0$ y $V(x)=V_0-\lambda x$ para $x>0$. Aquí $x_1=0$ y $x_2=(V_0-E)/\lambda$:
+\[
+\gamma=\frac{\sqrt{2m}}{\hbar}\int_0^{(V_0-E)/\lambda}\sqrt{V_0-E-\lambda x}\;\dd x=\frac{2\sqrt{2m}}{3\hbar\lambda}(V_0-E)^{3/2},
+\qquad
+T\simeq\exp\!\Big[-\frac{4\sqrt{2m}}{3\hbar\lambda}(V_0-E)^{3/2}\Big].
+\]
+Es el modelo de un metal en un campo eléctrico externo $\mathcal E$ ($\lambda=e\mathcal E$): el campo convierte el
+escalón $V_0$ en una barrera triangular de ancho finito por la que los electrones escapan (fórmula de
+Fowler--Nordheim).
+\end{ejemplo}
+
+\begin{ejemplo}[Barrera de Coulomb (Zettili, problema 9.15)]
+Un protón de energía $E$ se acerca a un núcleo de carga $Ze$: $V=Ze^2/r$, punto de retorno $a=Ze^2/E$.
+\[
+\gamma=\frac1\hbar\int_0^a\sqrt{2m\Big(\frac{Ze^2}{r}-E\Big)}\,\dd r=\frac{Ze^2}{\hbar}\sqrt{\frac{2m}{E}}\int_0^1\sqrt{\frac1x-1}\,\dd x
+=\frac{\pi Ze^2}{\hbar}\sqrt{\frac{m}{2E}},
+\]
+\[
+T\simeq\exp\!\Big[-\frac{\pi Ze^2}{\hbar}\sqrt{\frac{2m}{E}}\Big].
+\]
+Es el factor de Gamow, que controla el decaimiento $\alpha$ y las reacciones de fusión.
+\end{ejemplo}
+
+%======================================================================
+\section{Resumen y formulario}
+
+\begin{clave}[Método variacional]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $E[\psi]=\dfrac{\mel{\psi}{\hat H}{\psi}}{\braket{\psi}{\psi}}\ge E_0$; error en $E$ de segundo orden en el error de $\psi$.
+\item Pasos: elegir $\psi(\alpha_i)$ $\to$ calcular $E(\alpha_i)$ $\to$ $\partial E/\partial\alpha_i=0$ $\to$ sustituir.
+\item Excitados: imponer ortogonalidad a los estados inferiores (lo más limpio: por simetría).
+\item Cinética: $\langle T\rangle=\dfrac{\hbar^2}{2m}\displaystyle\int|\psi'|^2\dd x$ (obligatorio si $\psi'$ es discontinua).
+\item Resultados de referencia: OA con gaussiana $\to\frac12\hbar\omega$ (exacto); OA con $e^{-\alpha|x|}$ o $1/(x^2+\alpha)$ $\to\hbar\omega/\sqrt2$;
+H con $e^{-r/\alpha}$ $\to-13.6$ eV (exacto); caja con $x(L-x)$ $\to\frac{10}{\pi^2}E_1$; He con carga efectiva
+$Z-\frac5{16}$ $\to-77.5$ eV.
+\end{itemize}
+\end{clave}
+
+\begin{clave}[Método WKB]
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $\psi\simeq\dfrac{C}{\sqrt{p}}e^{\pm\frac{i}{\hbar}\int p\,\dd x}$ (permitida);\quad
+$\psi\simeq\dfrac{C}{\sqrt{|p|}}e^{\pm\frac{1}{\hbar}\int|p|\,\dd x}$ (prohibida);\quad $p=\sqrt{2m(E-V)}$.
+\item Validez: $|\dd\lambdabar/\dd x|\ll1$; falla en los puntos de retorno ($p=0$) $\to$ Airy y fórmulas de conexión.
+\item Fase en el punto de retorno: $\pi/4$ (blando), $0$ (pared rígida).
+\item Cuantización: $\displaystyle\int_{x_1}^{x_2}p\,\dd x=\big(n+\tfrac12\big)\pi\hbar$, $\big(n+\tfrac34\big)\pi\hbar$, $(n+1)\pi\hbar$
+para 0, 1, 2 paredes rígidas.
+\item Túnel: $T\simeq e^{-2\gamma}$, $\gamma=\dfrac1\hbar\displaystyle\int_{x_1}^{x_2}\sqrt{2m(V-E)}\,\dd x$.
+\item Resultados de referencia: OA $\to(n+\frac12)\hbar\omega$ (exacto); caja $\to$ exacto; Coulomb ($s$) $\to$ Bohr;
+rebote gravitacional $\to\big[\frac{3\pi}{2}(n+\frac34)\big]^{2/3}(mg^2\hbar^2/2)^{1/3}$; medio oscilador $\to(2n+\frac32)\hbar\omega$.
+\end{itemize}
+\end{clave}
+
+\end{document}
