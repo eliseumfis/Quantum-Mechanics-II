@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newtcolorbox{clave}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{resultado}{enhanced,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=1pt,bottom=1pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\lambdabar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}}
+\newcommand{\sol}{\par\smallskip\noindent\textbf{Solución.}\ }
+\newcommand{\idea}[1]{\par\smallskip\noindent{\color{gris}\textit{Idea clave:} #1}\par}
+\newcommand{\ej}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Repaso: variacional y WKB}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Repaso: método variacional y método WKB}\\[4pt]
+\large Síntesis, procedimientos y ejercicios fundamentales resueltos}
+\author{Mecánica Cuántica II}
+\date{}
+
+\AtBeginDocument{\spanishplainpercent}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Cómo usar este documento.} La Parte I resume todo lo necesario en pocas páginas, con el procedimiento
+paso a paso de cada método. La Parte II tiene 18 ejercicios elegidos porque cubren los patrones que se repiten
+(Zettili cap.~9, Sakurai y la prueba 2025 del curso, marcada \textbf{[Prueba]}). Intenta cada uno antes de leer la solución.
+Al final hay una lista de control y los resultados que conviene saber de memoria.
+
+\tableofcontents
+
+%======================================================================
+\newpage
+\part*{Parte I: Síntesis}
+\addcontentsline{toc}{part}{Parte I: Síntesis}
+
+\section{Método variacional}
+
+\begin{clave}[Teorema variacional]
+Para cualquier función de prueba $\psi$ (que cumpla las condiciones de borde del problema),
+\[
+E[\psi]=\frac{\mel{\psi}{\hat H}{\psi}}{\braket{\psi}{\psi}}\;\ge\;E_0 ,
+\]
+con igualdad solo si $\psi$ es el estado fundamental exacto. \textbf{Demostración} (se pregunta): con
+$\psi=\sum_nc_n\phi_n$, $E[\psi]=\frac{\sum|c_n|^2E_n}{\sum|c_n|^2}\ge\frac{E_0\sum|c_n|^2}{\sum|c_n|^2}=E_0$.
+\end{clave}
+
+\paragraph{Por qué funciona bien.} Si $\psi=\phi_0+\varepsilon\chi$ (error de orden $\varepsilon$), entonces
+$E[\psi]-E_0=\mathcal O(\varepsilon^2)$: la energía es mucho más precisa que la función de onda.
+
+\begin{clave}[Procedimiento (escríbelo así en la prueba)]
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Elegir y justificar} $\psi(\alpha)$: misma simetría que el fundamental (par / esférica), sin nodos, condiciones de
+borde (se anula en paredes rígidas), decae en el infinito, finita y continua. Lo que no se sabe (ancho) es el parámetro $\alpha$.
+\item \textbf{Normalizar} o dividir por $\braket{\psi}{\psi}$.
+\item \textbf{Calcular} $\langle T\rangle$ y $\langle V\rangle$ $\Rightarrow$ $E(\alpha)$.
+\item \textbf{Minimizar:} $\dd E/\dd\alpha=0\Rightarrow\alpha_0$.
+\item \textbf{Evaluar} $E(\alpha_0)$ y \textbf{comparar} con el exacto: debe quedar por encima.
+\end{enumerate}
+\end{clave}
+
+\begin{ojo}[La energía cinética]
+Siempre es seguro
+\[
+\langle T\rangle=\frac{\hbar^2}{2m}\frac{\int|\psi'(x)|^2\dd x}{\int|\psi|^2\dd x}\quad(1D),\qquad
+\langle T\rangle=\frac{\hbar^2}{2m}\frac{\int_0^\infty|\psi'(r)|^2r^2\dd r}{\int_0^\infty|\psi|^2r^2\dd r}\quad(3D,\ l=0).
+\]
+Si $\psi'$ es discontinua (pico en $e^{-\alpha|x|}$, funciones definidas a trozos), $-\frac{\hbar^2}{2m}\int\psi\psi''$ calculado
+ingenuamente \emph{falla}: falta un término con $\delta(x)$. En 3D no olvides el $r^2$ (los $4\pi$ se cancelan).
+\end{ojo}
+
+\paragraph{Estados excitados.} $E[\psi_1]\ge E_1$ si $\braket{\psi_1}{\phi_0}=0$. Lo más limpio es usar simetría: una $\psi$ impar
+es ortogonal a cualquier fundamental par (oscilador: $xe^{-\alpha x^2}\to\frac32\hbar\omega$; caja: $x(x-\frac L2)(x-L)$). El método
+se degrada al subir de nivel.
+
+\paragraph{Comprobación con el virial.} Si $V\propto|x|^s$ (o $r^s$) y $\alpha$ es un parámetro de escala, en el mínimo
+\[
+2\langle T\rangle=s\langle V\rangle\quad\Rightarrow\quad E=\Big(1+\frac2s\Big)\langle T\rangle .
+\]
+Oscilador ($s=2$): $\langle T\rangle=\langle V\rangle$. Coulomb ($s=-1$): $E=-\langle T\rangle$. Lineal ($s=1$): $\langle V\rangle=2\langle T\rangle$.
+Cuártico ($s=4$): $\langle V\rangle=\frac12\langle T\rangle$.
+
+\paragraph{Forma típica de $E(\alpha)$.} Casi siempre $E(\alpha)=A\alpha^{p}+B\alpha^{-q}$. Entonces
+\[
+\alpha_0^{p+q}=\frac{qB}{pA},\qquad E(\alpha_0)=\Big(1+\frac pq\Big)A\alpha_0^{p}.
+\]
+
+%======================================================================
+\section{Método WKB}
+
+\paragraph{Idea.} Para un potencial que varía lentamente en la escala de la longitud de onda, con $p(x)=\sqrt{2m(E-V(x))}$:
+\[
+\text{permitida }(E>V):\ \psi\simeq\frac{C}{\sqrt{p}}\sin\!\Big(\frac1\hbar\int p\,\dd x+\phi\Big),\qquad
+\text{prohibida }(E<V):\ \psi\simeq\frac{C}{\sqrt{|p|}}e^{\pm\frac1\hbar\int|p|\dd x}.
+\]
+Se obtiene de $\psi=Ae^{iS/\hbar}$ despreciando $\hbar^2A''/A$: $S'=\pm p$ (Hamilton--Jacobi) y $A\propto1/\sqrt p$ (continuidad).
+$|\psi|^2\propto1/p$: la probabilidad es proporcional al tiempo que la partícula clásica pasa en cada lugar.
+
+\paragraph{Validez.} $\Big|\dfrac{\dd\lambdabar}{\dd x}\Big|=\Big|\dfrac{\dd}{\dd x}\dfrac{\hbar}{p(x)}\Big|\ll1$. Falla en los
+\textbf{puntos de retorno} ($p=0$), donde se usan las fórmulas de conexión (de la solución exacta con funciones de Airy).
+
+\begin{clave}[Cómo encontrar los puntos de retorno]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Punto blando:} donde la partícula clásica se detiene, $E=V(x_i)$ ($p=0$). Se despeja $x_i$.
+\item \textbf{Pared rígida:} donde $V$ salta a $\infty$. Es un límite aunque no cumpla $E=V$.
+\item \textbf{Radial ($l=0$):} $r=0$ actúa como pared rígida porque $u(r)=rR(r)$ debe anularse ahí.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Potencial & Ecuación & Límites\\
+\midrule
+$\frac12m\omega^2x^2$ & $E=\frac12m\omega^2x^2$ & $\pm\sqrt{2E/m\omega^2}$ (dos blandos)\\
+$mgx$ con piso en 0 & $E=mgx_2$ & $0$ (pared) y $E/mg$ (blando)\\
+$V_0|x|$ & $E=V_0|x|$ & $\pm E/V_0$ (dos blandos)\\
+$-Ze^2/r$, $E<0$ & $E=-Ze^2/a$ & $0$ (pared) y $a=-Ze^2/E$\\
+Caja $[0,L]$ & no tiene solución dentro & $0$ y $L$ (dos paredes)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{clave}
+
+\begin{clave}[Reglas de cuantización]
+\[
+\int_{x_1}^{x_2}\sqrt{2m\big(E_n-V(x)\big)}\,\dd x=
+\begin{cases}
+\big(n+\frac12\big)\pi\hbar & \text{dos puntos blandos (sin paredes)},\\[2pt]
+\big(n+\frac34\big)\pi\hbar & \text{un punto blando y una pared rígida},\\[2pt]
+(n+1)\pi\hbar & \text{dos paredes rígidas},
+\end{cases}
+\]
+con $n=0,1,2,\dots$
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Origen: la fase en cada extremo vale $\pi/4$ (blando) o $0$ (pared); la suma de fases más $\frac1\hbar\int p\,\dd x$ debe ser $(n+1)\pi$.
+\item Bohr--Sommerfeld: $\oint p\,\dd x=(n+\frac12)h$; cada estado ocupa un área $h$ en el espacio de fases; $n$ = número de nodos.
+\item Las tres reglas coinciden para $n\gg1$, donde WKB es más preciso.
+\end{itemize}
+\end{clave}
+
+\begin{clave}[Efecto túnel]
+\[
+T\simeq e^{-2\gamma},\qquad\gamma=\frac1\hbar\int_{x_1}^{x_2}\sqrt{2m\big(V(x)-E\big)}\,\dd x ,
+\]
+con $x_1,x_2$ los puntos de retorno \emph{a ambos lados de la barrera} ($V=E$). Válido si $\gamma\gg1$ ($T\ll1$).
+\end{clave}
+
+\paragraph{Escalamiento.} Para $V=c|x|^\nu$ sin paredes: $E_n\propto\big(n+\frac12\big)^{2\nu/(\nu+2)}$
+($\nu=1$: $n^{2/3}$; $\nu=2$: $n$; $\nu=4$: $n^{4/3}$; $\nu\to\infty$: $n^2$, la caja). Sirve para verificar resultados.
+
+%======================================================================
+\section{Comparación y fórmulas útiles}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{3.3cm}p{6.1cm}p{6.1cm}}
+\toprule
+ & \textbf{Variacional} & \textbf{WKB}\\
+\midrule
+Entrega & Cota superior de $E_0$ y una $\psi$ aproximada & Todo el espectro $E_n$, $\psi$ semiclásica, $T$\\
+Mejor para & Fundamental & $n$ grande, potenciales suaves, barreras anchas\\
+Error & Siempre por arriba; depende de la $\psi$ elegida & Puede ser por arriba o por abajo; disminuye con $n$\\
+Necesita & Una buena intuición de la forma de $\psi$ & Saber dónde están los puntos de retorno y su tipo\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{clave}[Integrales]
+\begin{multicols}{2}
+\small
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $\int_0^\infty x^ne^{-bx}\dd x=\dfrac{n!}{b^{n+1}}$
+\item $\int_{-\infty}^\infty e^{-bx^2}\dd x=\sqrt{\pi/b}$
+\item $\int_{-\infty}^\infty x^2e^{-bx^2}\dd x=\frac1{2b}\sqrt{\pi/b}$
+\item $\int_{-\infty}^\infty x^4e^{-bx^2}\dd x=\frac3{4b^2}\sqrt{\pi/b}$
+\item $\int_0^\infty xe^{-bx^2}\dd x=\frac1{2b}$
+\item $\int_0^a\sqrt{a^2-x^2}\,\dd x=\frac{\pi a^2}{4}$
+\item $\int_0^a\sqrt{a-x}\,\dd x=\frac23a^{3/2}$
+\item $\int_0^1\sqrt{1/x-1}\,\dd x=\frac\pi2$
+\item $\int_0^\infty x^{s-1}e^{-bx^p}\dd x=\dfrac{\Gamma(s/p)}{p\,b^{s/p}}$
+\item $\int_0^1\sqrt{1-u^4}\,\dd u=0.874$
+\end{itemize}
+\end{multicols}
+\end{clave}
+
+%======================================================================
+\newpage
+\part*{Parte II: Ejercicios fundamentales resueltos}
+\addcontentsline{toc}{part}{Parte II: Ejercicios fundamentales resueltos}
+
+\section{Variacional}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 1 [Prueba 2025]. Hidrógeno con $\phi=1-r/\alpha$}
+\begin{enunciado}[Fundamental del hidrógeno]
+Estime la energía del fundamental del hidrógeno con $\phi(r)=1-r/\alpha$ si $r\le\alpha$ y $\phi=0$ si $r>\alpha$. Justifique por qué es
+una función de prueba razonable.
+\end{enunciado}
+\sol \textbf{Justificación:} esférica ($l=0$, como el fundamental), sin nodos, finita en $r=0$ con pendiente no nula (imita el
+pico de $e^{-r/a_0}$), continua y nula para $r\ge\alpha$ (estado ligado).
+
+\textbf{Integrales} ($K=e^2$; los $4\pi$ se cancelan):
+\[
+\int_0^\alpha\Big(1-\frac r\alpha\Big)^2r^2\dd r=\frac{\alpha^3}{30},\qquad
+\int_0^\alpha\Big(1-\frac r\alpha\Big)^2r\,\dd r=\frac{\alpha^2}{12},\qquad
+\int_0^\alpha|\phi'|^2r^2\dd r=\int_0^\alpha\frac{r^2}{\alpha^2}\dd r=\frac{\alpha}{3}.
+\]
+\[
+E(\alpha)=\frac{\hbar^2}{2m}\frac{\alpha/3}{\alpha^3/30}-K\frac{\alpha^2/12}{\alpha^3/30}=\frac{5\hbar^2}{m\alpha^2}-\frac{5K}{2\alpha},\qquad
+\frac{\dd E}{\dd\alpha}=-\frac{10\hbar^2}{m\alpha^3}+\frac{5K}{2\alpha^2}=0\Rightarrow\alpha_0=\frac{4\hbar^2}{mK}=4a_0 .
+\]
+\begin{resultado}
+$E(\alpha_0)=-\dfrac{5}{16}\dfrac{mK^2}{\hbar^2}=-\dfrac58\,(13.6\ \text{eV})=-8.5\ \text{eV}$\qquad (exacto $-13.6$ eV; error 37.5\,\%).
+\end{resultado}
+Virial: $\langle T\rangle=\frac{5\hbar^2}{m(16a_0^2)}=8.5$ eV $=-E$. \ $\checkmark$\ \ El error es grande porque la función se corta en $4a_0$
+y no tiene cola.
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 2. Hidrógeno con gaussiana y con exponencial}
+\begin{enunciado}[Comparar funciones de prueba]
+Estime el fundamental del hidrógeno con (a) $\psi=e^{-\alpha r^2}$ y (b) $\psi=e^{-r/\alpha}$.
+\end{enunciado}
+\sol (a) Con $\int_0^\infty r^2e^{-2\alpha r^2}\dd r=\frac{1}{8\alpha}\sqrt{\frac{\pi}{2\alpha}}$, $\int_0^\infty re^{-2\alpha r^2}\dd r=\frac1{4\alpha}$ y
+$\int_0^\infty(2\alpha r)^2r^2e^{-2\alpha r^2}\dd r=\frac38\sqrt{\frac{\pi}{2\alpha}}$:
+\[
+E(\alpha)=\frac{3\hbar^2\alpha}{2m}-2e^2\sqrt{\frac{2\alpha}{\pi}},\qquad\alpha_0=\frac{8}{9\pi a_0^2},\qquad
+E=-\frac{8}{3\pi}\Big(\frac{e^2}{2a_0}\Big)=-11.5\ \text{eV}\ (15\,\%).
+\]
+(b) $\braket\psi\psi=\pi\alpha^3$, $\langle e^2/r\rangle\braket\psi\psi=\pi e^2\alpha^2$, $\frac{\hbar^2}{2m}\int|\nabla\psi|^2=\frac{\hbar^2}{2m}\pi\alpha$:
+\[
+E(\alpha)=\frac{\hbar^2}{2m\alpha^2}-\frac{e^2}{\alpha},\qquad\alpha_0=a_0,\qquad E=-\frac{e^2}{2a_0}=-13.6\ \text{eV}\ (\text{exacto}).
+\]
+\begin{resultado}
+Ranking: $e^{-r/\alpha}$ (exacta) $>$ gaussiana ($-11.5$ eV) $>$ lineal ($-8.5$ eV).
+\end{resultado}
+\idea{la gaussiana no tiene el pico en $r=0$ y decae demasiado rápido; la lineal no tiene cola. Mientras más se parezca la $\psi$ a la exacta, mejor.}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 3. Oscilador armónico con $e^{-\alpha|x|}$ (la trampa del pico)}
+\begin{enunciado}[Sakurai 5.20 / Zettili 9.6a]
+Estime el fundamental del oscilador armónico con $\psi=Ae^{-\alpha|x|}$.
+\end{enunciado}
+\sol $A^2=\alpha$. $\langle V\rangle=\frac12m\omega^2\cdot2\alpha\int_0^\infty x^2e^{-2\alpha x}\dd x=\frac{m\omega^2}{4\alpha^2}$.
+
+\textbf{Cinética (forma segura):} $\langle T\rangle=\frac{\hbar^2}{2m}\int|\psi'|^2\dd x=\frac{\hbar^2\alpha^2}{2m}$.
+
+\textbf{Trampa:} con $\psi''=\alpha^2\psi$ para $x\neq0$ se obtendría $\langle T\rangle=-\frac{\hbar^2\alpha^2}{2m}<0$. Lo correcto es
+$\psi''=\alpha^2\psi-2\alpha\psi\,\delta(x)$, y el término de la delta aporta $+\frac{\hbar^2\alpha^2}{m}$.
+\[
+E(\alpha)=\frac{\hbar^2\alpha^2}{2m}+\frac{m\omega^2}{4\alpha^2},\qquad\alpha_0^2=\frac{m\omega}{\sqrt2\hbar}.
+\]
+\begin{resultado}
+$E_0\le\dfrac{\hbar\omega}{\sqrt2}\simeq0.707\,\hbar\omega$ (exacto $0.5\,\hbar\omega$; 41\,\%).
+\end{resultado}
+Con $(1+\alpha|x|)e^{-\alpha|x|}$, que no tiene pico, el resultado baja a $\frac{\sqrt7}{5}\hbar\omega=0.529\,\hbar\omega$ (5.8\,\%).
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 4. Caja: fundamental y primer excitado sin parámetros}
+\begin{enunciado}[Zettili 9.7]
+Para una partícula en la caja $[0,L]$, estime $E_1$ con $\psi_0=x(L-x)$ y $E_2$ con $\psi_1=x(x-\frac L2)(x-L)$.
+\end{enunciado}
+\sol No hay parámetros: $E=\langle H\rangle$ directamente.
+\[
+\int_0^Lx^2(L-x)^2\dd x=\frac{L^5}{30},\qquad\frac{\hbar^2}{2m}\int_0^L(L-2x)^2\dd x=\frac{\hbar^2L^3}{6m}
+\;\Rightarrow\;E_1^{\text{var}}=10\,\frac{\hbar^2}{2mL^2}=\frac{10}{\pi^2}E_1\simeq1.013\,E_1 .
+\]
+$\psi_1$ es impar respecto de $L/2$ $\Rightarrow$ ortogonal al fundamental exacto (par), así que acota a $E_2$:
+\[
+\int_0^L\psi_1^2\dd x=\frac{L^7}{840},\qquad\frac{\hbar^2}{2m}\int_0^L\Big(3x^2-3Lx+\frac{L^2}2\Big)^2\dd x=\frac{\hbar^2L^5}{40m}
+\;\Rightarrow\;E_2^{\text{var}}=42\,\frac{\hbar^2}{2mL^2}\simeq1.064\,E_2 .
+\]
+\begin{resultado}
+Errores: 1.3\,\% y 6.4\,\%. El método empeora al subir de nivel.
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 5. Helio: carga efectiva}
+\begin{enunciado}[Zettili 9.17]
+Estime el fundamental de un átomo de dos electrones (a) con perturbaciones a primer orden en $e^2/r_{12}$ y (b) con
+$\psi=\frac{1}{\pi}\big(\frac{\alpha}{a}\big)^3e^{-\alpha(r_1+r_2)/a}$. Dato: $\langle e^2/r_{12}\rangle=\frac58\frac{\alpha e^2}{a}$ para esa función.
+\end{enunciado}
+\sol (a) $E=-Z^2\frac{e^2}{a}+\frac58\frac{Ze^2}{a}$. Para He ($Z=2$): $-108.8+34.0=-74.8$ eV (exp.\ $-79.0$ eV; 5.3\,\%).
+
+(b) Se separa $\hat H_0$ en dos hidrogenoides de carga $\alpha$ más el resto $-(Z-\alpha)e^2(1/r_1+1/r_2)$. Con
+$\langle1/r_i\rangle=\alpha/a$ y cada hidrogenoide aportando $-\frac{\alpha^2e^2}{2a}$:
+\[
+E(\alpha)=\Big[-\alpha^2-2(Z-\alpha)\alpha+\tfrac58\alpha\Big]\frac{e^2}{a}=\Big[\alpha^2-2\Big(Z-\tfrac5{16}\Big)\alpha\Big]\frac{e^2}{a}.
+\]
+\begin{resultado}
+$\alpha_0=Z-\tfrac5{16}$,\quad $E=-\big(Z-\tfrac5{16}\big)^2\dfrac{e^2}{a}$. He: $-77.5$ eV (1.9\,\%). Be$^{2+}$ ($Z=4$): $-370.0$ eV.
+\end{resultado}
+\idea{el parámetro variacional mide el apantallamiento: cada electrón ve una carga nuclear $Z-\frac5{16}$, no $Z$.}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 6. Oscilador cuártico con gaussiana}
+\begin{enunciado}[Zettili ejercicio 9.16]
+Estime el fundamental de $V=\lambda x^4$ con $\psi=Ae^{-\alpha x^2/2}$.
+\end{enunciado}
+\sol Para esta gaussiana $\langle x^2\rangle=\frac1{2\alpha}$ y $\langle x^4\rangle=\frac{3}{4\alpha^2}$; además $\psi'=-\alpha x\psi$, así que
+$\langle T\rangle=\frac{\hbar^2}{2m}\alpha^2\langle x^2\rangle=\frac{\hbar^2\alpha}{4m}$:
+\[
+E(\alpha)=\frac{\hbar^2\alpha}{4m}+\frac{3\lambda}{4\alpha^2},\qquad\alpha_0^3=\frac{6m\lambda}{\hbar^2}.
+\]
+\begin{resultado}
+$E_0\le\frac38\,6^{1/3}\big(\hbar^4\lambda/m^2\big)^{1/3}\simeq0.681\,(\hbar^4\lambda/m^2)^{1/3}$ (exacto numérico $0.668$; 2\,\%).
+\end{resultado}
+Virial ($s=4$): en el mínimo $\langle V\rangle=\frac12\langle T\rangle$. \ $\checkmark$
+
+%======================================================================
+\section{WKB}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 7. Oscilador armónico (paso a paso)}
+\begin{enunciado}[Zettili ejemplo 9.7]
+Halle los niveles del oscilador armónico con WKB.
+\end{enunciado}
+\sol \textbf{Puntos de retorno:} $E=\frac12m\omega^2x^2\Rightarrow x=\pm a$, $a=\sqrt{2E/m\omega^2}$. Dos puntos blandos $\Rightarrow n+\frac12$.
+\[
+\int_{-a}^{a}\sqrt{2mE-m^2\omega^2x^2}\,\dd x=m\omega\int_{-a}^a\sqrt{a^2-x^2}\,\dd x=m\omega\frac{\pi a^2}{2}=\frac{\pi E}{\omega}=\Big(n+\frac12\Big)\pi\hbar .
+\]
+\begin{resultado}
+$E_n=\big(n+\tfrac12\big)\hbar\omega$: exacto para todo $n$.
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 8. Medio oscilador (una pared)}
+\begin{enunciado}[Zettili 9.13]
+$V=\infty$ para $x\le0$ y $V=\frac12m\omega^2x^2$ para $x>0$. Halle $E_n$ con WKB y estime $E_0$ variacionalmente con $xe^{-\alpha x^2}$.
+\end{enunciado}
+\sol \textbf{WKB:} pared en $0$ y punto blando en $a$ $\Rightarrow n+\frac34$:
+$\int_0^ap\,\dd x=m\omega\frac{\pi a^2}{4}=\frac{\pi E}{2\omega}=\big(n+\frac34\big)\pi\hbar$.
+
+\textbf{Variacional:} $xe^{-\alpha x^2}$ se anula en $0$ y decae. Resulta $E(\alpha)=\frac{3\hbar^2\alpha}{2m}+\frac{3m\omega^2}{8\alpha}$, con $\alpha_0=\frac{m\omega}{2\hbar}$.
+\begin{resultado}
+WKB: $E_n=\big(2n+\tfrac32\big)\hbar\omega$ (exacto). Variacional: $E_0=\tfrac32\hbar\omega$ (exacto).
+\end{resultado}
+Ambos son exactos porque los estados del medio oscilador son los impares del oscilador completo. Con la regla equivocada
+($n+\frac12$) se obtendría $(2n+1)\hbar\omega$.
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 9. Pelota que rebota: variacional vs.\ WKB}
+\begin{enunciado}[Zettili 9.9]
+$V=mgz$ para $z>0$ y piso rígido en $z=0$. (a) Variacional con $\psi=ze^{-\alpha z}$. (b) WKB. (c) Compare con el exacto
+$E_0=2.338\,(\frac12mg^2\hbar^2)^{1/3}$.
+\end{enunciado}
+\sol (a) $A^2=4\alpha^3$; $\langle T\rangle=\frac{\hbar^2\alpha^2}{2m}$; $\langle V\rangle=mg\langle z\rangle=mg\cdot4\alpha^3\frac{3!}{(2\alpha)^4}=\frac{3mg}{2\alpha}$.
+\[
+E(\alpha)=\frac{\hbar^2\alpha^2}{2m}+\frac{3mg}{2\alpha},\qquad\alpha_0^3=\frac{3m^2g}{2\hbar^2},\qquad
+E_0^{\text{var}}=\frac32\Big(\frac92\Big)^{1/3}\Big(\frac12mg^2\hbar^2\Big)^{1/3}=2.476\,(\cdot)^{1/3}.
+\]
+(b) Pared en $0$, punto blando en $z_2=E/mg$ $\Rightarrow n+\frac34$:
+\[
+\int_0^{E/mg}\sqrt{2m(E-mgz)}\,\dd z=\frac{2\sqrt{2m}}{3mg}E^{3/2}=\Big(n+\frac34\Big)\pi\hbar
+\;\Rightarrow\;E_n=\Big[\frac{3\pi}{2}\Big(n+\frac34\Big)\Big]^{2/3}\Big(\frac{mg^2\hbar^2}{2}\Big)^{1/3}.
+\]
+\begin{resultado}
+$E_0^{\text{var}}=2.476$ ($+5.9\,\%$),\quad $E_0^{\text{WKB}}=2.320$ ($-0.8\,\%$),\quad exacto $2.338$ \quad(unidades $(\frac12mg^2\hbar^2)^{1/3}$).
+\end{resultado}
+El variacional queda por arriba, como siempre; WKB puede quedar por debajo. Con la regla $n+\frac12$ el error sería 24\,\%.
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 10. Potencial $V_0|x|$: WKB vs.\ variacional}
+\begin{enunciado}[Zettili ejercicio 9.38]
+Para $V=V_0|x|$: (a) $E_n$ con WKB; (b) $E_0$ variacional con gaussiana; (c) compare con el exacto $0.809\,(\hbar^2V_0^2/m)^{1/3}$.
+\end{enunciado}
+\sol (a) Puntos de retorno $\pm E/V_0$, sin paredes:
+\[
+2\int_0^{E/V_0}\sqrt{2m(E-V_0x)}\,\dd x=\frac{4\sqrt{2m}}{3V_0}E^{3/2}=\Big(n+\frac12\Big)\pi\hbar
+\;\Rightarrow\;E_n=\Big[\frac{3\pi\hbar V_0}{4\sqrt{2m}}\Big(n+\frac12\Big)\Big]^{2/3}.
+\]
+(b) $\psi=e^{-\alpha x^2}$: $\langle T\rangle=\frac{\hbar^2\alpha}{2m}$, $\langle|x|\rangle=\frac1{\sqrt{2\pi\alpha}}$. En el mínimo $\langle V\rangle=2\langle T\rangle$ y
+$E=\frac32\big(\frac1{2\pi}\big)^{1/3}(\hbar^2V_0^2/m)^{1/3}$.
+\begin{resultado}
+\centering $E_0^{\text{WKB}}=0.885$ ($+9.5\,\%$),\qquad $E_0^{\text{var}}=0.813$ ($+0.5\,\%$),\qquad exacto $0.809$\ (unidades $(\hbar^2V_0^2/m)^{1/3}$)
+\end{resultado}
+Para el fundamental gana el variacional; WKB baja a menos de 1\,\% desde $n=1$ y da todos los niveles de una vez.
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 11. Oscilador cuártico con WKB}
+\begin{enunciado}[Zettili ejercicio 9.17]
+Halle $E_n$ para $V=\lambda x^4$ con WKB y compare $E_0$ con el variacional del ejercicio 6.
+\end{enunciado}
+\sol Puntos de retorno $\pm a$, $a=(E/\lambda)^{1/4}$. Con $x=au$:
+\[
+2a\sqrt{2mE}\int_0^1\sqrt{1-u^4}\,\dd u=\Big(n+\frac12\Big)\pi\hbar,\qquad J=\int_0^1\sqrt{1-u^4}\,\dd u=\frac{\Gamma(\frac14)\Gamma(\frac32)}{4\Gamma(\frac74)}=0.874 .
+\]
+Como $a\sqrt E=E^{3/4}\lambda^{-1/4}$:
+\begin{resultado}
+$E_n=\Big[\dfrac{\pi\hbar\lambda^{1/4}}{2J\sqrt{2m}}\Big(n+\dfrac12\Big)\Big]^{4/3}$;\quad $E_0^{\text{WKB}}=0.546$ ($-18\,\%$) frente al variacional $0.681$ ($+2\,\%$) y al exacto $0.668$.
+\end{resultado}
+Escala $E_n\propto(n+\frac12)^{4/3}$, de acuerdo con la regla $2\nu/(\nu+2)$ para $\nu=4$.
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 12. Caja con un escalón: WKB a trozos}
+\begin{enunciado}[Zettili 9.8]
+Caja $[0,L]$ con $V=V_0$ en $0\le x\le L/2$ y $0$ en el resto ($V_0$ pequeño, $E>V_0$). Halle $E_n$ con WKB y compare con
+perturbaciones ($E_n^{(1)}=V_0/2$).
+\end{enunciado}
+\sol Dos paredes $\Rightarrow\int_0^Lp\,\dd x=n\pi\hbar$, con $p$ constante a trozos:
+\[
+\frac L2\sqrt{2m}\big(\sqrt{E-V_0}+\sqrt E\big)=n\pi\hbar\;\Rightarrow\;\sqrt{E-V_0}+\sqrt E=s,\qquad s=\frac{2n\pi\hbar}{L\sqrt{2m}} .
+\]
+Multiplicando por el conjugado: $\sqrt E-\sqrt{E-V_0}=V_0/s$. Sumando: $\sqrt E=\frac12(s+V_0/s)$.
+\begin{resultado}
+$E_n=\dfrac{\pi^2\hbar^2n^2}{2mL^2}+\dfrac{V_0}{2}+\dfrac{mL^2V_0^2}{8\pi^2\hbar^2n^2}$\ \ $\to$\ \ el resultado perturbativo más un término de orden $V_0^2$.
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 13. Niveles $s$ del hidrógeno con WKB}
+\begin{enunciado}[Zettili ejemplo 9.9]
+Use WKB para los niveles $s$ de $V=-Ze^2/r$ (Zettili trata los dos extremos como paredes rígidas).
+\end{enunciado}
+\sol Punto de retorno: $E=-Ze^2/a\Rightarrow a=-Ze^2/E$ (positivo, pues $E<0$). Con $r=ax$:
+\[
+\int_0^a\sqrt{2m\Big(E+\frac{Ze^2}{r}\Big)}\dd r=a\sqrt{-2mE}\int_0^1\sqrt{\frac1x-1}\,\dd x=\frac\pi2a\sqrt{-2mE}=\pi Ze^2\sqrt{\frac{m}{-2E}}=n\pi\hbar .
+\]
+\begin{resultado}
+$E_n=-\dfrac{mZ^2e^4}{2\hbar^2n^2}$: la fórmula de Bohr exacta.
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 14. Bohr--Sommerfeld en el espacio de fases}
+\begin{enunciado}[Zettili ejercicio 9.15]
+$E=a^2+\frac12\big(\frac{b^2}{4}-a^2\big)p^2+\frac12\Big(\frac{4a^2}{b^2/4-a^2}\Big)q^2$. Use Bohr--Sommerfeld para hallar $E_n$.
+\end{enunciado}
+\sol Es un oscilador desplazado: $E-a^2=\frac{p^2}{2M}+\frac12M\omega^2q^2$ con $\frac1M=\frac{b^2}4-a^2$ y $M\omega^2=\frac{4a^2}{b^2/4-a^2}$, luego $\omega=2a$.
+La órbita es una elipse de área $\oint p\,\dd q=2\pi(E-a^2)/\omega$. Imponiendo $(n+\frac12)h$:
+\begin{resultado}
+$E_n=a^2+(2n+1)\hbar a$ (independiente de $b$).
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 15. Barrera triangular (emisión fría)}
+\begin{enunciado}[Zettili ejemplo 9.10]
+$V=0$ para $x<0$ y $V=V_0-\lambda x$ para $x>0$. Estime $T$ para $E<V_0$.
+\end{enunciado}
+\sol Puntos de retorno: $x_1=0$ y $V_0-\lambda x_2=E\Rightarrow x_2=(V_0-E)/\lambda$.
+\[
+\gamma=\frac{\sqrt{2m}}{\hbar}\int_0^{x_2}\sqrt{V_0-E-\lambda x}\,\dd x=\frac{2\sqrt{2m}}{3\hbar\lambda}(V_0-E)^{3/2}.
+\]
+\begin{resultado}
+$T\simeq\exp\!\Big[-\dfrac{4\sqrt{2m}}{3\hbar\lambda}(V_0-E)^{3/2}\Big]$, con $\lambda=e\mathcal E$ (Fowler--Nordheim).
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 16. Barrera de Coulomb (factor de Gamow)}
+\begin{enunciado}[Zettili 9.15]
+Un protón de energía $E$ se acerca a un núcleo de carga $Ze$. Estime el coeficiente de transmisión.
+\end{enunciado}
+\sol $V=Ze^2/r$; punto de retorno $a=Ze^2/E$; se tunela de $r=a$ a $r\simeq0$:
+\[
+\gamma=\frac{\sqrt{2mE}}{\hbar}\int_0^a\sqrt{\frac ar-1}\,\dd r=\frac{\sqrt{2mE}}{\hbar}\frac{Ze^2}{E}\frac\pi2=\frac{\pi Ze^2}{\hbar}\sqrt{\frac{m}{2E}} .
+\]
+\begin{resultado}
+$T\simeq\exp\!\Big[-\dfrac{\pi Ze^2}{\hbar}\sqrt{\dfrac{2m}{E}}\Big]$.
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 17. Barreras triangular simétrica y parabólica}
+\begin{enunciado}[Zettili ejercicios 9.26 y 9.28]
+Estime $T$ ($0<E<V_0$) para (a) $V=V_0(1-|x|/a)$ si $|x|<a$; (b) $V=V_0(1-x^2/a^2)$ si $|x|<a$ (cero fuera en ambos casos).
+\end{enunciado}
+\sol (a) Puntos de retorno $\pm x_0$, $x_0=a(1-E/V_0)$. Por simetría, el doble de una rampa:
+$\gamma=\frac{2\sqrt{2m}}{\hbar}\cdot\frac{2a}{3V_0}(V_0-E)^{3/2}$.
+
+(b) $x_0=a\sqrt{1-E/V_0}$ y $V-E=\frac{V_0}{a^2}(x_0^2-x^2)$:
+$\gamma=\frac{\sqrt{2mV_0}}{\hbar a}\int_{-x_0}^{x_0}\sqrt{x_0^2-x^2}\,\dd x=\frac{\sqrt{2mV_0}}{\hbar a}\frac{\pi x_0^2}{2}$.
+\begin{resultado}
+(a) $T\simeq\exp\!\Big[-\dfrac{8a\sqrt{2m}}{3\hbar V_0}(V_0-E)^{3/2}\Big]$;\qquad
+(b) $T\simeq\exp\!\Big[-\dfrac{\pi a}{\hbar}\sqrt{\dfrac{2m}{V_0}}\,(V_0-E)\Big]$.
+\end{resultado}
+
+%----------------------------------------------------------------------
+\ej{Ejercicio 18. Pozo parabólico truncado}
+\begin{enunciado}[Zettili ejercicio 9.29]
+Halle con WKB los niveles de $V=V_0(x^2/a^2-1)$ si $|x|<a$ y $V=0$ si $|x|>a$.
+\end{enunciado}
+\sol Ligados con $-V_0<E<0$; puntos de retorno $\pm x_0$, $x_0=a\sqrt{1+E/V_0}<a$ (sin paredes). Como
+$E-V=\frac{V_0}{a^2}(x_0^2-x^2)$:
+\[
+\int_{-x_0}^{x_0}p\,\dd x=\frac{\sqrt{2mV_0}}{a}\frac{\pi x_0^2}{2}=\frac{\pi a}{2}\sqrt{\frac{2m}{V_0}}(E+V_0)=\Big(n+\frac12\Big)\pi\hbar .
+\]
+\begin{resultado}
+$E_n=-V_0+\big(n+\tfrac12\big)\hbar\omega$, con $\omega=\sqrt{2V_0/ma^2}$, para los $n$ con $E_n<0$ (número finito de estados ligados).
+\end{resultado}
+
+%======================================================================
+\section{Lista de control y resultados de memoria}
+
+\begin{ojo}[Antes de entregar]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Variacional:} ¿justificaste la función de prueba (simetría, nodos, bordes, decaimiento)?
+\item ¿El resultado quedó \emph{por encima} del exacto? Si quedó por debajo, hay un error.
+\item ¿Usaste $\frac{\hbar^2}{2m}\int|\psi'|^2$ si $\psi'$ es discontinua? ¿Incluiste el $r^2$ en 3D?
+\item ¿Normalizaste (o dividiste por $\braket\psi\psi$)?
+\item Verifica el mínimo con el virial $2\langle T\rangle=s\langle V\rangle$.
+\item \textbf{WKB:} ¿encontraste los puntos de retorno con $E=V(x)$? ¿Identificaste paredes rígidas?
+\item ¿Elegiste bien $\frac12$, $\frac34$ o $1$? Es el error más común.
+\item ¿La integral cubre solo la región permitida (cuantización) o solo la prohibida (túnel)?
+\item En el túnel el exponente lleva $2\gamma$.
+\item Verifica la dependencia en $n$ con la regla de escalamiento $(n+\frac12)^{2\nu/(\nu+2)}$.
+\end{enumerate}
+\end{ojo}
+
+\begin{clave}[Resultados para recordar]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\toprule
+Sistema & Variacional & WKB\\
+\midrule
+Oscilador & gaussiana: $\frac12\hbar\omega$ (exacto); $e^{-\alpha|x|}$: $\hbar\omega/\sqrt2$ & $(n+\frac12)\hbar\omega$ (exacto)\\
+Medio oscilador & $xe^{-\alpha x^2}$: $\frac32\hbar\omega$ (exacto) & $(2n+\frac32)\hbar\omega$ (exacto)\\
+Caja & $x(L-x)$: $\frac{10}{\pi^2}E_1$ & $n^2\varepsilon_1$ (exacto)\\
+Hidrógeno & $e^{-r/\alpha}$: exacto; gaussiana $-11.5$ eV; lineal $-8.5$ eV & Bohr (exacto)\\
+Helio & $Z_{\text{ef}}=Z-\frac5{16}$: $-77.5$ eV & ---\\
+Rebote $mgz$ & $ze^{-\alpha z}$: $2.476$ & $2.320$ (exacto $2.338$)\\
+$V_0|x|$ & gaussiana: $0.813$ & $0.885$ (exacto $0.809$)\\
+$\lambda x^4$ & gaussiana: $0.681$ & $0.546$ (exacto $0.668$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{clave}
+
+\end{document}

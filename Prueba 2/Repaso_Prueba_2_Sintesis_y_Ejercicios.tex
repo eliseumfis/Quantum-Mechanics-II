@@ -1,0 +1,681 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newtcolorbox{clave}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{resultado}{enhanced,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=1pt,bottom=1pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sol}{\par\smallskip\noindent\textbf{Solución.}\ }
+\newcommand{\idea}[1]{\par\smallskip\noindent{\color{gris}\textit{Idea clave:} #1}\par}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Repaso Prueba 2}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Repaso para la Prueba 2}\\[4pt]
+\large Síntesis de contenidos y ejercicios fundamentales resueltos\\[2pt]
+\normalsize Partículas idénticas $\cdot$ Perturbaciones (no degenerada y degenerada) $\cdot$ Variacional $\cdot$ WKB}
+\author{Mecánica Cuántica II}
+\date{}
+
+\AtBeginDocument{\spanishplainpercent}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Cómo usar este documento.} La Parte I es una síntesis para leer de corrido la noche antes: definiciones,
+fórmulas y los resultados que conviene saber de memoria. La Parte II reúne 20 ejercicios elegidos porque cubren los
+patrones que se repiten en las pruebas (incluidos los de las pautas 2023 y 2025 del curso, marcados \textbf{[Prueba]}).
+Intenta cada uno antes de leer la solución. Al final hay una lista de errores típicos.
+
+\tableofcontents
+
+%======================================================================
+\newpage
+\part*{Parte I: Síntesis de contenidos}
+\addcontentsline{toc}{part}{Parte I: Síntesis de contenidos}
+
+%----------------------------------------------------------------------
+\section{Partículas idénticas}
+
+\begin{clave}[Operador de permutación y postulado de simetrización]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\hat P_{12}\,\psi(\xi_1,\xi_2)=\psi(\xi_2,\xi_1)$, con $\xi=(\vec r,\text{espín})$. Cumple $\hat P_{12}^2=1$, autovalores $\pm1$, y
+$[\hat H,\hat P_{12}]=0$ si las partículas son idénticas.
+\item \textbf{Postulado:} los estados de partículas idénticas son totalmente simétricos (\textbf{bosones}, espín entero) o
+totalmente antisimétricos (\textbf{fermiones}, espín semientero). Es la \emph{función total} (espacial $\times$ espín) la que
+tiene simetría definida.
+\item \textbf{Principio de Pauli:} dos fermiones no pueden ocupar el mismo estado de una partícula (la función antisimétrica se anula).
+\end{itemize}
+\end{clave}
+
+\paragraph{Dos partículas en estados $a$ y $b$.}
+\[
+\psi_{S/A}(\xi_1,\xi_2)=\frac{1}{\sqrt2}\big[\psi_a(\xi_1)\psi_b(\xi_2)\pm\psi_b(\xi_1)\psi_a(\xi_2)\big]\quad(a\neq b),
+\]
+\[
+\psi_S=\psi_a(\xi_1)\psi_a(\xi_2)\quad(a=b,\ \text{solo bosones}).
+\]
+\textbf{$N$ fermiones:} determinante de Slater $\psi_A=\frac{1}{\sqrt{N!}}\det[\psi_{a_i}(\xi_j)]$.
+\textbf{$N$ bosones} con números de ocupación $n_i$: $\psi_S=\sqrt{\frac{n_1!n_2!\cdots}{N!}}\sum_{\text{perm.\ distintas}}\psi_{a_1}(\xi_{1})\cdots$
+
+\paragraph{Separación espacial $\times$ espín para dos espín $\tfrac12$.}
+\[
+\chi_{\text{triplete}}=\{\ket{\uparrow\uparrow},\ \tfrac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow}),\ \ket{\downarrow\downarrow}\}\ (S=1,\ \text{simétrico}),
+\]
+\[
+\chi_{\text{singlete}}=\tfrac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})\ (S=0,\ \text{antisimétrico}).
+\]
+Para fermiones: \textbf{espacial simétrica $\leftrightarrow$ singlete} y \textbf{espacial antisimétrica $\leftrightarrow$ triplete}.
+
+\paragraph{Generalización: dos partículas de espín $j$.} El estado acoplado $\ket{J,M}$ tiene simetría de intercambio
+\[
+\hat P_{12}\ket{J,M}=(-1)^{2j-J}\ket{J,M}.
+\]
+Para $j=\tfrac12$: $J=1$ simétrico, $J=0$ antisimétrico. Para $j=\tfrac32$: $J=3,1$ simétricos y $J=2,0$ antisimétricos.
+Conteo de control: hay $\frac{g(g+1)}2$ estados simétricos y $\frac{g(g-1)}2$ antisimétricos, con $g=2j+1$.
+
+\paragraph{Conteo de estados} ($N$ partículas en $g$ estados de una partícula):
+distinguibles $g^N$; bosones $\binom{g+N-1}{N}$; fermiones $\binom{g}{N}$.
+
+\paragraph{«Fuerza» de intercambio.} Con $\psi_a,\psi_b$ ortonormales en 1D:
+\[
+\big\langle(x_1-x_2)^2\big\rangle_{\pm}=\langle x^2\rangle_a+\langle x^2\rangle_b-2\langle x\rangle_a\langle x\rangle_b\mp2\,|\langle x\rangle_{ab}|^2,
+\qquad\langle x\rangle_{ab}=\int x\,\psi_a^*\psi_b\,\dd x .
+\]
+Espacial simétrica ($+$): las partículas están más cerca que si fueran distinguibles; antisimétrica ($-$): más lejos.
+
+\paragraph{Átomo de helio (dos electrones).} Fundamental $1s^2$: espacial simétrica $\Rightarrow$ singlete. Estados excitados
+$1s\,nl$:
+\[
+E=E_{1s}+E_{nl}+J\pm K,\qquad J=\Big\langle\frac{e^2}{r_{12}}\Big\rangle_{\text{directa}}>0,\quad K=\text{integral de intercambio}>0,
+\]
+con $+K$ para el singlete (\emph{parahelio}, espacial simétrica) y $-K$ para el triplete (\emph{ortohelio}, espacial
+antisimétrica). El ortohelio está más abajo: en el triplete los electrones se evitan y se repelen menos.
+
+\paragraph{Niveles que aparecen siempre.}
+Caja 1D $[0,L]$: $E_n=n^2\varepsilon_1$, $\varepsilon_1=\frac{\pi^2\hbar^2}{2mL^2}$, $\phi_n=\sqrt{\tfrac2L}\sin\tfrac{n\pi x}{L}$.
+Caja cúbica: $E=\alpha(n_x^2+n_y^2+n_z^2)$, $\alpha=\frac{\pi^2\hbar^2}{2mL^2}$:
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+$N=n_x^2+n_y^2+n_z^2$ & 3 & 6 & 9 & 11 & 12 & 14 & 17\\
+Degeneración espacial & 1 & 3 & 3 & 3 & 1 & 6 & 3\\
+Ternas & (111) & (112)\,p & (122)\,p & (113)\,p & (222) & (123)\,p & (223)\,p\\
+\bottomrule
+\end{tabular}
+
+\small(«p» = y sus permutaciones.) Cada estado espacial admite $2s+1$ orientaciones de espín.
+\end{center}
+
+%----------------------------------------------------------------------
+\section{Teoría de perturbaciones estacionaria}
+
+$\hat H=\hat H_0+\hat V$ con $\hat H_0\ket{n^{(0)}}=E_n^{(0)}\ket{n^{(0)}}$ conocido y $\hat V$ «pequeño». Se escribe $V_{kn}\equiv\mel{k^{(0)}}{\hat V}{n^{(0)}}$.
+
+\begin{clave}[Caso no degenerado]
+\[
+E_n\simeq E_n^{(0)}+V_{nn}+\sum_{k\neq n}\frac{|V_{kn}|^2}{E_n^{(0)}-E_k^{(0)}},\qquad
+\ket{n}\simeq\ket{n^{(0)}}+\sum_{k\neq n}\frac{V_{kn}}{E_n^{(0)}-E_k^{(0)}}\ket{k^{(0)}} .
+\]
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Validez: $|V_{kn}|\ll|E_n^{(0)}-E_k^{(0)}|$.
+\item La corrección de segundo orden al \textbf{fundamental} siempre es negativa (todos los denominadores son negativos).
+\item Niveles que se acoplan se \emph{repelen}: el de abajo baja, el de arriba sube.
+\end{itemize}
+\end{clave}
+
+\begin{clave}[Caso degenerado]
+Si $E_n^{(0)}$ tiene degeneración $g$ (estados $\ket{n_1},\dots,\ket{n_g}$):
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item Construir la matriz $g\times g$ de $\hat V$ \emph{solo dentro del subespacio degenerado}: $V_{ij}=\mel{n_i}{\hat V}{n_j}$.
+\item Diagonalizar: los autovalores son las correcciones $E^{(1)}$; los autovectores son los «estados buenos» (de orden cero).
+\item Si los autovalores son distintos, la degeneración se rompe (total o parcialmente).
+\end{enumerate}
+Para $2\times2$: $E^{(1)}_\pm=\dfrac{V_{aa}+V_{bb}}{2}\pm\sqrt{\Big(\dfrac{V_{aa}-V_{bb}}{2}\Big)^2+|V_{ab}|^2}$.
+
+\textbf{Atajo:} si hay un operador hermítico $\hat A$ con $[\hat A,\hat H_0]=[\hat A,\hat V]=0$ cuyos autovalores distinguen los
+estados degenerados, la base de autoestados de $\hat A$ ya es la buena y basta usar la fórmula no degenerada.
+\end{clave}
+
+\paragraph{Elementos de matriz útiles.}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Oscilador:} $\hat x=\sqrt{\tfrac{\hbar}{2m\omega}}(\hat a+\hat a^\dagger)$, $\hat a\ket n=\sqrt n\ket{n-1}$, $\hat a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$.
+$\mel{n}{x^2}{n}=\frac{\hbar}{2m\omega}(2n+1)$, $\mel{n}{x^4}{n}=\big(\frac{\hbar}{2m\omega}\big)^2(6n^2+6n+3)$.
+\item \textbf{Caja $[0,L]$:} $\int_0^L\sin^2\frac{n\pi x}{L}\dd x=\frac L2$, $\int_0^L\sin^4\frac{\pi x}{L}\dd x=\frac{3L}8$,
+$\int_0^L\sin^2\frac{\pi x}{L}\sin^2\frac{2\pi x}{L}\dd x=\frac L4$.
+\item \textbf{Hidrógeno:} $\hat z$ conecta solo $\Delta l=\pm1$, $\Delta m=0$ (paridad y $[L_z,z]=0$);
+$\mel{200}{z}{210}=-3a_0$.
+\item \textbf{Paridad:} si $\hat V$ es impar y los estados tienen paridad definida, $V_{nn}=0$.
+\end{itemize}
+
+%----------------------------------------------------------------------
+\section{Método variacional}
+
+\begin{clave}[Lo esencial]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Teorema: $E[\psi]=\dfrac{\mel{\psi}{\hat H}{\psi}}{\braket{\psi}{\psi}}\ge E_0$ para todo $\psi$. Error en $E$ de \emph{segundo} orden en el error de $\psi$.
+\item Receta: (1) $\psi(\alpha)$ con las propiedades del fundamental (paridad, sin nodos, condiciones de borde, decaimiento);
+(2) calcular $E(\alpha)$; (3) $\partial E/\partial\alpha=0$; (4) $E(\alpha_0)$ es la cota superior.
+\item Excitados: $\psi$ ortogonal a los estados inferiores; lo más limpio es por simetría (una $\psi$ impar acota el nivel impar más bajo).
+\item \textbf{Cinética segura:} $\langle T\rangle=\dfrac{\hbar^2}{2m}\dfrac{\int|\psi'|^2\dd x}{\int|\psi|^2\dd x}$ (en 3D: $\int|\nabla\psi|^2\dd^3r$). Obligatoria si $\psi'$ es discontinua (picos como $e^{-\alpha|x|}$).
+\item Comprobación: para $V\propto|x|^s$ y un parámetro de escala, en el mínimo se cumple $2\langle T\rangle=s\langle V\rangle$, así que $E=\big(1+\tfrac2s\big)\langle T\rangle$.
+\item Radial en 3D ($l=0$): $\braket{\psi}{\psi}=4\pi\!\int_0^\infty\!|\psi|^2r^2\dd r$ y $\langle T\rangle=\frac{\hbar^2}{2m}\frac{\int|\psi'(r)|^2r^2\dd r}{\int|\psi|^2r^2\dd r}$.
+\end{itemize}
+\end{clave}
+
+%----------------------------------------------------------------------
+\section{Método WKB}
+
+\begin{clave}[Lo esencial]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $p(x)=\sqrt{2m(E-V)}$. Permitida: $\psi\simeq\frac{C}{\sqrt p}\sin\big(\frac1\hbar\int p\,\dd x+\phi\big)$; prohibida: $\psi\simeq\frac{C}{\sqrt{|p|}}e^{\pm\frac1\hbar\int|p|\dd x}$.
+\item Validez: $\big|\frac{\dd}{\dd x}\frac{\hbar}{p}\big|\ll1$ (la longitud de onda varía poco). Falla en los puntos de retorno, donde $E=V(x)$.
+\item \textbf{Puntos de retorno:} se resuelve $E=V(x_i)$. Una pared rígida ($V\to\infty$) es un límite aunque no cumpla $E=V$.
+\item \textbf{Cuantización:}\ \ $\displaystyle\int_{x_1}^{x_2}p\,\dd x=\Big(n+\frac12\Big)\pi\hbar,\ \Big(n+\frac34\Big)\pi\hbar,\ (n+1)\pi\hbar$\ \ para 0, 1, 2 paredes rígidas ($n=0,1,\dots$).
+\item Bohr--Sommerfeld: $\oint p\,\dd x=(n+\frac12)h$; cada estado ocupa un área $h$ en el espacio de fases; $n$ = número de nodos.
+\item \textbf{Túnel:} $T\simeq e^{-2\gamma}$, $\gamma=\frac1\hbar\int_{x_1}^{x_2}\sqrt{2m(V-E)}\,\dd x$ (barrera ancha, $\gamma\gg1$).
+\item Exacto con WKB: oscilador $(n+\frac12)\hbar\omega$, caja $n^2\varepsilon_1$, medio oscilador $(2n+\frac32)\hbar\omega$, Coulomb $s$ (Bohr).
+\item Escala para $V=c|x|^\nu$: $E_n\propto\big(n+\frac12\big)^{2\nu/(\nu+2)}$ ($\nu=2$: lineal en $n$; $\nu=1$: $n^{2/3}$; $\nu\to\infty$: $n^2$, la caja).
+\end{itemize}
+\end{clave}
+
+%----------------------------------------------------------------------
+\section{¿Qué método uso?}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{6.8cm}p{8.6cm}}
+\toprule
+Situación en el enunciado & Herramienta\\
+\midrule
+$\hat H=\hat H_0+\lambda\hat V$ con $\hat H_0$ resoluble, nivel no degenerado & Perturbaciones: $V_{nn}$, luego $\sum|V_{kn}|^2/\Delta E$\\
+Nivel degenerado de $\hat H_0$ (caja 2D/3D, dos partículas, hidrógeno $n\ge2$, oscilador 2D) & Matriz de $\hat V$ en el subespacio y diagonalizar\\
+«Estime el fundamental con la función de prueba\dots» o no hay $\hat H_0$ cercano & Variacional (cota superior)\\
+Potencial suave, niveles altos, «Bohr--Sommerfeld», barrera & WKB\\
+Dos o más partículas idénticas & Primero simetrizar (espacial $\times$ espín); luego aplicar el método pedido\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\newpage
+\part*{Parte II: Ejercicios fundamentales resueltos}
+\addcontentsline{toc}{part}{Parte II: Ejercicios fundamentales resueltos}
+
+%======================================================================
+\section{Partículas idénticas}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 1 [Prueba 2023]. Seis fermiones de espín $\tfrac32$ en una caja cúbica}
+\addcontentsline{toc}{subsection}{Ej.~1: Seis fermiones de espín 3/2 en una caja cúbica}
+\begin{enunciado}[Configuraciones de energía]
+En un pozo infinito cúbico de arista $L$ hay 6 fermiones no interactuantes de masa $M$ y espín $\tfrac32$. Usando
+$\alpha=\pi^2\hbar^2/2ML^2$: (1) dibuje los cuatro primeros niveles de una partícula con sus degeneraciones;
+(2) halle la energía del estado base; (3) del primer excitado; (4) del segundo excitado. ¿Son únicas las configuraciones?
+\end{enunciado}
+\sol (1) Niveles de una partícula: $3\alpha$ (111, $g=1$), $6\alpha$ (112 y permutaciones, $g=3$), $9\alpha$ (122\,p, $g=3$),
+$11\alpha$ (113\,p, $g=3$). Con espín $\frac32$ cada estado espacial admite $2s+1=4$ fermiones: caben 4 en $3\alpha$, 12 en
+$6\alpha$, 12 en $9\alpha$, 12 en $11\alpha$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\foreach \y/\lab in {0/3\alpha,1.2/6\alpha,2.4/9\alpha,3.2/11\alpha}{\draw[thick] (0,\y)--(3,\y) node[right]{$\lab$};}
+\foreach \x in {0.6,1.2,1.8,2.4}{\fill[azul] (\x,0.18) circle (3pt);}
+\foreach \x in {0.6,1.2}{\fill[azul] (\x,1.38) circle (3pt);}
+\node at (1.5,-0.6){\small Base: $24\alpha$};
+\begin{scope}[xshift=5.2cm]
+\foreach \y/\lab in {0/3\alpha,1.2/6\alpha,2.4/9\alpha,3.2/11\alpha}{\draw[thick] (0,\y)--(3,\y) node[right]{$\lab$};}
+\foreach \x in {0.6,1.2,1.8,2.4}{\fill[azul] (\x,0.18) circle (3pt);}
+\fill[azul] (0.6,1.38) circle (3pt); \fill[rojo] (0.6,2.58) circle (3pt);
+\node at (1.5,-0.6){\small $27\alpha$ (opción a)};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+\foreach \y/\lab in {0/3\alpha,1.2/6\alpha,2.4/9\alpha,3.2/11\alpha}{\draw[thick] (0,\y)--(3,\y) node[right]{$\lab$};}
+\foreach \x in {0.6,1.2,1.8}{\fill[azul] (\x,0.18) circle (3pt);}
+\foreach \x in {0.6,1.2,1.8}{\fill[rojo] (\x,1.38) circle (3pt);}
+\node at (1.5,-0.6){\small $27\alpha$ (opción b)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+(2) Llenar desde abajo: 4 en $3\alpha$ y 2 en $6\alpha$:
+$E_{\text{base}}=4(3\alpha)+2(6\alpha)=24\alpha$. La configuración de niveles es única (aunque hay $\binom{12}{2}=66$ formas de
+colocar los 2 fermiones en el nivel $6\alpha$).
+
+(3) Excitación mínima. Opciones: subir un fermión de $6\alpha$ a $9\alpha$ ($\Delta=3\alpha$) o uno de $3\alpha$ a $6\alpha$ ($\Delta=3\alpha$):
+\[
+4(3)+1(6)+1(9)=27,\qquad 3(3)+3(6)=27\ \Rightarrow\ E^{(1)}=27\alpha\ \text{(no es única: dos configuraciones)}.
+\]
+(4) Siguiente: subir un fermión de $6\alpha$ a $11\alpha$: $4(3)+1(6)+1(11)=29\alpha$. Las otras candidatas dan $30\alpha$
+[$3(3)+2(6)+1(9)$, $4(3)+2(9)$, $2(3)+4(6)$], así que $E^{(2)}=29\alpha$ es única.
+\idea{con espín $s$, cada estado espacial admite $2s+1$ fermiones. Para los excitados se buscan todas las formas de subir la energía en el menor salto posible.}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 2 [Prueba 2023]. Dos fermiones de espín $\tfrac32$: estados acoplados y simetría}
+\addcontentsline{toc}{subsection}{Ej.~2: Dos fermiones de espín 3/2, estados acoplados}
+\begin{enunciado}[Estados simétricos y antisimétricos]
+Dos fermiones de espín $\frac32$. (1) Escriba todos los $\ket{J,M}$ accesibles. (2) Exprese algunos en la base desacoplada.
+(3) Clasifíquelos según su simetría de intercambio.
+\end{enunciado}
+\sol (1) $J=|j_1-j_2|,\dots,j_1+j_2=0,1,2,3$, con $2J+1$ valores de $M$: $1+3+5+7=16=4\times4$ estados. $\checkmark$
+
+(2) Extremos y $J=0$ (los demás se obtienen con $\hat J_-$ y ortogonalidad):
+\[
+\ket{3,3}=\ket{\tfrac32,\tfrac32},\qquad
+\ket{3,2}=\tfrac1{\sqrt2}\big(\ket{\tfrac32,\tfrac12}+\ket{\tfrac12,\tfrac32}\big),\qquad
+\ket{2,2}=\tfrac1{\sqrt2}\big(\ket{\tfrac32,\tfrac12}-\ket{\tfrac12,\tfrac32}\big),
+\]
+\[
+\ket{0,0}=\tfrac12\big(\ket{\tfrac32,-\tfrac32}-\ket{\tfrac12,-\tfrac12}+\ket{-\tfrac12,\tfrac12}-\ket{-\tfrac32,\tfrac32}\big)
+\qquad\Big(\text{CG: }\tfrac{(-1)^{j-m}}{\sqrt{2j+1}}\Big).
+\]
+(3) Regla $(-1)^{2j-J}=(-1)^{3-J}$:
+\begin{resultado}
+$J=3$ (7 estados) y $J=1$ (3): \textbf{simétricos} (10 en total $=\frac{4\cdot5}2$);\quad
+$J=2$ (5) y $J=0$ (1): \textbf{antisimétricos} (6 en total $=\frac{4\cdot3}2$).
+\end{resultado}
+Se comprueba en (2): $\ket{3,2}$ no cambia al intercambiar y $\ket{2,2}$ cambia de signo. Consecuencia para fermiones:
+si el estado de espín tiene $J=2$ o $0$, la parte espacial debe ser simétrica; si $J=3$ o $1$, antisimétrica.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 3 [Prueba 2023, ampliado]. Dos partículas en una caja 1D}
+\addcontentsline{toc}{subsection}{Ej.~3: Dos partículas en una caja 1D (fermiones, bosones, distinguibles)}
+\begin{enunciado}[Fundamental y primer excitado según la estadística]
+Dos partículas no interactuantes en una caja $[0,L]$. Halle función de onda, energía y degeneración del fundamental y del
+primer excitado si son: (a) fermiones de espín $\frac12$; (b) bosones de espín 0; (c) distinguibles sin espín;
+(d) fermiones de espín $\frac32$ con $J=0$ (prueba 2023).
+\end{enunciado}
+\sol Energías espaciales: $E=(n_1^2+n_2^2)\varepsilon_1$. Las dos más bajas son $2\varepsilon_1$ $(1,1)$ y $5\varepsilon_1$ $\{(1,2),(2,1)\}$. Se definen
+$\psi_S=\frac1{\sqrt2}[\phi_1(x_1)\phi_2(x_2)+\phi_2(x_1)\phi_1(x_2)]$ y $\psi_A$ con signo menos.
+
+\textbf{(a)} Fundamental: $\phi_1(x_1)\phi_1(x_2)$ es simétrica $\Rightarrow$ singlete: $E=2\varepsilon_1$, $g=1$.
+Primer excitado: $\psi_S\,\chi_{\text{singlete}}$ (1 estado) o $\psi_A\,\chi_{\text{triplete}}$ (3 estados): $E=5\varepsilon_1$, $g=4$.
+
+\textbf{(b)} Solo funciones simétricas: $2\varepsilon_1$ con $\phi_1\phi_1$ ($g=1$) y $5\varepsilon_1$ con $\psi_S$ ($g=1$).
+
+\textbf{(c)} $2\varepsilon_1$ con $\phi_1(x_1)\phi_1(x_2)$ ($g=1$); $5\varepsilon_1$ con $\phi_1(x_1)\phi_2(x_2)$ o $\phi_2(x_1)\phi_1(x_2)$ ($g=2$).
+
+\textbf{(d)} $J=0$ es antisimétrico (ejercicio 2) $\Rightarrow$ espacial simétrica:
+\begin{resultado}
+\[
+\Psi_0=\frac2L\sin\frac{\pi x_1}{L}\sin\frac{\pi x_2}{L}\,\ket{0,0},\qquad
+\Psi_1=\frac{\sqrt2}{L}\Big[\sin\frac{\pi x_1}{L}\sin\frac{2\pi x_2}{L}+\sin\frac{2\pi x_1}{L}\sin\frac{\pi x_2}{L}\Big]\ket{0,0}.
+\]
+\end{resultado}
+\idea{decidir primero la simetría del espín, luego la espacial, y verificar que el producto tenga la simetría correcta.}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 4. Interacción de intercambio en la caja}
+\addcontentsline{toc}{subsection}{Ej.~4: Interacción de intercambio}
+\begin{enunciado}[Distancia media entre partículas]
+Dos partículas en la caja $[0,L]$ ocupan los estados $\phi_1$ y $\phi_2$. Calcule $\langle(x_1-x_2)^2\rangle$ si la función
+espacial es (a) producto (distinguibles), (b) simétrica, (c) antisimétrica.
+\end{enunciado}
+\sol Se necesitan $\langle x\rangle_n=\frac L2$, $\langle x^2\rangle_n=L^2\big(\frac13-\frac1{2n^2\pi^2}\big)$ y
+\[
+\langle x\rangle_{12}=\frac2L\int_0^Lx\sin\frac{\pi x}L\sin\frac{2\pi x}L\,\dd x=-\frac{16L}{9\pi^2}.
+\]
+\[
+\langle(x_1-x_2)^2\rangle_{d}=\langle x^2\rangle_1+\langle x^2\rangle_2-2\Big(\frac L2\Big)^2=L^2\Big(\frac16-\frac{5}{8\pi^2}\Big)\simeq0.103\,L^2,
+\]
+\begin{resultado}
+\[
+\langle(x_1-x_2)^2\rangle_{\pm}=\langle(x_1-x_2)^2\rangle_d\mp2|\langle x\rangle_{12}|^2=0.103\,L^2\mp0.065\,L^2
+\;\Rightarrow\;S:\ 0.038\,L^2,\qquad A:\ 0.168\,L^2 .
+\]
+\end{resultado}
+\idea{la simetrización por sí sola, sin ninguna fuerza, acerca (simétrica) o aleja (antisimétrica) a las partículas. Es el origen de la separación orto/para del helio.}
+
+%======================================================================
+\section{Perturbaciones no degeneradas}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 5. Delta en el centro de la caja}
+\addcontentsline{toc}{subsection}{Ej.~5: Delta en el centro de la caja}
+\begin{enunciado}[Primer orden]
+Una partícula en la caja $[0,L]$ sufre $\hat V=\lambda\,\delta(x-L/2)$. Halle $E_n$ a primer orden.
+\end{enunciado}
+\sol
+$E_n^{(1)}=\lambda\int_0^L|\phi_n|^2\delta(x-\tfrac L2)\dd x=\lambda|\phi_n(\tfrac L2)|^2=\frac{2\lambda}L\sin^2\frac{n\pi}2$.
+\begin{resultado}
+$E_n\simeq n^2\varepsilon_1+\dfrac{2\lambda}{L}$ si $n$ es impar;\qquad $E_n\simeq n^2\varepsilon_1$ si $n$ es par.
+\end{resultado}
+Los estados pares tienen un nodo en el centro y no «sienten» la delta.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 6. Oscilador cargado en un campo eléctrico}
+\addcontentsline{toc}{subsection}{Ej.~6: Oscilador cargado en un campo eléctrico}
+\begin{enunciado}[Hasta segundo orden y comparación exacta]
+Un oscilador de carga $q$ está en un campo $\mathcal E$: $\hat V=-q\mathcal E\hat x$. Halle $E_n$ hasta segundo orden y compare con el exacto.
+\end{enunciado}
+\sol Primer orden: $\mel n x n=0$ (paridad) $\Rightarrow E_n^{(1)}=0$. Segundo orden: $\hat x$ solo conecta $n\pm1$, con
+$|\mel{n+1}{x}{n}|^2=\frac{\hbar(n+1)}{2m\omega}$ y $|\mel{n-1}{x}{n}|^2=\frac{\hbar n}{2m\omega}$:
+\[
+E_n^{(2)}=q^2\mathcal E^2\frac{\hbar}{2m\omega}\Big[\frac{n+1}{-\hbar\omega}+\frac{n}{\hbar\omega}\Big]=-\frac{q^2\mathcal E^2}{2m\omega^2}.
+\]
+\begin{resultado}
+$E_n\simeq\big(n+\tfrac12\big)\hbar\omega-\dfrac{q^2\mathcal E^2}{2m\omega^2}$, igual al valor exacto.
+\end{resultado}
+Exacto: completando el cuadrado,
+$\frac12m\omega^2x^2-q\mathcal Ex=\frac12m\omega^2\big(x-\frac{q\mathcal E}{m\omega^2}\big)^2-\frac{q^2\mathcal E^2}{2m\omega^2}$: el oscilador solo se desplaza.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 7. Oscilador anarmónico $\lambda x^4$}
+\addcontentsline{toc}{subsection}{Ej.~7: Oscilador anarmónico}
+\begin{enunciado}[Primer orden]
+Halle $E_n$ a primer orden para $\hat V=\lambda\hat x^4$ sobre el oscilador armónico.
+\end{enunciado}
+\sol $\hat x^4=\big(\frac{\hbar}{2m\omega}\big)^2(\hat a+\hat a^\dagger)^4$. De los 16 productos, los que tienen dos $\hat a$ y dos $\hat a^\dagger$ dan
+el valor diagonal $\mel n{(\hat a+\hat a^\dagger)^4}n=6n^2+6n+3$.
+\begin{resultado}
+$E_n\simeq\big(n+\tfrac12\big)\hbar\omega+3\lambda\Big(\dfrac{\hbar}{2m\omega}\Big)^2(2n^2+2n+1)$;\qquad $E_0\simeq\tfrac12\hbar\omega+\dfrac{3\lambda\hbar^2}{4m^2\omega^2}$.
+\end{resultado}
+La corrección crece como $n^2$: para $n$ grande deja de ser pequeña y la serie falla.
+
+%======================================================================
+\section{Perturbaciones degeneradas}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 8 [Prueba 2025]. Dos partículas distinguibles con interacción de contacto}
+\addcontentsline{toc}{subsection}{Ej.~8: Dos partículas con interacción de contacto}
+\begin{enunciado}[Niveles más bajos]
+Dos partículas \textbf{distinguibles} no interactuantes de igual masa están en la caja $[0,L]$. Se agrega
+$\hat V=\lambda\,\delta(x_1-x_2)$. Use la teoría de perturbaciones que corresponda para corregir los dos niveles más bajos.
+\end{enunciado}
+\sol $\hat H_0$: $\phi_{n_1n_2}=\frac2L\sin\frac{n_1\pi x_1}L\sin\frac{n_2\pi x_2}L$, $E^{(0)}=(n_1^2+n_2^2)\varepsilon_1$.
+
+\textbf{Fundamental $(1,1)$, no degenerado:}
+\[
+E^{(1)}=\lambda\iint|\phi_{11}|^2\delta(x_1-x_2)\,\dd x_1\dd x_2=\frac{4\lambda}{L^2}\int_0^L\sin^4\frac{\pi x}{L}\dd x=\frac{4\lambda}{L^2}\cdot\frac{3L}8=\frac{3\lambda}{2L}.
+\]
+\textbf{Primer excitado: $\ket{\alpha}=\ket{1,2}$ y $\ket{\beta}=\ket{2,1}$, degenerado ($g=2$, $E^{(0)}=5\varepsilon_1$).} Todos los elementos dan
+la misma integral:
+\[
+V_{\alpha\alpha}=V_{\beta\beta}=V_{\alpha\beta}=\frac{4\lambda}{L^2}\int_0^L\sin^2\frac{\pi x}L\sin^2\frac{2\pi x}L\dd x=\frac{\lambda}{L}
+\;\Rightarrow\;V=\frac{\lambda}{L}\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Autovalores $0$ y $2\lambda/L$; autovectores $\frac1{\sqrt2}(\ket\alpha-\ket\beta)$ y $\frac1{\sqrt2}(\ket\alpha+\ket\beta)$.
+\begin{resultado}
+\[
+E_0\simeq2\varepsilon_1+\frac{3\lambda}{2L},\qquad
+E_{1}\simeq5\varepsilon_1\ \Big(\text{estado }\tfrac{\ket{12}-\ket{21}}{\sqrt2}\Big),\qquad
+E_{1}'\simeq5\varepsilon_1+\frac{2\lambda}{L}\ \Big(\text{estado }\tfrac{\ket{12}+\ket{21}}{\sqrt2}\Big).
+\]
+\end{resultado}
+\idea{la combinación antisimétrica se anula en $x_1=x_2$ y por eso no siente la delta. La perturbación rompe la degeneración y elige como estados buenos los de simetría definida.}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 9. Matriz con un subespacio degenerado}
+\addcontentsline{toc}{subsection}{Ej.~9: Matriz con un subespacio degenerado}
+\begin{enunciado}[Mezcla de ambos casos]
+$\hat H=E_0\begin{pmatrix}1&\lambda&0\\ \lambda&1&\lambda\\ 0&\lambda&2\end{pmatrix}$, $\lambda\ll1$. Separe $\hat H_0$ y $\hat V$; corrija a primer orden los niveles degenerados y hasta segundo orden el no degenerado.
+\end{enunciado}
+\sol $\hat H_0=E_0\,\text{diag}(1,1,2)$ y $\hat V=\lambda E_0\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$.
+
+\textbf{Nivel $E_0$ (doble):} $\hat V$ restringido a $\{\ket1,\ket2\}$ es $\lambda E_0\begin{pmatrix}0&1\\1&0\end{pmatrix}$, con autovalores $\pm\lambda E_0$ y
+estados $\frac1{\sqrt2}(\ket1\pm\ket2)$.
+
+\textbf{Nivel $2E_0$:} $V_{33}=0$ y
+$E_3^{(2)}=\dfrac{|V_{13}|^2}{2E_0-E_0}+\dfrac{|V_{23}|^2}{2E_0-E_0}=\dfrac{0+\lambda^2E_0^2}{E_0}=\lambda^2E_0$.
+\begin{resultado}
+$E\simeq E_0(1-\lambda),\ E_0(1+\lambda),\ E_0(2+\lambda^2)$. Con $\lambda=0.05$, la diagonalización exacta da $0.949$, $1.049$ y $2.0025$ (en unidades de $E_0$).
+\end{resultado}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 10. Oscilador 2D con acoplamiento $\lambda xy$}
+\addcontentsline{toc}{subsection}{Ej.~10: Oscilador 2D con acoplamiento}
+\begin{enunciado}[Fundamental y primer excitado]
+$\hat H=\frac{p_x^2+p_y^2}{2m}+\frac12m\omega^2(x^2+y^2)+\lambda xy$. Corrija a primer orden el fundamental y el primer excitado.
+\end{enunciado}
+\sol $E^{(0)}_{n_xn_y}=(n_x+n_y+1)\hbar\omega$. Fundamental $\ket{00}$: $E^{(1)}=\lambda\mel0x0\mel0y0=0$.
+Primer excitado $\{\ket{10},\ket{01}\}$, $g=2$: los elementos diagonales contienen $\mel0x0=0$, y
+$\mel{10}{xy}{01}=\mel1x0\mel0y1=\frac{\hbar}{2m\omega}$.
+\begin{resultado}
+$E\simeq2\hbar\omega\pm\dfrac{\lambda\hbar}{2m\omega}$, con estados $\frac1{\sqrt2}(\ket{10}\pm\ket{01})$.
+\end{resultado}
+Verificación: en las coordenadas $u=(x\pm y)/\sqrt2$ el problema es exacto, con $\omega_\pm^2=\omega^2\pm\lambda/m$, y
+$\omega_\pm\simeq\omega\pm\lambda/2m\omega$ reproduce el resultado.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 11. Efecto Stark en $n=2$ del hidrógeno}
+\addcontentsline{toc}{subsection}{Ej.~11: Efecto Stark lineal}
+\begin{enunciado}[Degeneración cuádruple]
+Un átomo de hidrógeno (sin espín) está en un campo $\vec{\mathcal E}=\mathcal E\hat z$: $\hat V=e\mathcal E\hat z$. Halle el desdoblamiento de $n=2$.
+\end{enunciado}
+\sol El subespacio es $\{\ket{200},\ket{211},\ket{210},\ket{21,-1}\}$. Por paridad, $\hat z$ solo conecta $l=0$ con $l=1$; como
+$[\hat L_z,\hat z]=0$, solo conecta igual $m$. El único elemento no nulo es
+$\mel{200}{z}{210}=-3a_0$ (integral radial $\int R_{20}R_{21}r^3\dd r=-3\sqrt3\,a_0$ por la angular $1/\sqrt3$).
+La matriz se reduce a un bloque $2\times2$: $\begin{pmatrix}0&-3e\mathcal Ea_0\\-3e\mathcal Ea_0&0\end{pmatrix}$.
+\begin{resultado}
+$E=E_2\pm3e\mathcal Ea_0$ para $\frac1{\sqrt2}(\ket{200}\mp\ket{210})$; los estados $\ket{21,\pm1}$ no cambian. Quedan 3 niveles (el central doble).
+\end{resultado}
+\idea{las reglas de selección (paridad y $m$) eliminan casi toda la matriz antes de calcular una sola integral.}
+
+%======================================================================
+\section{Método variacional}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 12 [Prueba 2025]. Hidrógeno con $\phi=1-r/\alpha$}
+\addcontentsline{toc}{subsection}{Ej.~12: Hidrógeno con función lineal}
+\begin{enunciado}[Fundamental del hidrógeno]
+Estime la energía del fundamental del hidrógeno con $\phi(r)=1-r/\alpha$ si $r\le\alpha$ y $\phi=0$ si $r>\alpha$. Justifique por qué es
+una función de prueba razonable.
+\end{enunciado}
+\sol \textbf{Justificación:} esféricamente simétrica ($l=0$), sin nodos, finita en $r=0$ con pendiente no nula (como el pico
+de $e^{-r/a_0}$), continua y nula para $r\ge\alpha$ (estado ligado).
+
+\textbf{Integrales} ($4\pi$ se cancela; $K=e^2$):
+\[
+\int_0^\alpha\Big(1-\frac r\alpha\Big)^2r^2\dd r=\frac{\alpha^3}{30},\qquad
+\int_0^\alpha\Big(1-\frac r\alpha\Big)^2r\,\dd r=\frac{\alpha^2}{12},\qquad
+\int_0^\alpha\frac{1}{\alpha^2}r^2\dd r=\frac{\alpha}{3}.
+\]
+\[
+E(\alpha)=\frac{\hbar^2}{2m}\frac{\alpha/3}{\alpha^3/30}-K\frac{\alpha^2/12}{\alpha^3/30}=\frac{5\hbar^2}{m\alpha^2}-\frac{5K}{2\alpha},\qquad
+\frac{\dd E}{\dd\alpha}=-\frac{10\hbar^2}{m\alpha^3}+\frac{5K}{2\alpha^2}=0\Rightarrow\alpha_0=\frac{4\hbar^2}{mK}=4a_0 .
+\]
+\begin{resultado}
+$E(\alpha_0)=-\dfrac{5}{16}\dfrac{mK^2}{\hbar^2}=-\dfrac58\,(13.6\ \text{eV})=-8.5\ \text{eV}$\quad (exacto $-13.6$ eV; error 37.5\,\%).
+\end{resultado}
+Es una cota superior, como debe ser. El error es grande porque la función se corta en $4a_0$ y no tiene cola exponencial.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 13. Oscilador con $e^{-\alpha|x|}$: la trampa del pico}
+\addcontentsline{toc}{subsection}{Ej.~13: Oscilador con función exponencial}
+\begin{enunciado}[Cuidado con la cinética]
+Estime el fundamental del oscilador armónico con $\psi=Ae^{-\alpha|x|}$.
+\end{enunciado}
+\sol $A^2=\alpha$. $\langle V\rangle=\frac12m\omega^2\cdot\frac{1}{2\alpha^2}=\frac{m\omega^2}{4\alpha^2}$.
+Cinética con la forma segura: $\langle T\rangle=\frac{\hbar^2}{2m}\int|\psi'|^2=\frac{\hbar^2\alpha^2}{2m}$.
+(Usar $-\frac{\hbar^2}{2m}\int\psi\psi''$ con $\psi''=\alpha^2\psi$ daría $-\frac{\hbar^2\alpha^2}{2m}<0$: falta el término $-2\alpha\psi\,\delta(x)$.)
+\[
+E(\alpha)=\frac{\hbar^2\alpha^2}{2m}+\frac{m\omega^2}{4\alpha^2},\qquad\alpha_0^2=\frac{m\omega}{\sqrt2\hbar}.
+\]
+\begin{resultado}
+$E_0\le\dfrac{\hbar\omega}{\sqrt2}\simeq0.707\,\hbar\omega$ (exacto $0.5\,\hbar\omega$). Con $(1+\alpha|x|)e^{-\alpha|x|}$, que no tiene pico, se obtiene $0.529\,\hbar\omega$.
+\end{resultado}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 14. Helio: carga efectiva}
+\addcontentsline{toc}{subsection}{Ej.~14: Helio, perturbaciones vs. variacional}
+\begin{enunciado}[Átomo de dos electrones]
+Estime el fundamental de un átomo de dos electrones (a) a primer orden en $e^2/r_{12}$ y (b) variacionalmente con
+$\psi=\frac{1}{\pi}\big(\frac{\alpha}{a}\big)^3e^{-\alpha(r_1+r_2)/a}$. Dato: $\langle e^2/r_{12}\rangle=\frac58\frac{\alpha e^2}{a}$ para esa función.
+\end{enunciado}
+\sol (a) $E=-Z^2\frac{e^2}{a}+\frac58\frac{Ze^2}{a}$. Para He: $-108.8+34.0=-74.8$ eV (exp.\ $-79.0$; error 5.3\,\%).
+
+(b) Escribiendo $\hat H_0$ como hidrogenoide de carga $\alpha$ más el resto, $(\alpha-Z)e^2(1/r_1+1/r_2)$, con $\langle1/r_i\rangle=\alpha/a$:
+\[
+E(\alpha)=\Big[-\alpha^2-2(Z-\alpha)\alpha+\tfrac58\alpha\Big]\frac{e^2}{a}=\Big[\alpha^2-2\Big(Z-\tfrac5{16}\Big)\alpha\Big]\frac{e^2}{a}.
+\]
+\begin{resultado}
+$\alpha_0=Z-\tfrac5{16}$,\quad $E=-\big(Z-\tfrac5{16}\big)^2\dfrac{e^2}{a}$. Para He: $-77.5$ eV (error 1.9\,\%).
+\end{resultado}
+\idea{el parámetro variacional describe el apantallamiento: cada electrón ve una carga $Z-\frac5{16}$.}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 15. Oscilador cuártico con gaussiana}
+\addcontentsline{toc}{subsection}{Ej.~15: Oscilador cuártico}
+\begin{enunciado}[Potencial $V=\lambda x^4$]
+Estime el fundamental de $V=\lambda x^4$ con $\psi=Ae^{-\alpha x^2/2}$.
+\end{enunciado}
+\sol $\langle x^2\rangle=\frac1{2\alpha}$, $\langle x^4\rangle=\frac{3}{4\alpha^2}$, $\langle T\rangle=\frac{\hbar^2}{2m}\alpha^2\langle x^2\rangle=\frac{\hbar^2\alpha}{4m}$:
+\[
+E(\alpha)=\frac{\hbar^2\alpha}{4m}+\frac{3\lambda}{4\alpha^2},\qquad\alpha_0^3=\frac{6m\lambda}{\hbar^2}.
+\]
+\begin{resultado}
+$E_0\le\frac38\,6^{1/3}\big(\hbar^4\lambda/m^2\big)^{1/3}\simeq0.681\,(\hbar^4\lambda/m^2)^{1/3}$ (exacto numérico $0.668$; error 2\,\%).
+\end{resultado}
+Verificación del virial ($s=4$): $E=\frac32\langle T\rangle$ en el mínimo. $\checkmark$
+
+%======================================================================
+\section{Método WKB}
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 16. Medio oscilador (una pared rígida)}
+\addcontentsline{toc}{subsection}{Ej.~16: Medio oscilador}
+\begin{enunciado}[Elegir la regla correcta]
+$V=\infty$ para $x\le0$ y $V=\frac12m\omega^2x^2$ para $x>0$. Halle $E_n$ con WKB.
+\end{enunciado}
+\sol Pared rígida en $0$ y punto blando en $a=\sqrt{2E/m\omega^2}$ $\Rightarrow$ regla $n+\frac34$:
+\[
+\int_0^a\sqrt{2mE-m^2\omega^2x^2}\,\dd x=m\omega\frac{\pi a^2}{4}=\frac{\pi E}{2\omega}=\Big(n+\frac34\Big)\pi\hbar .
+\]
+\begin{resultado}
+$E_n=\big(2n+\tfrac32\big)\hbar\omega$: exacto (son los niveles impares del oscilador completo).
+\end{resultado}
+Con la regla $n+\frac12$ se habría obtenido $(2n+1)\hbar\omega$, que es incorrecto.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 17. Potencial $V_0|x|$: WKB vs.\ variacional}
+\addcontentsline{toc}{subsection}{Ej.~17: Potencial lineal simétrico, WKB vs. variacional}
+\begin{enunciado}[Comparación de métodos]
+Para $V=V_0|x|$: (a) halle $E_n$ con WKB; (b) estime $E_0$ variacionalmente con una gaussiana; (c) compare con el exacto
+$E_0=0.809\,(\hbar^2V_0^2/m)^{1/3}$.
+\end{enunciado}
+\sol (a) Puntos de retorno: $V_0|x|=E\Rightarrow x=\pm E/V_0$. Sin paredes:
+\[
+2\int_0^{E/V_0}\sqrt{2m(E-V_0x)}\,\dd x=\frac{4\sqrt{2m}}{3V_0}E^{3/2}=\Big(n+\frac12\Big)\pi\hbar
+\;\Rightarrow\;E_n=\Big[\frac{3\pi\hbar V_0}{4\sqrt{2m}}\Big(n+\frac12\Big)\Big]^{2/3}.
+\]
+(b) $\psi=e^{-\alpha x^2}$: $\langle T\rangle=\frac{\hbar^2\alpha}{2m}$, $\langle|x|\rangle=\frac1{\sqrt{2\pi\alpha}}$; minimizando, $E=\frac32\big(\frac1{2\pi}\big)^{1/3}(\hbar^2V_0^2/m)^{1/3}$.
+\begin{resultado}
+$E_0^{\text{WKB}}=0.885$ ($+9.5\,\%$),\qquad $E_0^{\text{var}}=0.813$ ($+0.5\,\%$),\qquad exacto $0.809$\qquad (unidades $(\hbar^2V_0^2/m)^{1/3}$).
+\end{resultado}
+Para el fundamental gana el variacional; WKB mejora rápido con $n$ (menos de 1\,\% desde $n=1$) y da todo el espectro de una vez.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 18. Túnel por una barrera rectangular}
+\addcontentsline{toc}{subsection}{Ej.~18: Túnel por barrera rectangular}
+\begin{enunciado}[WKB vs.\ exacto]
+Estime $T$ para $V=V_0$ en $0<x<a$ (cero fuera), con $E<V_0$, y compare con el resultado exacto para $\kappa a\gg1$.
+\end{enunciado}
+\sol $\gamma=\frac1\hbar\int_0^a\sqrt{2m(V_0-E)}\,\dd x=\kappa a$, con $\kappa=\sqrt{2m(V_0-E)}/\hbar$.
+\begin{resultado}
+$T_{\text{WKB}}\simeq e^{-2\kappa a}$,\qquad $T_{\text{exacto}}\xrightarrow{\kappa a\gg1}\dfrac{16E(V_0-E)}{V_0^2}e^{-2\kappa a}$.
+\end{resultado}
+WKB acierta la exponencial, que es lo que domina; el prefactor es de orden uno. (Estrictamente, los bordes abruptos violan la
+condición de validez, pero el resultado da la escala correcta.)
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 19. Emisión fría (barrera triangular)}
+\addcontentsline{toc}{subsection}{Ej.~19: Emisión fría}
+\begin{enunciado}[Metal en un campo eléctrico]
+$V=0$ para $x<0$ y $V=V_0-e\mathcal Ex$ para $x>0$. Estime $T$ para un electrón de energía $E<V_0$.
+\end{enunciado}
+\sol Puntos de retorno: $x_1=0$ y $V_0-e\mathcal Ex_2=E\Rightarrow x_2=(V_0-E)/e\mathcal E$.
+\[
+\gamma=\frac{\sqrt{2m}}{\hbar}\int_0^{x_2}\sqrt{V_0-E-e\mathcal Ex}\,\dd x=\frac{\sqrt{2m}}{\hbar}\cdot\frac{2}{3e\mathcal E}(V_0-E)^{3/2}.
+\]
+\begin{resultado}
+$T\simeq\exp\!\Big[-\dfrac{4\sqrt{2m}}{3\hbar e\mathcal E}(V_0-E)^{3/2}\Big]$ (Fowler--Nordheim): crece exponencialmente con el campo.
+\end{resultado}
+Integral clave: $\int_0^{b/c}\sqrt{b-cx}\,\dd x=\frac{2b^{3/2}}{3c}$.
+
+%----------------------------------------------------------------------
+\subsection*{Ejercicio 20. Coulomb, estados $s$, con WKB}
+\addcontentsline{toc}{subsection}{Ej.~20: Niveles del hidrógeno con WKB}
+\begin{enunciado}[Fórmula de Bohr]
+Use WKB (tratando $r=0$ y el punto de retorno como paredes, como Zettili) para los niveles $s$ de $V=-Ze^2/r$.
+\end{enunciado}
+\sol Punto de retorno: $E=-Ze^2/a\Rightarrow a=-Ze^2/E$ ($E<0$). Con $r=ax$ e $\int_0^1\sqrt{1/x-1}\,\dd x=\frac\pi2$:
+\[
+\int_0^a\sqrt{2m\Big(E+\frac{Ze^2}{r}\Big)}\dd r=a\sqrt{-2mE}\,\frac\pi2=\pi Ze^2\sqrt{\frac{m}{-2E}}=n\pi\hbar .
+\]
+\begin{resultado}
+$E_n=-\dfrac{mZ^2e^4}{2\hbar^2n^2}$, la fórmula de Bohr exacta.
+\end{resultado}
+
+%======================================================================
+\section{Errores típicos y lista de control}
+
+\begin{ojo}[Antes de entregar, revisa]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Partículas idénticas:} ¿la función \emph{total} tiene la simetría correcta? Para fermiones con espín simétrico, la parte
+espacial debe ser antisimétrica, y viceversa. Para espín $j$: $(-1)^{2j-J}$.
+\item ¿Normalizaste con $\frac1{\sqrt2}$? (Si los dos estados son iguales, como $\phi_1\phi_1$, no va el $\frac1{\sqrt2}$.)
+\item Configuraciones de $N$ fermiones: cada estado espacial admite $2s+1$ partículas; para los excitados revisa \emph{todas} las formas
+de subir la energía en el menor salto.
+\item \textbf{Perturbaciones:} antes de calcular, revisa si el nivel es degenerado. Si lo es, no uses la fórmula no degenerada
+(los denominadores se anulan).
+\item Usa paridad y reglas de selección para anular elementos de matriz \emph{antes} de integrar.
+\item El segundo orden del fundamental es negativo; si te da positivo, hay un error de signo.
+\item \textbf{Variacional:} el resultado debe quedar \emph{por encima} del exacto. Si queda por debajo, hay un error.
+\item Si $\psi'$ es discontinua, usa $\frac{\hbar^2}{2m}\int|\psi'|^2$. En 3D no olvides el $r^2$ del elemento de volumen.
+\item Verifica el mínimo con el virial: $2\langle T\rangle=s\langle V\rangle$ para $V\propto r^s$.
+\item \textbf{WKB:} identifica cada extremo (blando o pared rígida) y elige $\frac12$, $\frac34$ o $1$.
+Puntos de retorno: $E=V(x)$.
+\item Túnel: los límites de $\gamma$ son los puntos de retorno \emph{dentro} de la barrera, y en el exponente va $2\gamma$.
+\end{enumerate}
+\end{ojo}
+
+\begin{clave}[Resultados para recordar de memoria]
+\begin{multicols}{2}
+\small
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Caja: $\varepsilon_1=\pi^2\hbar^2/2mL^2$; cubo: $3,6,9,11,12,14$ con $g=1,3,3,3,1,6$.
+\item Oscilador: $x=\sqrt{\hbar/2m\omega}(a+a^\dagger)$; $\langle x^2\rangle_n=\frac{\hbar}{2m\omega}(2n+1)$.
+\item $\mel{200}{z}{210}=-3a_0$; Stark $n=2$: $\pm3e\mathcal Ea_0$.
+\item He: perturbaciones $-74.8$ eV; variacional $Z_{\text{ef}}=Z-\frac5{16}$, $-77.5$ eV.
+\item Variacional H con $e^{-r/\alpha}$: exacto ($\alpha=a_0$).
+\item $\int_0^\infty x^ne^{-bx}\dd x=n!/b^{n+1}$; $\int_{-\infty}^{\infty}e^{-bx^2}\dd x=\sqrt{\pi/b}$.
+\item $\int_0^a\sqrt{a^2-x^2}\,\dd x=\pi a^2/4$; $\int_0^1\sqrt{1/x-1}\,\dd x=\pi/2$.
+\item WKB: $\frac12$ / $\frac34$ / $1$ según 0 / 1 / 2 paredes.
+\item $T\simeq e^{-2\gamma}$, $\gamma=\frac1\hbar\int\sqrt{2m(V-E)}\,\dd x$.
+\end{itemize}
+\end{multicols}
+\end{clave}
+
+\end{document}
