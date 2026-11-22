@@ -70,6 +70,7 @@ En la raíz de la carpeta están además los apuntes de clase y la pauta de corr
 - Guía de estudio de teoría de perturbaciones independiente del tiempo (repaso).
 - Guía de estudio de teoría de dispersión.
 - Examen de teoría de perturbaciones.
+- Erratas de la guía de perturbaciones y del examen (`Erratas_Teoria_de_Perturbaciones.tex` y PDF): Stark lineal en n = 2, nota del problema 5 y oscilador con λx³.
 
 ## Otras carpetas
 

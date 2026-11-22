@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newtcolorbox{dice}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{correcto}[1][]{enhanced,breakable,colback=verde!5,colframe=verde,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Erratas: Teoría de Perturbaciones}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Erratas}\\[4pt]
+\large Guía de Estudio de Teoría de Perturbaciones y Examen 3}
+\author{Mecánica Cuántica II}
+\date{}
+
+\AtBeginDocument{\spanishplainpercent}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent Este documento corrige tres errores en
+\emph{Teoría de Perturbaciones - Guía de Estudio.pdf} y en \emph{Examen 3 - Teoría de Perturbaciones.pdf}
+(ambos en \texttt{Prueba 3/}). Los elementos de matriz del hidrógeno se verificaron con integración simbólica y el
+resultado del oscilador con $\lambda\hat x^3$ con diagonalización numérica en una base truncada.
+
+\medskip
+\noindent\textbf{Convenciones.} Hidrógeno: $\psi_{nlm}$ con radio de Bohr $a_0$, unidades gaussianas
+($4\pi\varepsilon_0=1$). Oscilador: $\hat x=\sqrt{\hbar/2m\omega}\,(\hat a+\hat a^\dagger)$.
+
+%======================================================================
+\section{Efecto Stark lineal del nivel $n=2$ (Guía, Sec.~3.4, p.~12)}
+
+\begin{dice}[Lo que dice la guía]
+$d=\mel{2s}{\hat z}{2p_0}=-\dfrac{2^7\sqrt2}{3^5}\,a_0\approx-0{,}745\,a_0$, y por lo tanto $E^{(1)}=\pm e\mathcal E|d|\approx\pm0{,}745\,e\mathcal E a_0$.
+\end{dice}
+
+\noindent El valor $0{,}745\,a_0$ no es el elemento entre $2s$ y $2p_0$: es el elemento entre $1s$ y $2p_0$. Con
+\[
+R_{20}=\frac{1}{\sqrt2\,a_0^{3/2}}\Big(1-\frac{r}{2a_0}\Big)e^{-r/2a_0},\qquad
+R_{21}=\frac{1}{\sqrt{24}\,a_0^{3/2}}\frac{r}{a_0}e^{-r/2a_0},\qquad
+\int Y_{00}^*\cos\theta\,Y_{10}\,\dd\Omega=\frac{1}{\sqrt3},
+\]
+la integral radial da
+\begin{align*}
+\mel{200}{\hat z}{210}&=\frac{1}{\sqrt3}\int_0^\infty R_{20}R_{21}\,r^3\,\dd r
+=\frac{1}{\sqrt3}\cdot\frac{1}{\sqrt{48}\,a_0^4}\int_0^\infty\Big(1-\frac{r}{2a_0}\Big)r^4e^{-r/a_0}\dd r\\
+&=\frac{1}{12a_0^4}\big(24a_0^5-60a_0^5\big)=-3a_0 .
+\end{align*}
+
+\begin{correcto}[Versión corregida]
+En el subespacio $\{\ket{2s},\ket{2p_0}\}$:
+\[
+W=e\mathcal E\begin{pmatrix}0&-3a_0\\-3a_0&0\end{pmatrix}
+\quad\Longrightarrow\quad
+E^{(1)}=\pm3\,e\mathcal E a_0,\qquad
+\ket{\pm}=\frac{1}{\sqrt2}\big(\ket{2s}\mp\ket{2p_0}\big).
+\]
+Los estados $\ket{2p_{\pm1}}$ no se acoplan ($\Delta m=0$) y quedan con $E^{(1)}=0$. El nivel $n=2$ se separa en
+tres: $-3e\mathcal Ea_0$, $0$ (doble) y $+3e\mathcal Ea_0$.
+\end{correcto}
+
+\noindent\textit{Signo de los autovectores.} Como $\mel{2s}{\hat z}{2p_0}<0$, el estado de energía $+3e\mathcal Ea_0$ es
+$(\ket{2s}-\ket{2p_0})/\sqrt2$. Con la fase opuesta para $Y_{10}$ el signo se invierte; la energía no cambia.
+
+\medskip
+\noindent\textbf{El valor que sí es $0{,}745\,a_0$:}
+\[
+\mel{100}{\hat z}{210}=\frac{128\sqrt2}{243}\,a_0\approx0{,}745\,a_0 .
+\]
+Este elemento aparece en la suma de segundo orden del fundamental (el término $n=2$), no en el Stark lineal.
+
+%======================================================================
+\section{Nota del Examen 3, Problema 5}
+
+\begin{dice}[Lo que dice el examen]
+Nota: $\bra{1s}\hat z\ket{2s}=-\dfrac{2^7\sqrt2}{3^5}\,a_0\approx-0{,}745\,a_0$.
+\end{dice}
+
+\noindent El número es correcto, pero la etiqueta no. $\mel{1s}{\hat z}{2s}$ es \textbf{cero}: $1s$ y $2s$ son pares
+y $\hat z$ es impar, así que la integral angular $\int Y_{00}^*\cos\theta\,Y_{00}\,\dd\Omega$ se anula. El valor
+$0{,}745\,a_0$ corresponde a $\mel{1s}{\hat z}{2p_0}$.
+
+\begin{correcto}[Nota corregida]
+\[
+\mel{1s}{\hat z}{2s}=0,\qquad
+\mel{1s}{\hat z}{2p_0}=\frac{128\sqrt2}{243}\,a_0\approx0{,}745\,a_0,\qquad
+\mel{2s}{\hat z}{2p_0}=-3a_0 .
+\]
+\end{correcto}
+
+\noindent\textbf{Respuestas afectadas.}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{(a)} $E^{(1)}_{1s}=e\mathcal E\mel{1s}{\hat z}{1s}=0$ por paridad. Sin cambios.
+\item \textbf{(b)} $E^{(2)}_{1s}=e^2\mathcal E^2\sum_{n\ge2}\dfrac{|\mel{1s}{\hat z}{n\,1\,0}|^2}{E_1-E_n}=-\dfrac94\,a_0^3\mathcal E^2$
+(resultado exacto, Dalgarno--Lewis). Solo los estados $np_0$ contribuyen. Si se usa únicamente el término $2p_0$ se
+obtiene $-\dfrac{(0{,}745)^2a_0^2e^2\mathcal E^2}{\tfrac38\,e^2/a_0}\approx-1{,}48\,a_0^3\mathcal E^2$, que
+subestima el valor exacto.
+\item \textbf{(c)} Con el elemento correcto, $E^{(1)}=\pm3e\mathcal Ea_0$ (Sección~1), no $\pm0{,}745\,e\mathcal Ea_0$.
+\end{itemize}
+
+%======================================================================
+\section{Oscilador con $\hat H'=\lambda\hat x^3$ (Guía, Sec.~2.4, Ejemplo~2, pp.~9--10)}
+
+\begin{dice}[Lo que dice la guía]
+$\mel{1}{\hat x^3}{0}=\sqrt6\,\big(\tfrac{\hbar}{2m\omega}\big)^{3/2}$, el mismo valor que $\mel{3}{\hat x^3}{0}$.
+Con ese elemento el resultado de $E_0^{(2)}$ también sale incorrecto.
+\end{dice}
+
+\noindent Aplicando $(\hat a+\hat a^\dagger)$ tres veces sobre $\ket0$:
+\[
+\ket0\ \to\ \ket1\ \to\ \ket0+\sqrt2\ket2\ \to\ \ket1+\sqrt2\big(\sqrt2\ket1+\sqrt3\ket3\big)=3\ket1+\sqrt6\ket3 .
+\]
+\[
+\Longrightarrow\quad
+\mel{1}{\hat x^3}{0}=3\Big(\frac{\hbar}{2m\omega}\Big)^{3/2},\qquad
+\mel{3}{\hat x^3}{0}=\sqrt6\Big(\frac{\hbar}{2m\omega}\Big)^{3/2}.
+\]
+
+\begin{correcto}[Versión corregida]
+\[
+E_0^{(1)}=\lambda\mel{0}{\hat x^3}{0}=0\quad(\text{paridad}),
+\]
+\[
+E_0^{(2)}=\lambda^2\Big(\frac{\hbar}{2m\omega}\Big)^3\left[\frac{9}{-\hbar\omega}+\frac{6}{-3\hbar\omega}\right]
+=-\frac{11\lambda^2}{\hbar\omega}\Big(\frac{\hbar}{2m\omega}\Big)^3
+=-\frac{11}{8}\,\frac{\lambda^2\hbar^2}{m^3\omega^4}.
+\]
+\end{correcto}
+
+\noindent\textbf{Comprobación numérica.} Con $\hbar=m=\omega=1$ la suma de segundo orden da $-1{,}3750$, igual a
+$-11/8$.
+
+\medskip
+\noindent\textbf{Útil para el Examen 3, Problema 4.} Con los mismos elementos:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $E_1^{(1)}=\lambda\mel{1}{\hat x^3}{1}=0$ (también por paridad).
+\item Corrección de primer orden al fundamental:
+\[
+\ket{0^{(1)}}=\sum_{k\neq0}\frac{\lambda\mel{k}{\hat x^3}{0}}{E_0-E_k}\ket k
+=-\frac{\lambda}{\hbar\omega}\Big(\frac{\hbar}{2m\omega}\Big)^{3/2}\left[3\ket1+\frac{\sqrt6}{3}\ket3\right].
+\]
+\end{itemize}
+
+\end{document}
