@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newtcolorbox{clave}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{resultado}{enhanced,breakable,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\uu}{\ket{{\uparrow\uparrow}}}
+\newcommand{\dw}{\ket{{\downarrow\downarrow}}}
+\newcommand{\ud}{\ket{{\uparrow\downarrow}}}
+\newcommand{\du}{\ket{{\downarrow\uparrow}}}
+\newcommand{\sol}{\par\smallskip\noindent\textbf{Solución.}\ }
+\newcommand{\parte}[1]{\par\smallskip\noindent\textbf{(#1)}\ }
+\newcommand{\idea}[1]{\par\smallskip\noindent{\color{gris}\textit{Idea clave:} #1}\par}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Partículas idénticas + perturbaciones}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Partículas idénticas y perturbaciones independientes del tiempo}\\[4pt]
+\large Problemas combinados resueltos\\[2pt]
+\normalsize Incluye el problema de la evaluación del semestre anterior}
+\author{Mecánica Cuántica II}
+\date{}
+
+\AtBeginDocument{\spanishplainpercent}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Cómo usar este documento.} El Problema 1 reconstruye y resuelve en detalle el problema de la evaluación
+anterior: dos partículas de espín $\tfrac12$ en orbitales $\phi_a\neq\phi_b$ con
+$\hat H_p=\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y}$. Como no se recuerda qué estado se pedía, se calculan todos y se
+responden las preguntas más probables (fundamental, estados en base acoplada y desacoplada, valores esperados y evolución
+temporal). Los Problemas 2 a 6 combinan los dos temas de otras formas típicas. Todos los resultados se verificaron
+numéricamente (diagonalización exacta en Python).
+
+\tableofcontents
+
+%======================================================================
+\section*{Estrategia general}
+\addcontentsline{toc}{section}{Estrategia general}
+
+\begin{clave}[Receta para «partículas idénticas + perturbación»]
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Niveles de $\hat H_0$ y su degeneración.} Con dos partículas en orbitales distintos $a\neq b$ y espín
+$\tfrac12$ hay $2\times2=4$ estados (fermiones):
+\[
+\Psi_S(\vec r_1,\vec r_2)\,\chi_{00},\qquad \Psi_A(\vec r_1,\vec r_2)\,\chi_{1M}\ (M=1,0,-1),
+\]
+\[
+\Psi_{S/A}=\tfrac{1}{\sqrt2}\big[\phi_a(\vec r_1)\phi_b(\vec r_2)\pm\phi_b(\vec r_1)\phi_a(\vec r_2)\big].
+\]
+Si $a=b$ solo existe $\Psi=\phi_a\phi_a$ con el singlete.
+\item \textbf{Revisar que $\hat H'$ sea admisible:} debe ser simétrico bajo intercambio, $[\hat H',\hat P_{12}]=0$.
+\item \textbf{Separar el problema.} Si $\hat H'$ actúa solo sobre el espín, no conecta partes espaciales distintas
+($\braket{\Psi_S}{\Psi_A}=0$): basta diagonalizarlo dentro de cada sector de espín. Si actúa solo en el espacio, da
+$\mathcal J\pm\mathcal K$ (integrales directa e intercambio).
+\item \textbf{Elegir la base buena.} Si $\hat H'$ conmuta con $\hat S^2$ (o con $\hat P_{12}$), la base
+$\{\Psi_S\chi_{00},\Psi_A\chi_{1M}\}$ ya diagonaliza, salvo quizás dentro del triplete. Lo que quede se diagonaliza con la
+ecuación secular.
+\item \textbf{Comprobar:} traza de la matriz = suma de las correcciones; número total de estados conservado.
+\end{enumerate}
+\end{clave}
+
+\begin{clave}[Herramientas de espín que se usan siempre]
+\[
+\hat S_x=\tfrac12(\hat S_++\hat S_-),\qquad \hat S_y=\tfrac1{2i}(\hat S_+-\hat S_-),\qquad
+\hat S_+\ket\downarrow=\hbar\ket\uparrow,\quad \hat S_-\ket\uparrow=\hbar\ket\downarrow,
+\]
+\[
+\hat{\vec S}_1\cdot\hat{\vec S}_2=\tfrac12\big(\hat S^2-\hat S_1^2-\hat S_2^2\big)
+=\tfrac12\big[S(S+1)-s_1(s_1+1)-s_2(s_2+1)\big]\hbar^2,
+\]
+\[
+\chi_{11}=\uu,\quad \chi_{10}=\tfrac1{\sqrt2}(\ud+\du),\quad \chi_{1,-1}=\dw,\quad \chi_{00}=\tfrac1{\sqrt2}(\ud-\du).
+\]
+Dos espines $j$ iguales: $\hat P_{12}^{\text{espín}}\ket{S,M}=(-1)^{2j-S}\ket{S,M}$.
+\end{clave}
+
+%======================================================================
+\section{Problema de la evaluación anterior}
+
+\begin{enunciado}[Problema 1. Dos electrones en orbitales distintos con $\hat H_p=\alpha(\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y})$]
+Dos electrones (fermiones idénticos de espín $\tfrac12$) se mueven en un potencial externo y no interactúan entre sí.
+Ocupan dos orbitales ortonormales distintos $\phi_a$ y $\phi_b$ de $\hat h=\hat p^2/2m+V(\vec r)$, con energías
+$\varepsilon_a$ y $\varepsilon_b$. Se agrega la perturbación
+\[
+\hat H_p=\alpha\big(\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y}\big)
+\]
+(en el enunciado original, $\alpha=1$).
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Escriba los estados de orden cero y la degeneración del nivel.
+\item Muestre que $\hat H_p$ es un hamiltoniano admisible para partículas idénticas y escríbalo con $\hat S_\pm$.
+\item Encuentre las energías.
+\item Encuentre los estados propios completos (espacio $\times$ espín) y el estado fundamental.
+\item ¿El resultado es solo de primer orden o es exacto? ¿$\hat H_p$ conmuta con $\hat S^2$ y con $\hat S_z$?
+\item En el estado fundamental calcule $\langle\hat S_z\rangle$, $\langle\hat S^2\rangle$ y la probabilidad de
+encontrar ambos espines hacia arriba.
+\item Agregue la repulsión $\hat V_{12}=e^2/|\vec r_1-\vec r_2|$ a primer orden. ¿Cuál es ahora el fundamental?
+\item Si en $t=0$ el sistema está en $\Psi_A\uu$, encuentre el estado en el tiempo $t$.
+\item ¿Qué cambia si ambos electrones están en el mismo orbital ($a=b$)?
+\end{enumerate}
+\end{enunciado}
+
+\parte{a} \textbf{Estados de orden cero.} El nivel $E^{(0)}=\varepsilon_a+\varepsilon_b$ tiene
+$2\cdot2=4$ estados antisimétricos:
+\[
+\ket{1}=\Psi_S\,\chi_{00},\qquad \ket{2}=\Psi_A\,\chi_{11},\qquad \ket{3}=\Psi_A\,\chi_{10},\qquad \ket{4}=\Psi_A\,\chi_{1,-1}.
+\]
+Parte espacial simétrica con singlete, y antisimétrica con triplete: la función total siempre es antisimétrica.
+\textbf{Degeneración 4.} (Para partículas distinguibles serían 8 estados: $\phi_a(1)\phi_b(2)$ y $\phi_b(1)\phi_a(2)$, cada
+uno con 4 de espín.)
+
+\parte{b} \textbf{Admisibilidad.} Intercambiar $1\leftrightarrow2$ transforma
+$\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y}$ en $\hat S_{2x}\hat S_{1y}+\hat S_{1x}\hat S_{2y}$: el mismo operador. Por
+lo tanto $\hat P_{12}\hat H_p\hat P_{12}^{-1}=\hat H_p$ y $[\hat H_p,\hat P_{12}]=0$.
+
+Con $\hat S_\pm$:
+\begin{align*}
+\hat S_{1x}\hat S_{2y}+\hat S_{1y}\hat S_{2x}
+&=\frac{1}{4i}\Big[(\hat S_{1+}+\hat S_{1-})(\hat S_{2+}-\hat S_{2-})+(\hat S_{1+}-\hat S_{1-})(\hat S_{2+}+\hat S_{2-})\Big]\\
+&=\frac{1}{4i}\Big[2\hat S_{1+}\hat S_{2+}-2\hat S_{1-}\hat S_{2-}\Big]
+=\frac{1}{2i}\Big(\hat S_{1+}\hat S_{2+}-\hat S_{1-}\hat S_{2-}\Big).
+\end{align*}
+Los términos cruzados $\hat S_{1+}\hat S_{2-}$ y $\hat S_{1-}\hat S_{2+}$ se cancelan. Solo sobreviven los que suben o
+bajan \textbf{ambos} espines: $\hat H_p$ cambia $M$ en $\pm2$.
+
+\parte{c} \textbf{Energías.} Como $\hat H_p$ actúa solo en el espín y $\braket{\Psi_S}{\Psi_A}=0$, los elementos entre
+$\ket1$ y $\ket{2,3,4}$ son cero. Basta con la acción sobre el espín:
+\[
+\hat S_{1+}\hat S_{2+}\dw=\hbar^2\uu,\qquad \hat S_{1-}\hat S_{2-}\uu=\hbar^2\dw,
+\]
+y cualquier otra combinación da cero (por ejemplo, $\hat S_{1+}\hat S_{2+}\ud=0$). Entonces
+\begin{gather*}
+\hat H_p\,\chi_{11}=\frac{\alpha}{2i}\big(-\hbar^2\big)\chi_{1,-1}=\frac{i\alpha\hbar^2}{2}\chi_{1,-1},\qquad
+\hat H_p\,\chi_{1,-1}=\frac{\alpha}{2i}\hbar^2\chi_{11}=-\frac{i\alpha\hbar^2}{2}\chi_{11},\\
+\hat H_p\,\chi_{10}=\hat H_p\,\chi_{00}=0 .
+\end{gather*}
+En la base $\{\ket1,\ket2,\ket3,\ket4\}$:
+\[
+H_p=\frac{\alpha\hbar^2}{2}\begin{pmatrix}0&0&0&0\\0&0&0&-i\\0&0&0&0\\0&i&0&0\end{pmatrix}.
+\]
+El bloque $\{\ket2,\ket4\}$ es $\tfrac{\alpha\hbar^2}{2}\sigma_y$, con autovalores $\pm\tfrac{\alpha\hbar^2}{2}$.
+Comprobación: traza $=0=\tfrac{\alpha\hbar^2}2-\tfrac{\alpha\hbar^2}2+0+0$.
+
+\begin{resultado}
+\[
+E=\varepsilon_a+\varepsilon_b+\begin{cases}
++\dfrac{\alpha\hbar^2}{2} & (1\ \text{estado})\\[6pt]
+0 & (2\ \text{estados: }\Psi_A\chi_{10}\ \text{y}\ \Psi_S\chi_{00})\\[4pt]
+-\dfrac{\alpha\hbar^2}{2} & (1\ \text{estado})
+\end{cases}
+\]
+La degeneración 4 se rompe parcialmente: queda un nivel doble.
+\end{resultado}
+
+\parte{d} \textbf{Estados propios.} Los autovectores de $\sigma_y$ son $(1,\pm i)/\sqrt2$:
+\begin{resultado}
+\begin{align*}
+E_+&=\varepsilon_a+\varepsilon_b+\tfrac{\alpha\hbar^2}{2}: &
+\Psi_+&=\frac{1}{\sqrt2}\big[\phi_a(1)\phi_b(2)-\phi_b(1)\phi_a(2)\big]\;\frac{1}{\sqrt2}\big(\uu+i\dw\big),\\
+E_0&=\varepsilon_a+\varepsilon_b: &
+&\Psi_A\,\tfrac{1}{\sqrt2}\big(\ud+\du\big)\quad\text{y}\quad\Psi_S\,\tfrac{1}{\sqrt2}\big(\ud-\du\big),\\
+E_-&=\varepsilon_a+\varepsilon_b-\tfrac{\alpha\hbar^2}{2}: &
+\Psi_-&=\frac{1}{\sqrt2}\big[\phi_a(1)\phi_b(2)-\phi_b(1)\phi_a(2)\big]\;\frac{1}{\sqrt2}\big(\uu-i\dw\big).
+\end{align*}
+\end{resultado}
+\noindent Comprobación de $\Psi_-$: $\hat H_p(\uu-i\dw)=\tfrac{i\alpha\hbar^2}{2}\dw-i\big(-\tfrac{i\alpha\hbar^2}{2}\big)\uu
+=-\tfrac{\alpha\hbar^2}{2}(\uu-i\dw)$. \checkmark
+
+\noindent\textbf{Fundamental} (con $\alpha>0$, como en el original): $\Psi_-$, con energía
+$\varepsilon_a+\varepsilon_b-\tfrac{\alpha\hbar^2}{2}$. Si $\alpha<0$, el fundamental es $\Psi_+$.
+
+\idea{la parte espacial del fundamental es antisimétrica porque el espín vive en el triplete. Es un estado de triplete
+($S=1$) pero \emph{no} es autoestado de $\hat S_z$: mezcla $M=+1$ y $M=-1$.}
+
+\parte{e} \textbf{¿Exacto? ¿Simetrías?} $\hat H_p$ actúa solo en el espín y los estados de orden cero ya son autoestados
+exactos de $\hat h_1+\hat h_2$. Por eso el hamiltoniano completo es diagonal por bloques y el resultado es
+\textbf{exacto}, no solo de primer orden. (En una base espacial completa, $\hat H_p$ no conecta orbitales distintos.)
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $[\hat H_p,\hat S^2]=0$: $\hat H_p$ no mezcla el singlete con el triplete (se ve en la matriz: $\ket1$ está
+desacoplado).
+\item $[\hat H_p,\hat S_z]\neq0$: $\hat H_p$ cambia $M$ en $\pm2$. Por eso los estados buenos no son $\chi_{11}$ y
+$\chi_{1,-1}$.
+\end{itemize}
+\textit{Interpretación.} Rotando los ejes $45^\circ$ en torno a $z$ ($x'=(x+y)/\sqrt2$, $y'=(y-x)/\sqrt2$):
+\[
+\hat S_{1x}\hat S_{2y}+\hat S_{1y}\hat S_{2x}=\hat S_{1x'}\hat S_{2x'}-\hat S_{1y'}\hat S_{2y'} .
+\]
+Es un acoplamiento anisótropo en el plano $xy$, por eso conserva $S^2$ pero no $S_z$.
+
+\parte{f} \textbf{Valores esperados en $\Psi_-$.} Con $\chi_-=\tfrac1{\sqrt2}(\uu-i\dw)$:
+\[
+\langle\hat S_z\rangle=\tfrac12(\hbar)+\tfrac12(-\hbar)=0,\qquad
+\langle\hat S^2\rangle=1\cdot2\,\hbar^2=2\hbar^2\ (\text{es triplete}),\qquad
+P(\uparrow\uparrow)=\Big|\tfrac{1}{\sqrt2}\Big|^2=\tfrac12 .
+\]
+También $\langle\hat S_{1z}\rangle=\langle\hat S_{2z}\rangle=0$. Además
+$\langle\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y}\rangle=-\tfrac{\hbar^2}{2}$, coherente con $E_-$.
+
+\parte{g} \textbf{Con repulsión coulombiana.} $\hat V_{12}$ es simétrico y solo espacial. En el subespacio degenerado
+$\mel{\Psi_S}{\hat V_{12}}{\Psi_A}=0$ (el integrando es impar bajo $1\leftrightarrow2$), así que su matriz ya es diagonal:
+\[
+\mel{\Psi_{S/A}}{\hat V_{12}}{\Psi_{S/A}}=\mathcal J\pm\mathcal K,\qquad
+\mathcal J=\!\int\!\frac{e^2|\phi_a(\vec r_1)|^2|\phi_b(\vec r_2)|^2}{|\vec r_1-\vec r_2|},\quad
+\mathcal K=\!\int\!\frac{e^2\phi_a^*(\vec r_1)\phi_b^*(\vec r_2)\phi_b(\vec r_1)\phi_a(\vec r_2)}{|\vec r_1-\vec r_2|}.
+\]
+Como $\hat V_{12}$ y $\hat H_p$ actúan en espacios distintos, las correcciones se suman:
+\begin{resultado}
+\[
+\text{Triplete }(\Psi_A):\ E=\varepsilon_a+\varepsilon_b+\mathcal J-\mathcal K+\Big\{-\tfrac{\alpha\hbar^2}{2},\ 0,\ +\tfrac{\alpha\hbar^2}{2}\Big\},
+\qquad
+\text{Singlete }(\Psi_S):\ E=\varepsilon_a+\varepsilon_b+\mathcal J+\mathcal K .
+\]
+\end{resultado}
+\noindent Con $\mathcal K>0$ y $\alpha>0$, el fundamental sigue siendo $\Psi_-$, ahora a
+$\varepsilon_a+\varepsilon_b+\mathcal J-\mathcal K-\tfrac{\alpha\hbar^2}{2}$, separado del singlete por
+$2\mathcal K+\tfrac{\alpha\hbar^2}{2}$. A diferencia de (e), aquí el resultado de $\hat V_{12}$ sí es solo de primer orden.
+
+\parte{h} \textbf{Evolución temporal.} $\uu=\tfrac1{\sqrt2}(\chi_++\chi_-)$, con
+$\chi_\pm=\tfrac1{\sqrt2}(\uu\pm i\dw)$. Con $\theta=\alpha\hbar t/2$ y omitiendo la fase global
+$e^{-i(\varepsilon_a+\varepsilon_b)t/\hbar}$:
+\[
+\chi(t)=\tfrac1{\sqrt2}\big(e^{-i\theta}\chi_++e^{i\theta}\chi_-\big)
+=\cos\theta\,\uu+\sin\theta\,\dw .
+\]
+\begin{resultado}
+\[
+\Psi(t)=e^{-i(\varepsilon_a+\varepsilon_b)t/\hbar}\,\Psi_A\Big[\cos\!\Big(\frac{\alpha\hbar t}{2}\Big)\uu+\sin\!\Big(\frac{\alpha\hbar t}{2}\Big)\dw\Big],
+\qquad P_{\uparrow\uparrow\to\downarrow\downarrow}(t)=\sin^2\!\Big(\frac{\alpha\hbar t}{2}\Big).
+\]
+\end{resultado}
+\noindent La parte espacial no cambia y el sistema nunca sale del triplete: oscila entre $\uu$ y $\dw$ con periodo
+$2\pi/(\alpha\hbar)$.
+
+\parte{i} \textbf{Mismo orbital.} Si $a=b$, la parte espacial $\phi_a(1)\phi_a(2)$ es simétrica y el espín debe ser
+singlete: un solo estado, $E=2\varepsilon_a$. Como $\hat H_p\chi_{00}=0$, \textbf{no hay corrección}. El efecto de
+$\hat H_p$ aparece solo cuando el triplete está permitido, es decir, con orbitales distintos.
+
+\begin{ojo}[Errores típicos en este problema]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Diagonalizar en la base $\{\uu,\ud,\du,\dw\}$ sin simetrizar. Da los mismos autovalores de espín, pero los estados
+$\ud$ y $\du$ no tienen simetría definida y no se pueden combinar con una sola parte espacial.
+\item Combinar $\Psi_S$ con el triplete (o $\Psi_A$ con el singlete): la función total no sería antisimétrica.
+\item Olvidar el factor $1/i$ al pasar $\hat S_y$ a $\hat S_\pm$: cambia la fase relativa de los autovectores
+($\pm i$, no $\pm1$).
+\item Decir que $\chi_{11}$ es estado propio: $\hat H_p$ no conmuta con $\hat S_z$.
+\end{itemize}
+\end{ojo}
+
+\begin{enunciado}[Variante para practicar]
+Repita el problema con $\hat H_p'=\alpha(\hat S_{1x}\hat S_{2x}-\hat S_{1y}\hat S_{2y})$.
+\par\smallskip\noindent\textit{Respuesta:} $\hat H_p'=\tfrac{\alpha}{2}(\hat S_{1+}\hat S_{2+}+\hat S_{1-}\hat S_{2-})$;
+mismas energías $\pm\tfrac{\alpha\hbar^2}{2}$, $0$, $0$, pero estados $\Psi_A\tfrac{1}{\sqrt2}(\uu\pm\dw)$ (fase real).
+\end{enunciado}
+
+%======================================================================
+\section{Problemas combinados}
+
+%----------------------------------------------------------------------
+\subsection*{Problema 2. Acoplamiento $\hat{\vec S}_1\cdot\hat{\vec S}_2$, campo magnético y Coulomb}
+\addcontentsline{toc}{subsection}{Problema 2. Acoplamiento $S_1\cdot S_2$, campo magnético y Coulomb}
+
+\begin{enunciado}
+Los mismos dos electrones del Problema 1 (orbitales $\phi_a\neq\phi_b$) con
+\[
+\hat H'=\hat V_{12}+\frac{A}{\hbar^2}\,\hat{\vec S}_1\cdot\hat{\vec S}_2+\omega_0\big(\hat S_{1z}+\hat S_{2z}\big),\qquad A>0,\ \omega_0>0 .
+\]
+(a) Encuentre los niveles a primer orden en términos de $\mathcal J$ y $\mathcal K$. (b) Dibuje el diagrama de niveles.
+(c) ¿Para qué valor de $\omega_0$ el singlete deja de ser el fundamental (suponiendo que lo era en $\omega_0=0$)?
+\end{enunciado}
+
+\sol Los tres términos conmutan con $\hat S^2$ y con $\hat S_z$, así que la base $\{\Psi_S\chi_{00},\Psi_A\chi_{1M}\}$
+ya es la buena: no hay nada que diagonalizar. Con
+$\hat{\vec S}_1\cdot\hat{\vec S}_2=\tfrac12[S(S+1)-\tfrac32]\hbar^2$, que vale $\tfrac{\hbar^2}{4}$ en el triplete y
+$-\tfrac{3\hbar^2}{4}$ en el singlete:
+\begin{resultado}
+\[
+E_{S=0}=\varepsilon_a+\varepsilon_b+\mathcal J+\mathcal K-\tfrac34A,\qquad
+E_{S=1,M}=\varepsilon_a+\varepsilon_b+\mathcal J-\mathcal K+\tfrac14A+M\hbar\omega_0\quad(M=1,0,-1).
+\]
+\end{resultado}
+\parte{b} Sin campo: dos niveles separados por $E_{S=1}-E_{S=0}=A-2\mathcal K$. Con campo: el triplete se abre en tres
+niveles equiespaciados en $\hbar\omega_0$; el singlete no se mueve.
+
+\parte{c} El singlete es el fundamental en $\omega_0=0$ si $A>2\mathcal K$. El nivel $M=-1$ lo cruza cuando
+\[
+\mathcal J-\mathcal K+\tfrac14A-\hbar\omega_0=\mathcal J+\mathcal K-\tfrac34A\quad\Longrightarrow\quad
+\hbar\omega_0=A-2\mathcal K .
+\]
+Para $\hbar\omega_0>A-2\mathcal K$ el fundamental es $\Psi_A\dw$.
+
+\idea{comparado con el Problema 1, aquí la perturbación conmuta con $\hat S_z$ y la base acoplada sirve tal cual. En el
+Problema 1 hubo que diagonalizar un bloque $2\times2$ porque $\hat H_p$ cambia $M$.}
+
+%----------------------------------------------------------------------
+\subsection*{Problema 3. Interacción de contacto en la caja: fermiones vs bosones}
+\addcontentsline{toc}{subsection}{Problema 3. Interacción de contacto en la caja}
+
+\begin{enunciado}
+Dos partículas idénticas de masa $m$ en una caja $[0,L]$, con $\phi_n=\sqrt{2/L}\sin(n\pi x/L)$ y
+$\varepsilon_n=n^2\varepsilon_1$. Interactúan con $\hat V=g\,\delta(x_1-x_2)$, $g>0$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Fermiones de espín $\tfrac12$: energía del fundamental a primer orden.
+\item Fermiones de espín $\tfrac12$: primer nivel excitado ($n=1,2$). Degeneración y cómo se rompe.
+\item Bosones de espín 0: repita (a) y (b).
+\item Compare con partículas distinguibles en el nivel $(1,2)$.
+\end{enumerate}
+Datos: $\int_0^L\sin^4\tfrac{\pi x}{L}\dd x=\tfrac{3L}{8}$, $\int_0^L\sin^2\tfrac{\pi x}{L}\sin^2\tfrac{2\pi x}{L}\dd x=\tfrac{L}{4}$.
+\end{enunciado}
+
+\sol Para cualquier función espacial,
+$\mel{\Psi}{\delta(x_1-x_2)}{\Psi}=\int_0^L|\Psi(x,x)|^2\dd x$. Solo importa el valor sobre la diagonal $x_1=x_2$.
+
+\parte{a} Fundamental: ambos en $n=1$, espacial simétrica $\phi_1(x_1)\phi_1(x_2)$, espín singlete (no degenerado).
+\[
+E^{(1)}=g\int_0^L\phi_1^4\,\dd x=g\,\frac{4}{L^2}\cdot\frac{3L}{8}=\frac{3g}{2L}
+\quad\Longrightarrow\quad E_0\simeq2\varepsilon_1+\frac{3g}{2L}.
+\]
+
+\parte{b} Nivel $\varepsilon_1+\varepsilon_2=5\varepsilon_1$: cuatro estados, $\Psi_S\chi_{00}$ y $\Psi_A\chi_{1M}$.
+$\hat V$ conmuta con $\hat P_{12}$ y no actúa en el espín, así que esta base ya es la buena.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Triplete: $\Psi_A(x,x)=0$, así que $E^{(1)}=0$. Las partículas nunca están en el mismo punto y no sienten el
+contacto.
+\item Singlete: $\Psi_S(x,x)=\sqrt2\,\phi_1(x)\phi_2(x)$, así que
+$E^{(1)}=2g\int_0^L\phi_1^2\phi_2^2\,\dd x=2g\cdot\frac{4}{L^2}\cdot\frac{L}{4}=\frac{2g}{L}$.
+\end{itemize}
+\begin{resultado}
+\[
+E_{\text{triplete}}=5\varepsilon_1\ (\times3),\qquad E_{\text{singlete}}=5\varepsilon_1+\frac{2g}{L}\ (\times1).
+\]
+La degeneración 4 se rompe en $3+1$.
+\end{resultado}
+
+\parte{c} Bosones de espín 0: solo funciones espaciales simétricas.
+Fundamental: $2\varepsilon_1+\frac{3g}{2L}$ (igual que en (a)). Nivel $(1,2)$: un solo estado, $\Psi_S$, con
+$5\varepsilon_1+\frac{2g}{L}$.
+
+\parte{d} Distinguibles: el nivel $(1,2)$ es doble, $\{\phi_1(x_1)\phi_2(x_2),\ \phi_2(x_1)\phi_1(x_2)\}$, y los cuatro
+elementos de la matriz valen $g\int\phi_1^2\phi_2^2=g/L$:
+\[
+W=\frac{g}{L}\begin{pmatrix}1&1\\1&1\end{pmatrix}\ \Longrightarrow\ E^{(1)}=\frac{2g}{L}\ \text{en}\ \Psi_S,\qquad
+E^{(1)}=0\ \text{en}\ \Psi_A .
+\]
+\idea{incluso con partículas distinguibles, la perturbación degenerada elige las combinaciones simétrica y antisimétrica,
+porque $\hat V$ es simétrico. La diferencia con partículas idénticas es \emph{cuáles estados existen} y con qué espín:
+para fermiones el estado que no siente el contacto es el triplete (la «fuerza de intercambio»).}
+
+%----------------------------------------------------------------------
+\subsection*{Problema 4. Dos electrones en un oscilador con acoplamiento $\lambda x_1x_2$}
+\addcontentsline{toc}{subsection}{Problema 4. Dos electrones en un oscilador con acoplamiento $\lambda x_1x_2$}
+
+\begin{enunciado}
+Dos electrones en un oscilador 1D de frecuencia $\omega$, con $\hat H'=\lambda\hat x_1\hat x_2$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Fundamental: muestre que $E^{(1)}=0$ y calcule $E^{(2)}$.
+\item Primer excitado (un electrón en $n=0$ y otro en $n=1$): correcciones de primer orden para singlete y triplete.
+\item Compruebe con la solución exacta en modos normales.
+\end{enumerate}
+Use $\hat x=\sqrt{\hbar/2m\omega}\,(\hat a+\hat a^\dagger)$ y defina $x_0^2=\hbar/2m\omega$.
+\end{enunciado}
+
+\parte{a} Fundamental: $\phi_0(x_1)\phi_0(x_2)\chi_{00}$, energía $\hbar\omega$, no degenerado.
+\[
+E^{(1)}=\lambda\mel{0}{\hat x}{0}^2=0 .
+\]
+Para el segundo orden, $\hat x_1\hat x_2\ket{0,0}=x_0^2\ket{1,1}$ (solo conecta con $\ket{1,1}$, que también es simétrico
+y va con el singlete). Con $E_{00}-E_{11}=-2\hbar\omega$:
+\begin{resultado}
+\[
+E^{(2)}=\frac{\lambda^2x_0^4}{-2\hbar\omega}=-\frac{\lambda^2\hbar}{8m^2\omega^3},\qquad
+E_0\simeq\hbar\omega-\frac{\lambda^2\hbar}{8m^2\omega^3}.
+\]
+\end{resultado}
+
+\parte{b} Nivel $2\hbar\omega$: cuatro estados, $\Psi_S\chi_{00}$ y $\Psi_A\chi_{1M}$, con
+$\Psi_{S/A}=\tfrac1{\sqrt2}[\phi_0(x_1)\phi_1(x_2)\pm\phi_1(x_1)\phi_0(x_2)]$.
+$\hat H'$ es simétrico y no actúa en el espín: la base ya es la buena.
+\[
+\mel{\Psi_{S/A}}{\hat x_1\hat x_2}{\Psi_{S/A}}
+=\underbrace{\mel0x0\mel1x1}_{\text{directo}=0}\ \pm\ \underbrace{\mel0x1\mel1x0}_{\text{intercambio}=x_0^2}
+=\pm x_0^2 .
+\]
+\begin{resultado}
+\[
+E_{\text{singlete}}\simeq2\hbar\omega+\frac{\lambda\hbar}{2m\omega},\qquad
+E_{\text{triplete}}\simeq2\hbar\omega-\frac{\lambda\hbar}{2m\omega}\ (\times3).
+\]
+\end{resultado}
+\noindent Aquí toda la separación viene del término de intercambio: el directo es cero por paridad.
+
+\parte{c} \textbf{Exacto.} Con $X_\pm=(x_1\pm x_2)/\sqrt2$,
+$\tfrac12m\omega^2(x_1^2+x_2^2)+\lambda x_1x_2=\tfrac12m\omega_+^2X_+^2+\tfrac12m\omega_-^2X_-^2$, con
+$\omega_\pm^2=\omega^2\pm\lambda/m$. Sea $\epsilon=\lambda/m\omega^2$:
+\[
+E_{\text{fund}}=\tfrac{\hbar}{2}(\omega_++\omega_-)=\hbar\omega\Big(1-\frac{\epsilon^2}{8}+\dots\Big)
+=\hbar\omega-\frac{\lambda^2\hbar}{8m^2\omega^3}+\dots\ \checkmark
+\]
+Un cuanto en el modo $X_+$ (simétrico bajo $1\leftrightarrow2$) suma $\hbar\omega_+\simeq\hbar\omega+\tfrac{\lambda\hbar}{2m\omega}$:
+es el singlete. Un cuanto en $X_-$ (antisimétrico) suma $\hbar\omega_-\simeq\hbar\omega-\tfrac{\lambda\hbar}{2m\omega}$:
+es el triplete. \checkmark
+
+\idea{la simetría de intercambio del modo normal ($X_+$ par, $X_-$ impar) fija con qué espín va cada nivel.}
+
+%----------------------------------------------------------------------
+\subsection*{Problema 5. Dos bosones de espín 1 con $\hat{\vec S}_1\cdot\hat{\vec S}_2$}
+\addcontentsline{toc}{subsection}{Problema 5. Dos bosones de espín 1 con $S_1\cdot S_2$}
+
+\begin{enunciado}
+Dos bosones idénticos de espín 1 ocupan orbitales distintos $\phi_a\neq\phi_b$ y tienen la interacción
+\[
+\hat H'=\hat V_{12}+\frac{A}{\hbar^2}\,\hat{\vec S}_1\cdot\hat{\vec S}_2 \qquad(\hat V_{12}\ \text{espacial y simétrico}).
+\]
+(a) Clasifique los $9\times2$ estados según su simetría. (b) Encuentre los niveles y sus degeneraciones.
+(c) ¿Qué pasa si $a=b$?
+\end{enunciado}
+
+\parte{a} $1\otimes1=2\oplus1\oplus0$ y $\hat P_{12}^{\text{espín}}\ket{S,M}=(-1)^{2-S}\ket{S,M}$: $S=2,0$ son simétricos
+(5+1 estados) y $S=1$ es antisimétrico (3 estados). Para bosones la función total es simétrica:
+\[
+\Psi_S\otimes\{S=2,\,S=0\}\quad(6\ \text{estados}),\qquad \Psi_A\otimes\{S=1\}\quad(3\ \text{estados}).
+\]
+Total: 9 estados (las otras 9 combinaciones del producto tienen simetría total impar y no existen).
+
+\parte{b} Con $\hat{\vec S}_1\cdot\hat{\vec S}_2=\tfrac12[S(S+1)-4]\hbar^2$: $+\hbar^2$ ($S=2$), $-\hbar^2$ ($S=1$),
+$-2\hbar^2$ ($S=0$). Y $\hat V_{12}$ da $\mathcal J+\mathcal K$ en $\Psi_S$ y $\mathcal J-\mathcal K$ en $\Psi_A$:
+\begin{resultado}
+\[
+\begin{array}{lll}
+S=2: & E=\varepsilon_a+\varepsilon_b+\mathcal J+\mathcal K+A & (\times5)\\
+S=1: & E=\varepsilon_a+\varepsilon_b+\mathcal J-\mathcal K-A & (\times3)\\
+S=0: & E=\varepsilon_a+\varepsilon_b+\mathcal J+\mathcal K-2A & (\times1)
+\end{array}
+\]
+\end{resultado}
+\noindent Comprobación: traza de $\hat{\vec S}_1\cdot\hat{\vec S}_2$ en los 9 estados de espín
+$=5(1)+3(-1)+1(-2)=0$. \checkmark
+
+\parte{c} Si $a=b$, solo existe $\Psi_S=\phi_a\phi_a$: quedan $S=2$ y $S=0$ (6 estados $=\tfrac{3\cdot4}{2}$), con
+$E=2\varepsilon_a+\mathcal J_{aa}+A$ y $E=2\varepsilon_a+\mathcal J_{aa}-2A$.
+
+%----------------------------------------------------------------------
+\subsection*{Problema 6. Preguntas conceptuales cortas}
+\addcontentsline{toc}{subsection}{Problema 6. Preguntas conceptuales cortas}
+
+\begin{enunciado}
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item ¿Cuáles de estos operadores pueden ser perturbaciones de dos partículas \emph{idénticas}?
+(i) $\hat S_{1z}-\hat S_{2z}$; (ii) $\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y}$;
+(iii) $\hat S_{1x}\hat S_{2y}-\hat S_{1y}\hat S_{2x}$; (iv) $\hat x_1^2+\hat x_2^2$.
+\item En el Problema 1, $\Psi_S\chi_{00}$ y $\Psi_A\chi_{10}$ quedan degenerados después de la perturbación. ¿Por qué
+$\hat H_p$ no los mezcla, si son degenerados?
+\item Dos partículas \emph{distinguibles} de espín $\tfrac12$ en orbitales $a\neq b$ con
+$\hat H'=\beta(\hat S_{1z}-\hat S_{2z})$. ¿Qué estados mezcla y cuáles son las energías?
+\item ¿Por qué, en el helio excitado $1s\,2s$, el triplete queda más abajo que el singlete?
+\end{enumerate}
+\end{enunciado}
+
+\parte{a} Hay que revisar si el operador queda igual bajo $1\leftrightarrow2$:
+(i) cambia de signo: \textbf{no}. (ii) queda igual: \textbf{sí}. (iii) es $(\hat{\vec S}_1\times\hat{\vec S}_2)_z$, cambia de
+signo: \textbf{no}. (iv) queda igual: \textbf{sí}. Un operador antisimétrico conectaría estados de simetría total
+distinta, que en un sistema de idénticas no existen.
+
+\parte{b} Ambos son autoestados del mismo autovalor, y además $\hat H_p$ conmuta con $\hat S^2$, que los distingue
+($S=0$ y $S=1$). Por el atajo de la perturbación degenerada, la base de autoestados de $\hat S^2$ ya es buena. Más directo:
+$\mel{\Psi_S\chi_{00}}{\hat H_p}{\Psi_A\chi_{10}}=\braket{\Psi_S}{\Psi_A}\mel{\chi_{00}}{\hat H_p}{\chi_{10}}=0$.
+
+\parte{c} Con partículas distinguibles el operador es válido. $(\hat S_{1z}-\hat S_{2z})\chi_{10}=\hbar\chi_{00}$ y
+$(\hat S_{1z}-\hat S_{2z})\chi_{00}=\hbar\chi_{10}$: mezcla singlete con $M=0$ del triplete, y da cero en $\uu$ y $\dw$.
+Para cada función espacial: autovalores $\pm\beta\hbar$ (estados $\ud$ y $\du$) y $0$ (doble). Es el ejemplo de un
+operador que rompe $\hat S^2$.
+
+\parte{d} El triplete tiene parte espacial antisimétrica, que se anula en $\vec r_1=\vec r_2$: los electrones se evitan y
+la repulsión media baja. A primer orden, $E=E^{(0)}+\mathcal J\mp\mathcal K$ con $\mathcal K>0$, y el triplete se lleva
+$-\mathcal K$.
+
+%======================================================================
+\section*{Formulario mínimo}
+\addcontentsline{toc}{section}{Formulario mínimo}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{4.6cm}p{11.2cm}}
+\toprule
+Operador & Resultado en el sector de dos espines $\tfrac12$\\
+\midrule
+$\hat{\vec S}_1\cdot\hat{\vec S}_2$ & $\tfrac{\hbar^2}{4}$ (triplete), $-\tfrac{3\hbar^2}{4}$ (singlete)\\
+$\hat S_{1x}\hat S_{2y}+\hat S_{1y}\hat S_{2x}$ & $\tfrac1{2i}(\hat S_{1+}\hat S_{2+}-\hat S_{1-}\hat S_{2-})$; autovalores $\pm\tfrac{\hbar^2}2$ en $\tfrac1{\sqrt2}(\uu\pm i\dw)$; 0 en $\chi_{10}$, $\chi_{00}$\\
+$\hat S_{1x}\hat S_{2x}-\hat S_{1y}\hat S_{2y}$ & $\tfrac12(\hat S_{1+}\hat S_{2+}+\hat S_{1-}\hat S_{2-})$; autovalores $\pm\tfrac{\hbar^2}2$ en $\tfrac1{\sqrt2}(\uu\pm\dw)$\\
+$\hat S_{1x}\hat S_{2x}+\hat S_{1y}\hat S_{2y}$ & $\tfrac12(\hat S_{1+}\hat S_{2-}+\hat S_{1-}\hat S_{2+})$; $\tfrac{\hbar^2}2$ en $\chi_{10}$, $-\tfrac{\hbar^2}2$ en $\chi_{00}$, 0 en $\uu$, $\dw$\\
+$\hat S_{1z}\hat S_{2z}$ & $\tfrac{\hbar^2}{4}$ en $\uu,\dw$; $-\tfrac{\hbar^2}{4}$ en $\chi_{10},\chi_{00}$\\
+Perturbación espacial simétrica & $\mathcal J+\mathcal K$ en $\Psi_S$ (singlete), $\mathcal J-\mathcal K$ en $\Psi_A$ (triplete)\\
+$g\,\delta(x_1-x_2)$ & $0$ en $\Psi_A$; $g\int|\Psi_S(x,x)|^2\dd x$ en $\Psi_S$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
