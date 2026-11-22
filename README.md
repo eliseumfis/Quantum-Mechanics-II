@@ -48,7 +48,7 @@ El repositorio está organizado según las tres evaluaciones del curso. Cada car
 | `Métodos de aproximación/` | Zettili, cap. 9: variacional y WKB | Apunte, solucionario, `cap9_visualizaciones.py` y figuras |
 | `Tensores Irreducibles/` | Operadores tensoriales y teorema de Wigner–Eckart | Guía y formulario (`.tex` y PDF), ejercicios de átomos y del hidrógeno con n = 2, y visualizaciones |
 
-En la raíz de la carpeta están además los apuntes de clase, la pauta de corrección de la prueba y `Problemas_Combinados_Identicas_Perturbaciones` (`.tex` y PDF): el problema de la evaluación anterior (dos espín ½ en orbitales distintos con $\hat H_p=\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y}$) resuelto en detalle, más cinco problemas que combinan partículas idénticas y perturbaciones.
+En la raíz de la carpeta están además los apuntes de clase, la pauta de corrección de la prueba y `Problemas_Combinados_Identicas_Perturbaciones` (`.tex` y PDF): el problema de la evaluación anterior (dos espín ½ en orbitales distintos con $\hat H_p=\hat S_{1x}\hat S_{2y}+\hat S_{2x}\hat S_{1y}$) resuelto en detalle, más cinco problemas que combinan partículas idénticas y perturbaciones. Como paso previo, `Calentamiento_Zettili_Identicas_Perturbaciones` (`.tex` y PDF) resuelve los problemas del Zettili de ambos temas (8.1–8.5 y 9.1–9.5, 9.11, 9.12, 9.16, 9.17).
 
 ### Prueba 3 — Perturbaciones dependientes del tiempo y aplicaciones
 
