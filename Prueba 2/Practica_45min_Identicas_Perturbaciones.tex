@@ -1,0 +1,456 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newtcolorbox{clave}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{resultado}{enhanced,breakable,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\uu}{\ket{{\uparrow\uparrow}}}
+\newcommand{\dw}{\ket{{\downarrow\downarrow}}}
+\newcommand{\ud}{\ket{{\uparrow\downarrow}}}
+\newcommand{\du}{\ket{{\downarrow\uparrow}}}
+\newcommand{\parte}[1]{\par\smallskip\noindent\textbf{(#1)}\ }
+\newcommand{\idea}[1]{\par\smallskip\noindent{\color{gris}\textit{Idea clave:} #1}\par}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Práctica de 45 minutos}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{\textbf{Partículas idénticas y perturbaciones}\\[4pt]
+\large Práctica tipo prueba: cuatro problemas de 45 minutos con solución}
+\author{Mecánica Cuántica II}
+\date{}
+
+\AtBeginDocument{\spanishplainpercent}
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Cómo usar este documento.} Cada problema está pensado para unos 45 minutos, como un problema de prueba.
+Ninguno usa una interacción espacial entre las partículas del tipo $V(|x_1-x_2|)$. Las perturbaciones son de espín
+(como en la evaluación anterior), de un cuerpo ($W(x_1)+W(x_2)$) o mezclan espacio y espín. Primero vienen todos los
+enunciados juntos, para resolverlos sin ver la solución. Las soluciones están en la segunda parte, y al final hay una
+tabla de respuestas rápidas. Todos los resultados se verificaron numéricamente (diagonalización exacta en Python).
+
+\tableofcontents
+
+%======================================================================
+\section{Enunciados}
+
+\begin{enunciado}[Problema 1 (45 min). Espín: término que cambia $M$ en $\pm2$ más campo magnético]
+Dos electrones sin interacción ocupan dos orbitales ortonormales distintos $\phi_a$ y $\phi_b$ de un mismo potencial,
+con energías $\varepsilon_a\neq\varepsilon_b$. Se agrega
+\[
+\hat H_p=\alpha\big(\hat S_{1x}\hat S_{2x}-\hat S_{1y}\hat S_{2y}\big)+b\,\big(\hat S_{1z}+\hat S_{2z}\big),\qquad \alpha,b>0 .
+\]
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Escriba los estados de orden cero (espacio $\times$ espín) y la degeneración del nivel.
+\item Muestre que $\hat H_p$ es admisible para partículas idénticas y escriba el primer término con $\hat S_\pm$.
+\item Arme la matriz $4\times4$ de $\hat H_p$ y encuentre las energías.
+\item Encuentre los autoestados (use un ángulo de mezcla $\theta$) y el estado fundamental.
+\item Calcule $\langle\hat S_z\rangle$ en el fundamental. Revise los límites $\alpha\to0$ y $b\to0$.
+\item Si $b\gg\alpha\hbar$, trate el término en $\alpha$ como perturbación de los niveles Zeeman. Calcule la corrección
+de segundo orden al fundamental y compárela con el resultado exacto.
+\item ¿El resultado de (c) es de primer orden o exacto? Justifique.
+\end{enumerate}
+\end{enunciado}
+
+\begin{enunciado}[Problema 2 (45 min). Caja cuadrada con perturbación de un cuerpo]
+Dos electrones sin interacción están en una caja cuadrada $0\le x,y\le L$ de paredes infinitas. Se agrega el potencial
+externo (de un cuerpo)
+\[
+\hat H_p=\frac{\lambda}{L^2}\big(x_1y_1+x_2y_2\big),\qquad \lambda>0 .
+\]
+Datos: $u_{n_xn_y}=\frac2L\sin\frac{n_x\pi x}{L}\sin\frac{n_y\pi y}{L}$,
+$\varepsilon_{n_xn_y}=\varepsilon\,(n_x^2+n_y^2)$ con $\varepsilon=\frac{\pi^2\hbar^2}{2mL^2}$,
+$\int_0^L x\,\phi_n^2\,\dd x=\frac L2$ y $\int_0^L x\,\phi_1\phi_2\,\dd x=-\frac{16L}{9\pi^2}$, donde
+$\phi_n=\sqrt{2/L}\,\sin(n\pi x/L)$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item \emph{Una partícula:} corrija a primer orden el nivel $(1,1)$ y el nivel doble $\{(2,1),(1,2)\}$. ¿Cuáles son
+los orbitales buenos?
+\item Estado fundamental de los dos electrones: estado, degeneración y energía a primer orden.
+\item Primer nivel excitado de los dos electrones: configuraciones, degeneración, energías a primer orden y
+degeneración que queda. Muestre que en este problema no hay término de intercambio.
+\item Repita (b) y (c) para dos bosones de espín 0 y para dos electrones con el mismo espín ($\uu$).
+\end{enumerate}
+\end{enunciado}
+
+\begin{enunciado}[Problema 3 (45 min). Oscilador en un gradiente de campo magnético]
+Dos electrones sin interacción están en un oscilador 1D de frecuencia $\omega$ y en un campo con gradiente, que agrega
+\[
+\hat H_p=-\kappa\big(\hat x_1\hat S_{1z}+\hat x_2\hat S_{2z}\big),\qquad \kappa>0 .
+\]
+Use $\hat x=x_0(\hat a+\hat a^\dagger)$ con $x_0^2=\hbar/2m\omega$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Muestre que $\hat H_p$ es admisible. ¿Conmuta con $\hat S_z$ total? ¿Con $\hat S^2$ total?
+\item Estado fundamental sin perturbar y su corrección de primer orden.
+\item Corrección de segundo orden al fundamental. ¿Qué estados intermedios contribuyen y por qué?
+\item Corrección de primer orden al \emph{estado} fundamental.
+\item Resuelva el problema exacto completando el cuadrado y compare con (c) y (d).
+\item ¿Qué le pasa al primer nivel excitado (un electrón en $n=0$ y otro en $n=1$)?
+\end{enumerate}
+\end{enunciado}
+
+\begin{enunciado}[Problema 4 (45 min). Tres electrones en una caja: determinante de Slater]
+Tres electrones sin interacción están en una caja 1D $[0,L]$, con $\phi_n=\sqrt{2/L}\,\sin(n\pi x/L)$ y
+$\varepsilon_n=n^2\varepsilon_1$. Se agrega una perturbación de un cuerpo:
+\[
+\hat H_p=\sum_{i=1}^{3}\Big[g\,\delta\big(x_i-\tfrac L2\big)+b\,\hat S_{iz}\Big],\qquad g,b>0 .
+\]
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Configuración del fundamental sin perturbar, energía y degeneración. Escriba uno de los estados como determinante
+de Slater.
+\item Para dos partículas en un determinante de Slater con espín-orbitales $u_\alpha,u_\beta$, muestre que
+$\langle W(1)+W(2)\rangle=W_{\alpha\alpha}+W_{\beta\beta}$. (Para tres vale lo mismo: se suman los orbitales
+ocupados.)
+\item Energías del nivel fundamental a primer orden.
+\item Lo mismo para el primer nivel excitado.
+\item Repita (a), (c) y (d) para tres bosones de espín 0 y para tres electrones con todos los espines hacia arriba.
+\end{enumerate}
+\end{enunciado}
+
+\newpage
+%======================================================================
+\section{Solución del Problema 1}
+
+\parte{a} \textbf{Estados de orden cero.} Los orbitales son distintos, así que hay $2\cdot2=4$ estados antisimétricos
+con energía $\varepsilon_a+\varepsilon_b$:
+\[
+\ket1=\Psi_S\chi_{00},\qquad \ket2=\Psi_A\chi_{11},\qquad \ket3=\Psi_A\chi_{10},\qquad \ket4=\Psi_A\chi_{1,-1},
+\]
+\[
+\Psi_{S/A}=\tfrac1{\sqrt2}\big[\phi_a(1)\phi_b(2)\pm\phi_b(1)\phi_a(2)\big].
+\]
+\textbf{Degeneración 4.}
+
+\parte{b} \textbf{Admisibilidad.} Al intercambiar $1\leftrightarrow2$, $\hat S_{1x}\hat S_{2x}\to\hat S_{2x}\hat S_{1x}
+=\hat S_{1x}\hat S_{2x}$ (operadores de partículas distintas conmutan), igual con $y$, y $\hat S_{1z}+\hat S_{2z}$ es
+simétrico. Entonces $[\hat H_p,\hat P_{12}]=0$: es admisible.
+
+\textbf{Forma con $\hat S_\pm$.} Con $\hat S_\pm=\hat S_x\pm i\hat S_y$:
+\[
+\hat S_{1+}\hat S_{2+}=\hat S_{1x}\hat S_{2x}-\hat S_{1y}\hat S_{2y}+i(\hat S_{1x}\hat S_{2y}+\hat S_{1y}\hat S_{2x}),
+\]
+\[
+\hat S_{1-}\hat S_{2-}=\hat S_{1x}\hat S_{2x}-\hat S_{1y}\hat S_{2y}-i(\hat S_{1x}\hat S_{2y}+\hat S_{1y}\hat S_{2x}).
+\]
+Sumando:
+\[
+\hat H_p=\frac{\alpha}{2}\big(\hat S_{1+}\hat S_{2+}+\hat S_{1-}\hat S_{2-}\big)+b\,\hat S_z .
+\]
+El primer término cambia $M$ en $\pm2$; el segundo es diagonal en $M$.
+
+\parte{c} \textbf{Matriz.} $\hat H_p$ actúa solo en el espín y $\braket{\Psi_S}{\Psi_A}=0$, así que $\ket1$ no se
+acopla con los demás. En el espín:
+\[
+\hat S_{1+}\hat S_{2+}\dw=\hbar^2\uu,\qquad \hat S_{1-}\hat S_{2-}\uu=\hbar^2\dw,\qquad
+\hat S_{1\pm}\hat S_{2\pm}\ud=\hat S_{1\pm}\hat S_{2\pm}\du=0 .
+\]
+Así $\hat H_p\chi_{00}=\hat H_p\chi_{10}=0$ (además $M=0$ anula el término Zeeman), y
+$\mel{\uparrow\uparrow}{\hat H_p}{\downarrow\downarrow}=\frac{\alpha\hbar^2}{2}$. En la base $\{\ket1,\ket2,\ket3,\ket4\}$:
+\[
+H_p=\begin{pmatrix}0&0&0&0\\0&\hbar b&0&\frac{\alpha\hbar^2}{2}\\0&0&0&0\\0&\frac{\alpha\hbar^2}{2}&0&-\hbar b\end{pmatrix}.
+\]
+Los estados $\ket1$ y $\ket3$ dan $E^{(1)}=0$. El bloque $\{\ket2,\ket4\}$:
+\[
+\det\begin{pmatrix}\hbar b-E&\frac{\alpha\hbar^2}{2}\\\frac{\alpha\hbar^2}{2}&-\hbar b-E\end{pmatrix}
+=E^2-\hbar^2b^2-\frac{\alpha^2\hbar^4}{4}=0 .
+\]
+\begin{resultado}
+\[
+E_\pm=\varepsilon_a+\varepsilon_b\pm\Delta,\qquad \Delta=\hbar\sqrt{b^2+\Big(\frac{\alpha\hbar}{2}\Big)^2},
+\qquad E_0=\varepsilon_a+\varepsilon_b\ \ (\text{doble: }\Psi_S\chi_{00},\ \Psi_A\chi_{10}).
+\]
+\end{resultado}
+
+\parte{d} \textbf{Autoestados.} El bloque es
+$\Delta\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$ con
+\[
+\cos2\theta=\frac{\hbar b}{\Delta},\qquad \sin2\theta=\frac{\alpha\hbar^2}{2\Delta},\qquad
+\tan2\theta=\frac{\alpha\hbar}{2b}.
+\]
+Para $+\Delta$, la primera fila de $(H-\Delta)\vec v=0$ da $(\cos2\theta-1)v_2+\sin2\theta\,v_4=0$, es decir
+$-2\sin^2\theta\,v_2+2\sin\theta\cos\theta\,v_4=0$ y $v_4=\tan\theta\,v_2$. Para $-\Delta$ sale el vector ortogonal:
+\[
+\Psi_+=\Psi_A\big(\cos\theta\,\uu+\sin\theta\,\dw\big),\qquad
+\Psi_-=\Psi_A\big(-\sin\theta\,\uu+\cos\theta\,\dw\big).
+\]
+\textbf{Fundamental:} $\Psi_-$, con energía $\varepsilon_a+\varepsilon_b-\Delta$. Es no degenerado.
+
+\parte{e} En $\Psi_-$, $\uu$ aporta $+\hbar$ con probabilidad $\sin^2\theta$ y $\dw$ aporta $-\hbar$ con probabilidad
+$\cos^2\theta$:
+\[
+\langle\hat S_z\rangle=\hbar(\sin^2\theta-\cos^2\theta)=-\hbar\cos2\theta=-\frac{\hbar b}{\sqrt{b^2+(\alpha\hbar/2)^2}} .
+\]
+\textbf{Límites.} Si $\alpha\to0$: $\theta\to0$, $\Psi_-\to\Psi_A\dw$ y $\langle\hat S_z\rangle\to-\hbar$ (Zeeman
+puro). Si $b\to0$: $\theta\to\pi/4$, $\Psi_-\to\Psi_A(\dw-\uu)/\sqrt2$ y $\langle\hat S_z\rangle\to0$, igual que en el
+problema de la evaluación anterior.
+
+\parte{f} \textbf{Segundo orden.} Sin el término en $\alpha$ los niveles Zeeman son $+\hbar b$ ($\uu$), $0$ (doble) y
+$-\hbar b$ ($\dw$). El fundamental $\Psi_A\dw$ es no degenerado y solo se acopla con $\Psi_A\uu$:
+\[
+E^{(2)}=\frac{|\alpha\hbar^2/2|^2}{-\hbar b-\hbar b}=-\frac{\alpha^2\hbar^3}{8b}.
+\]
+Exacto: $-\Delta=-\hbar b\sqrt{1+\frac{\alpha^2\hbar^2}{4b^2}}\approx-\hbar b-\frac{\alpha^2\hbar^3}{8b}$. Coinciden.
+
+\parte{g} \textbf{Es exacto.} $\hat H_0$ actúa solo en el espacio y $\hat H_p$ solo en el espín, así que conmutan, y
+$\hat H_p$ no saca a ningún estado del subespacio de 4 estados. No hay correcciones de orden superior.
+
+\idea{con campo, el bloque $2\times2$ deja de tener diagonal nula y la mezcla deja de ser 50--50. El ángulo $\theta$
+mide la competencia entre el término que cambia $M$ en $\pm2$ y el Zeeman.}
+
+%======================================================================
+\section{Solución del Problema 2}
+
+\parte{a} \textbf{Una partícula.} El elemento de matriz se factoriza: $\mel{n_x'n_y'}{\hat W}{n_xn_y}
+=\frac{\lambda}{L^2}\mel{n_x'}{x}{n_x}\mel{n_y'}{y}{n_y}$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Nivel $(1,1)$, no degenerado: $W_{11,11}=\frac{\lambda}{L^2}\cdot\frac L2\cdot\frac L2=\frac\lambda4$.
+\item Nivel $\{(2,1),(1,2)\}$, degenerado: diagonal $\frac\lambda4$ y
+\[
+W_{21,12}=\frac{\lambda}{L^2}\mel2x1\mel1y2=\frac{\lambda}{L^2}\Big(\frac{16L}{9\pi^2}\Big)^2
+=\frac{256\lambda}{81\pi^4}\equiv\delta\approx0{,}0324\,\lambda .
+\]
+La matriz $\begin{pmatrix}\lambda/4&\delta\\\delta&\lambda/4\end{pmatrix}$ da $\frac\lambda4\pm\delta$ con los
+orbitales buenos
+\[
+u_\pm=\tfrac1{\sqrt2}\big(u_{21}\pm u_{12}\big).
+\]
+\end{itemize}
+
+\parte{b} \textbf{Fundamental.} Los dos electrones en $u_{11}$: la parte espacial $u_{11}(1)u_{11}(2)$ es simétrica, así
+que el espín es singlete. No degenerado, $E^{(0)}=2\varepsilon_{11}=4\varepsilon$:
+\[
+E^{(1)}=\mel{11,11}{\hat W(1)+\hat W(2)}{11,11}=W_{11,11}+W_{11,11}=\frac\lambda2 .
+\]
+
+\parte{c} \textbf{Primer excitado.} Un electrón en $a=u_{11}$ y el otro en $b=u_{21}$ o $c=u_{12}$:
+$E^{(0)}=2\varepsilon+5\varepsilon=7\varepsilon$. Para cada par $(a,b)$ o $(a,c)$ hay $\Psi_S\chi_{00}$ y
+$\Psi_A\chi_{1M}$: $2\times4=8$ estados. \textbf{Degeneración 8.}
+
+\textbf{No hay término de intercambio.} Para un operador de un cuerpo,
+\[
+\mel{ab}{\hat W_1+\hat W_2}{ba}=\mel a{\hat W}b\braket ba+\braket ab\mel b{\hat W}a=0,
+\]
+porque en cada término hay un factor $\braket ab=0$ \emph{sin} operador (la otra partícula no siente $\hat W$). Aquí sí
+vale la ortogonalidad. Los elementos que sobreviven son
+\[
+\mel{ab}{\hat W_1+\hat W_2}{ab}=W_{aa}+W_{bb}=\frac\lambda2,\qquad
+\mel{ab}{\hat W_1+\hat W_2}{ac}=\braket aa\,W_{bc}=\delta .
+\]
+En cada sector de espín (singlete o cada $\chi_{1M}$) queda la misma matriz $\begin{pmatrix}\lambda/2&\delta\\\delta&\lambda/2\end{pmatrix}$:
+\begin{resultado}
+\[
+E=7\varepsilon+\frac\lambda2\pm\frac{256\lambda}{81\pi^4},\qquad\text{cada una 4 veces degenerada
+(1 singlete + 3 triplete).}
+\]
+Configuraciones: $(u_{11},u_+)$ para el signo $+$ y $(u_{11},u_-)$ para el signo $-$.
+\end{resultado}
+Atajo: para una perturbación de un cuerpo basta corregir los orbitales (parte a) y sumar las energías de los orbitales
+ocupados. La simetría solo decide qué combinaciones de orbitales y espín están permitidas.
+
+\begin{ojo}[Un elemento que no entra]
+$\mel{u_{11}}{\hat W}{u_{21}}=\frac{\lambda}{L^2}\mel1x2\mel1y1\neq0$, pero conecta niveles distintos
+($2\varepsilon$ y $5\varepsilon$). Contribuye recién a segundo orden, no a la matriz de primer orden.
+\end{ojo}
+
+\parte{d} \textbf{Bosones de espín 0.} La parte espacial debe ser simétrica.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Fundamental: $u_{11}u_{11}$, $E=4\varepsilon+\frac\lambda2$.
+\item Primer excitado: solo $\Psi_S$ para $(a,b)$ y $(a,c)$, 2 estados. $E=7\varepsilon+\frac\lambda2\pm\delta$, cada
+uno no degenerado.
+\end{itemize}
+\textbf{Electrones con el mismo espín ($\uu$).} El espín es simétrico, así que la parte espacial debe ser antisimétrica
+y $u_{11}u_{11}$ está prohibido (Pauli). El estado más bajo es el nivel $7\varepsilon$ con $\Psi_A$: 2 estados,
+$E=7\varepsilon+\frac\lambda2\pm\delta$. El fundamental polarizado es $7\varepsilon+\frac\lambda2-\delta$.
+
+%======================================================================
+\section{Solución del Problema 3}
+
+\parte{a} Al intercambiar $1\leftrightarrow2$, $\hat x_1\hat S_{1z}\leftrightarrow\hat x_2\hat S_{2z}$: la suma es
+simétrica y $\hat H_p$ es admisible. Conviene reescribirlo:
+\[
+\hat x_1\hat S_{1z}+\hat x_2\hat S_{2z}=\tfrac12(\hat x_1+\hat x_2)(\hat S_{1z}+\hat S_{2z})
++\tfrac12(\hat x_1-\hat x_2)(\hat S_{1z}-\hat S_{2z}).
+\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Cada término conserva $S_{1z}+S_{2z}$, así que $[\hat H_p,\hat S_z]=0$.
+\item $\hat S_{1z}-\hat S_{2z}$ es antisimétrico y conecta $\chi_{00}$ con $\chi_{10}$, así que
+$[\hat H_p,\hat S^2]\neq0$. El segundo término es (antisimétrico en espacio)$\times$(antisimétrico en espín) =
+simétrico: es admisible, pero cambia a la vez la simetría espacial y la de espín.
+\end{itemize}
+
+\parte{b} Fundamental: los dos en $n=0$, parte espacial $\ket{00}$ simétrica, espín singlete:
+$\ket g=\ket{00}\chi_{00}$, $E^{(0)}=\hbar\omega$, no degenerado.
+\[
+E^{(1)}=-\kappa\Big[\mel0{\hat x}0\,\mel{\chi_{00}}{\hat S_{1z}}{\chi_{00}}
++\mel0{\hat x}0\,\mel{\chi_{00}}{\hat S_{2z}}{\chi_{00}}\Big]=0,\qquad\text{porque }\mel0{\hat x}0=0 .
+\]
+
+\parte{c} \textbf{Segundo orden.} Se aplica $\hat H_p$ sobre $\ket g$. Con $\hat x\ket0=x_0\ket1$,
+$\hat S_{1z}\chi_{00}=\frac\hbar2\chi_{10}$ y $\hat S_{2z}\chi_{00}=-\frac\hbar2\chi_{10}$:
+\[
+\hat H_p\ket g=-\kappa x_0\frac\hbar2\big(\ket{10}-\ket{01}\big)\chi_{10}
+=\frac{\kappa x_0\hbar}{\sqrt2}\,\ket A\chi_{10},\qquad \ket A=\tfrac1{\sqrt2}\big(\ket{01}-\ket{10}\big).
+\]
+Solo contribuye $\ket A\chi_{10}$: parte espacial antisimétrica con triplete $M=0$, un estado fermiónico permitido con
+energía $2\hbar\omega$. (El término $(\hat S_{1z}+\hat S_{2z})\chi_{00}=0$ no aporta.)
+\begin{resultado}
+\[
+E^{(2)}=\frac{|\kappa x_0\hbar/\sqrt2|^2}{\hbar\omega-2\hbar\omega}=-\frac{\kappa^2x_0^2\hbar}{2\omega}
+=-\frac{\kappa^2\hbar^2}{4m\omega^2}.
+\]
+\end{resultado}
+
+\parte{d} \textbf{Estado a primer orden.}
+\[
+\ket g\approx\ket{00}\chi_{00}+\frac{\kappa x_0\hbar/\sqrt2}{\hbar\omega-2\hbar\omega}\ket A\chi_{10}
+=\ket{00}\chi_{00}-\frac{\kappa x_0}{\sqrt2\,\omega}\,\ket A\chi_{10}.
+\]
+El fundamental deja de ser un singlete puro: adquiere una pequeña componente de triplete.
+
+\parte{e} \textbf{Solución exacta.} $\hat H$ es suma de hamiltonianos de una partícula. Para un electrón con
+$S_z=\sigma=\pm\frac\hbar2$:
+\[
+\hat h=\frac{\hat p^2}{2m}+\frac12m\omega^2x^2-\kappa\sigma x
+=\frac{\hat p^2}{2m}+\frac12m\omega^2(x-d_\sigma)^2-\frac{\kappa^2\sigma^2}{2m\omega^2},\qquad
+d_\sigma=\frac{\kappa\sigma}{m\omega^2}.
+\]
+Cada nivel de una partícula baja $\frac{\kappa^2\hbar^2}{8m\omega^2}$ para los dos espines, y el orbital se desplaza a
+la derecha ($\uparrow$) o a la izquierda ($\downarrow$). El fundamental pone un electrón en $n=0,\uparrow$ y otro en
+$n=0,\downarrow$:
+\[
+E_g=\hbar\omega-2\cdot\frac{\kappa^2\hbar^2}{8m\omega^2}=\hbar\omega-\frac{\kappa^2\hbar^2}{4m\omega^2}\ \checkmark
+\]
+\textbf{Estado.} A primer orden, $\phi_0(x\mp d)\approx\phi_0\pm c\,\phi_1$ con $c=\frac{d}{2x_0}=\frac{\kappa x_0}{2\omega}$.
+El determinante de Slater
+$\frac1{\sqrt2}\big[\phi_\uparrow(1)\phi_\downarrow(2)\ud-\phi_\downarrow(1)\phi_\uparrow(2)\du\big]$ da
+\[
+\ket{00}\chi_{00}+c\big(\ket{10}-\ket{01}\big)\chi_{10}=\ket{00}\chi_{00}-\sqrt2\,c\,\ket A\chi_{10},
+\qquad \sqrt2\,c=\frac{\kappa x_0}{\sqrt2\,\omega}\ \checkmark
+\]
+
+\parte{f} \textbf{Primer excitado.} Un electrón en $n=0$ y otro en $n=1$: 4 estados ($\ket S\chi_{00}$ y
+$\ket A\chi_{1M}$), $E^{(0)}=2\hbar\omega$. En la solución exacta todos bajan lo mismo,
+$-\frac{\kappa^2\hbar^2}{4m\omega^2}$, porque cada orbital baja igual sin importar $n$ ni el espín. \textbf{La
+degeneración 4 no se rompe.} A primer orden la matriz es cero (todos los elementos llevan $\mel n{\hat x}n=0$ o
+$\braket01=0$); el corrimiento aparece a segundo orden.
+
+\idea{una perturbación de un cuerpo que mezcla espacio y espín puede conectar singlete con triplete. Sigue siendo
+admisible porque es simétrica bajo el intercambio total, aunque no lo sea por separado en espacio y en espín.}
+
+%======================================================================
+\section{Solución del Problema 4}
+
+\parte{a} \textbf{Electrones.} Cada nivel $n$ admite dos electrones ($\uparrow$ y $\downarrow$). El fundamental llena
+$n=1$ con dos electrones y pone el tercero en $n=2$:
+\[
+E^{(0)}=\varepsilon_1(1+1+4)=6\varepsilon_1,\qquad\text{degeneración 2 (el tercero con }\uparrow\text{ o }\downarrow).
+\]
+Con espín-orbitales $u_{1\uparrow},u_{1\downarrow},u_{2\uparrow}$:
+\[
+\Phi=\frac1{\sqrt{3!}}\begin{vmatrix}
+u_{1\uparrow}(1)&u_{1\downarrow}(1)&u_{2\uparrow}(1)\\
+u_{1\uparrow}(2)&u_{1\downarrow}(2)&u_{2\uparrow}(2)\\
+u_{1\uparrow}(3)&u_{1\downarrow}(3)&u_{2\uparrow}(3)
+\end{vmatrix}.
+\]
+
+\parte{b} Con $\Phi=\frac1{\sqrt2}\big[u_\alpha(1)u_\beta(2)-u_\beta(1)u_\alpha(2)\big]$ y $\braket\alpha\beta=0$:
+\[
+\langle\hat W_1\rangle=\tfrac12\big[W_{\alpha\alpha}\braket\beta\beta-W_{\alpha\beta}\braket\beta\alpha
+-W_{\beta\alpha}\braket\alpha\beta+W_{\beta\beta}\braket\alpha\alpha\big]=\tfrac12(W_{\alpha\alpha}+W_{\beta\beta}).
+\]
+Lo mismo para $\hat W_2$, así que $\langle\hat W_1+\hat W_2\rangle=W_{\alpha\alpha}+W_{\beta\beta}$. Los términos
+cruzados mueren por la ortogonalidad de la \emph{otra} partícula.
+
+\parte{c} Elementos de una partícula:
+\[
+\mel n{g\,\delta(x-\tfrac L2)}n=\frac{2g}{L}\sin^2\frac{n\pi}{2}=
+\begin{cases}2g/L,&n\text{ impar}\\0,&n\text{ par (nodo en }L/2)\end{cases},\qquad
+\mel{\sigma}{b\hat S_z}{\sigma}=\pm\frac{b\hbar}2 .
+\]
+Los dos estados del nivel difieren solo en el espín del tercer electrón y $\hat H_p$ conserva $S_z$: la matriz ya es
+diagonal. Sumando sobre los orbitales ocupados (los Zeeman del par en $n=1$ se cancelan):
+\begin{resultado}
+\[
+E=6\varepsilon_1+\frac{2g}{L}+\frac{2g}{L}+0\pm\frac{b\hbar}{2}=6\varepsilon_1+\frac{4g}{L}\pm\frac{b\hbar}2 .
+\]
+El fundamental es el que tiene el tercer electrón con $\downarrow$.
+\end{resultado}
+
+\parte{d} \textbf{Primer excitado.} Las opciones son $(1,1,3)$ con $11\varepsilon_1$ y $(1,2,2)$ con $9\varepsilon_1$.
+El primer excitado es $(1,2,2)$: $n=2$ lleno y un electrón en $n=1$. Degeneración 2.
+\[
+E=9\varepsilon_1+\frac{2g}{L}+0+0\pm\frac{b\hbar}2 .
+\]
+
+\parte{e} \textbf{Tres bosones de espín 0} (no hay Pauli ni Zeeman):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Fundamental $(1,1,1)$: $3\varepsilon_1+\frac{6g}{L}$, no degenerado.
+\item Primer excitado $(1,1,2)$, simetrizado: $6\varepsilon_1+\frac{4g}{L}$, no degenerado.
+\end{itemize}
+\textbf{Tres electrones con todos los espines hacia arriba.} Los tres orbitales espaciales deben ser distintos:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Fundamental $(1,2,3)$: $14\varepsilon_1+\frac{2g}{L}+0+\frac{2g}{L}+\frac{3b\hbar}2=14\varepsilon_1+\frac{4g}L+\frac{3b\hbar}2$.
+\item Primer excitado $(1,2,4)$: $21\varepsilon_1+\frac{2g}{L}+\frac{3b\hbar}2$.
+\end{itemize}
+
+\idea{con perturbaciones de un cuerpo, la energía a primer orden de un determinante de Slater es la suma de los
+$W_{nn}$ de los orbitales ocupados. La parte de partículas idénticas está en contar bien qué orbitales se ocupan.}
+
+%======================================================================
+\section{Respuestas rápidas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lll}
+\toprule
+Problema & Estado & Energía \\
+\midrule
+1 & $\Psi_A(\cos\theta\uu+\sin\theta\dw)$ & $\varepsilon_a+\varepsilon_b+\hbar\sqrt{b^2+(\alpha\hbar/2)^2}$\\
+  & $\Psi_S\chi_{00}$, $\Psi_A\chi_{10}$ & $\varepsilon_a+\varepsilon_b$\\
+  & $\Psi_A(-\sin\theta\uu+\cos\theta\dw)$ (fund.) & $\varepsilon_a+\varepsilon_b-\hbar\sqrt{b^2+(\alpha\hbar/2)^2}$\\
+\midrule
+2 & fundamental, singlete & $4\varepsilon+\lambda/2$\\
+  & $(u_{11},u_\pm)$, 4 estados cada uno & $7\varepsilon+\lambda/2\pm256\lambda/81\pi^4$\\
+\midrule
+3 & fundamental & $\hbar\omega-\kappa^2\hbar^2/4m\omega^2$ (exacto)\\
+  & primer excitado, 4 estados & $2\hbar\omega-\kappa^2\hbar^2/4m\omega^2$ (exacto)\\
+\midrule
+4 & fundamental, $(1,1,2)$ & $6\varepsilon_1+4g/L\pm b\hbar/2$\\
+  & primer excitado, $(1,2,2)$ & $9\varepsilon_1+2g/L\pm b\hbar/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
