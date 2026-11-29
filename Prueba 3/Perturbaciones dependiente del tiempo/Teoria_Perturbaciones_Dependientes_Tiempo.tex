@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\input{preambulo_cap10}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Teoría de perturbaciones dependientes del tiempo}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+
+\title{\textbf{Teoría de perturbaciones dependientes del tiempo}\\[4pt]
+\large Apuntes de clase (17--24 de noviembre) + Zettili, cap.~10\\[2pt]
+\normalsize Todo lo necesario para la Prueba 3}
+\author{Mecánica Cuántica II}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Cómo está armado.} El hilo es el de las clases: planteamiento, esquema de interacción, serie de
+Dyson, probabilidades de transición, perturbación constante, regla de oro de Fermi y perturbación armónica. Encima
+de eso va lo que el Zettili agrega en el cap.~10: los tres esquemas (Schrödinger, Heisenberg e interacción), las
+aproximaciones adiabática y repentina, y la interacción de átomos con radiación (reglas de selección dipolares,
+emisión espontánea, vidas medias). Las cajas \textcolor{morado}{\textbf{moradas}} marcan lo que se vio tal cual en
+clase; las \textcolor{rojo}{\textbf{rojas}}, trampas y erratas. Al final hay una receta para resolver problemas y una
+tabla de integrales temporales que se repiten en casi todos los ejercicios.
+
+\smallskip
+\noindent\textbf{Unidades.} Se usan unidades gaussianas, como en el Zettili: $\alpha=e^2/\hbar c\simeq1/137$ y
+$E_{1s}=-e^2/2a_0=-13.6$~eV. Para pasar a SI se reemplaza $e^2\to e^2/4\pi\varepsilon_0$.
+
+\smallskip
+\noindent\textbf{Documentos compañeros:}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \texttt{Problemas\_Resueltos\_Zettili\_Cap10.pdf}: los 3 ejemplos, los 12 problemas resueltos y los 24
+ejercicios propuestos del capítulo, todos con solución;
+\item \texttt{Formulario\_Perturbaciones\_Dependientes\_Tiempo.pdf}.
+\end{itemize}
+
+\tableofcontents
+
+%=====================================================================
+\section{Planteamiento del problema}
+%=====================================================================
+\begin{clase}[Clase del 17 de noviembre]
+Consideramos
+\[
+H(t)=H_0+V(t),\qquad H_0\ket n=E_n\ket n ,
+\]
+donde $H_0$ no depende del tiempo y su problema de autovalores está resuelto. $V(t)$ es pequeño frente a $H_0$ y
+provoca \emph{transiciones} entre los estados $\ket n$. Si en $t=0$ el estado es
+$\ket{\alpha}=\sum_n c_n(0)\ket n$, buscamos los $c_n(t)$ tales que
+\[
+\ket{\alpha;t_0=0;t}=\sum_n c_n(t)\,\ee^{-iE_nt/\hbar}\ket n .
+\]
+Sacar el factor $\ee^{-iE_nt/\hbar}$ es la clave: la evolución trivial debida a $H_0$ queda en las exponenciales y
+\emph{todo} el cambio de $c_n(t)$ se debe a $V(t)$. La probabilidad de hallar el sistema en $\ket n$ es
+$|c_n(t)|^2$.
+\end{clase}
+
+\begin{ojo}[Por qué no basta con $\ee^{-iHt/\hbar}$]
+Si $H$ depende del tiempo, el operador de evolución \emph{no} es $\ee^{-iH(t-t_0)/\hbar}$, porque $H(t)$ y $H(t')$
+en general no conmutan. Esto obliga a trabajar con la ecuación diferencial para $U$ y a resolverla de forma
+iterativa (serie de Dyson).
+\end{ojo}
+
+%=====================================================================
+\section{Los tres esquemas de la mecánica cuántica}
+%=====================================================================
+Los esquemas se distinguen por cómo reparten la dependencia temporal entre estados y operadores. Los valores
+esperados (lo que se mide) son \emph{los mismos} en los tres.
+
+\subsection{Esquema de Schrödinger}
+Los estados evolucionan y los operadores no:
+\[
+i\hbar\frac{\dd}{\dd t}\ket{\psi(t)}=H\ket{\psi(t)},\qquad
+\ket{\psi(t)}=U(t,t_0)\ket{\psi(t_0)},\qquad U(t,t_0)=\ee^{-i(t-t_0)H/\hbar}\ \ (H\text{ constante}).
+\]
+$U$ es unitario y cumple $U(t,t)=1$, $U^\dagger(t,t_0)=U(t_0,t)$ y $U(t_1,t_2)U(t_2,t_3)=U(t_1,t_3)$.
+
+\subsection{Esquema de Heisenberg}
+Los estados quedan congelados, $\ket{\psi}_H=\ket{\psi(0)}$, y los operadores llevan toda la dependencia temporal:
+\[
+A_H(t)=\ee^{iHt/\hbar}A\,\ee^{-iHt/\hbar},\qquad
+\boxed{\;\frac{\dd A_H}{\dd t}=\frac{1}{i\hbar}\,[A_H,H]+\Big(\frac{\partial A}{\partial t}\Big)_H\;}
+\]
+Es el análogo cuántico de $\dd A/\dd t=\{A,H\}$ (corchete de Poisson). Para calcular $A_H(t)$ explícitamente sirve
+la fórmula de Baker--Hausdorff:
+\[
+\ee^{\lambda B}A\,\ee^{-\lambda B}=A+\lambda[B,A]+\frac{\lambda^2}{2!}[B,[B,A]]+\frac{\lambda^3}{3!}[B,[B,[B,A]]]+\cdots
+\]
+
+\begin{resultado}
+\textbf{Resultados que conviene saber de memoria} (Zettili, problemas 10.1 y 10.4):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Oscilador armónico: $X_H(t)=X\cos\omega t+\dfrac{P}{m\omega}\sin\omega t$, \quad
+$P_H(t)=P\cos\omega t-m\omega X\sin\omega t$.
+\item Partícula libre: $X_H(t)=X+\dfrac{P}{m}t$, \quad $P_H(t)=P$, \quad $[X_H(t),X_H(0)]=-\dfrac{i\hbar t}{m}$.
+\item Espín en $H=\omega S_z$: $S_x(t)=S_x\cos\omega t-S_y\sin\omega t$,\quad $S_y(t)=S_y\cos\omega t+S_x\sin\omega t$,\quad
+$S_z(t)=S_z$ (precesión de Larmor).
+\item Para cualquier operador, en la base de energía:
+$\mel{m}{A_H(t)}{n}=\mel mAn\,\ee^{i\omega_{mn}t}$, con $\omega_{mn}=(E_m-E_n)/\hbar$.
+\end{itemize}
+\end{resultado}
+
+\subsection{Esquema de interacción (Dirac)}
+\begin{clase}[Clase del 17--19 de noviembre]
+Con $H=H_0+V(t)$, el estado de interacción se define \emph{quitando solo la evolución de $H_0$}:
+\[
+\ket{\alpha;t_0;t}_I=\ee^{iH_0t/\hbar}\ket{\alpha;t_0;t}_S,\qquad
+A_I(t)=\ee^{iH_0t/\hbar}A_S\,\ee^{-iH_0t/\hbar}.
+\]
+Derivando y usando la ecuación de Schrödinger se obtiene
+\[
+\boxed{\;i\hbar\frac{\partial}{\partial t}\ket{\alpha;t_0;t}_I=V_I(t)\ket{\alpha;t_0;t}_I,\qquad
+V_I(t)=\ee^{iH_0t/\hbar}V(t)\ee^{-iH_0t/\hbar}\;}
+\]
+y para los operadores $\dfrac{\dd A_I}{\dd t}=\dfrac{1}{i\hbar}[A_I,H_0]$.
+\end{clase}
+El esquema de interacción es intermedio: \emph{los estados evolucionan con $V$ y los operadores con $H_0$}. En
+Heisenberg aparece $H$ en las exponenciales; en interacción, $H_0$.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Schrödinger & Heisenberg & Interacción\\\midrule
+Estados & $\ee^{-iHt/\hbar}\ket{\psi(0)}$ & fijos & $\ee^{iH_0t/\hbar}\ket{\psi(t)}_S$ (evolucionan con $V_I$)\\
+Operadores & fijos & $\ee^{iHt/\hbar}A\ee^{-iHt/\hbar}$ & $\ee^{iH_0t/\hbar}A\ee^{-iH_0t/\hbar}$\\
+Ecuación & $i\hbar\,\partial_t\ket\psi=H\ket\psi$ & $\dot A_H=[A_H,H]/i\hbar$ & $i\hbar\,\partial_t\ket\psi_I=V_I\ket\psi_I$\\\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section{Ecuaciones acopladas para los coeficientes}
+%=====================================================================
+\begin{clase}[Clase del 19 de noviembre]
+En el esquema de interacción seguimos usando $\{\ket n\}$ como base: $\ket{\alpha;t_0;t}_I=\sum_n c_n(t)\ket n$, con
+$c_n(t)=\braket{n}{\alpha;t_0;t}_I$. Proyectando la ecuación de movimiento sobre $\bra n$ y usando
+\[
+\mel{n}{\ee^{iH_0t/\hbar}V(t)\ee^{-iH_0t/\hbar}}{m}=V_{nm}(t)\,\ee^{i\omega_{nm}t},\qquad
+\omega_{nm}=\frac{E_n-E_m}{\hbar}=-\omega_{mn},
+\]
+se llega al sistema \emph{exacto}
+\[
+\boxed{\;i\hbar\,\dot c_n(t)=\sum_m V_{nm}(t)\,\ee^{i\omega_{nm}t}\,c_m(t)\;}
+\qquad\Longleftrightarrow\qquad
+i\hbar\begin{pmatrix}\dot c_1\\ \dot c_2\\ \vdots\end{pmatrix}
+=\begin{pmatrix}V_{11} & V_{12}\ee^{i\omega_{12}t} & \cdots\\ V_{21}\ee^{i\omega_{21}t} & V_{22} & \cdots\\ \vdots&\vdots&\ddots\end{pmatrix}
+\begin{pmatrix}c_1\\ c_2\\ \vdots\end{pmatrix}
+\]
+\end{clase}
+Este sistema es exacto, pero en general no se puede resolver. Para un sistema de dos niveles a veces sí se puede (por
+ejemplo, la resonancia magnética con un campo rotante). La teoría de perturbaciones lo resuelve por órdenes en $V$.
+
+%=====================================================================
+\section{Operador de evolución en el esquema de interacción y serie de Dyson}
+%=====================================================================
+\begin{clase}[Clase del 19 de noviembre]
+Definimos $U_I(t,t_0)$ por $\ket{\alpha;t_0;t}_I=U_I(t,t_0)\ket{\alpha;t_0;t_0}_I$. De la ecuación de movimiento:
+\[
+i\hbar\frac{\dd}{\dd t}U_I(t,t_0)=V_I(t)\,U_I(t,t_0),\qquad U_I(t_0,t_0)=\mathbb 1 ,
+\]
+que es equivalente a la ecuación integral
+\[
+U_I(t,t_0)=\mathbb 1-\frac{i}{\hbar}\int_{t_0}^{t}V_I(t')\,U_I(t',t_0)\,\dd t' .
+\]
+Iterando (reemplazar $U_I$ dentro de la integral por la misma expresión) se obtiene la \textbf{serie de Dyson}:
+\begin{align*}
+U_I(t,t_0)={}&\mathbb 1-\frac{i}{\hbar}\int_{t_0}^{t}\!\dd t'\,V_I(t')
++\Big(\frac{-i}{\hbar}\Big)^2\!\int_{t_0}^{t}\!\dd t'\!\int_{t_0}^{t'}\!\dd t''\,V_I(t')V_I(t'')+\cdots\\
+&+\Big(\frac{-i}{\hbar}\Big)^n\!\int_{t_0}^{t}\!\dd t'\cdots\!\int_{t_0}^{t^{(n-1)}}\!\dd t^{(n)}\,V_I(t')\cdots V_I(t^{(n)})+\cdots
+\end{align*}
+\end{clase}
+Los tiempos están ordenados ($t>t'>t''>\cdots$): los operadores más tardíos quedan a la izquierda. Si $V_I$
+conmutara consigo mismo a distintos tiempos, la serie se sumaría a $\exp\!\big[-\tfrac i\hbar\int V_I\big]$.
+
+\paragraph{Relación entre los dos operadores de evolución.}
+$U_I(t,t_0)=\ee^{iH_0t/\hbar}\,U(t,t_0)\,\ee^{-iH_0t_0/\hbar}$, de modo que
+\[
+\mel{n}{U_I(t,t_0)}{i}=\ee^{i(E_nt-E_it_0)/\hbar}\mel{n}{U(t,t_0)}{i}
+\quad\Longrightarrow\quad
+|\mel{n}{U_I}{i}|^2=|\mel{n}{U}{i}|^2 .
+\]
+Las dos amplitudes de transición difieren en una fase, así que dan la misma probabilidad.
+
+%=====================================================================
+\section{Probabilidad de transición}
+%=====================================================================
+\begin{clase}[Clases del 19 y 24 de noviembre]
+Si en $t_0=0$ el sistema está en el autoestado $\ket i$ de $H_0$, entonces $c_n(t)=\mel{n}{U_I(t,0)}{i}$, y la serie de
+Dyson da $c_n=c_n^{(0)}+c_n^{(1)}+c_n^{(2)}+\cdots$ con
+\begin{align*}
+c_n^{(0)}&=\delta_{ni},\\
+c_n^{(1)}(t)&=-\frac{i}{\hbar}\int_0^t \ee^{i\omega_{ni}t'}\,V_{ni}(t')\,\dd t',\\
+c_n^{(2)}(t)&=\Big(\frac{-i}{\hbar}\Big)^2\sum_m\int_0^t\!\dd t'\int_0^{t'}\!\dd t''\,
+\ee^{i\omega_{nm}t'}V_{nm}(t')\,\ee^{i\omega_{mi}t''}V_{mi}(t'') ,
+\end{align*}
+y para $n\neq i$
+\[
+\boxed{\;P_{i\to n}(t)=\big|c_n^{(1)}(t)+c_n^{(2)}(t)+\cdots\big|^2
+\simeq\frac{1}{\hbar^2}\left|\int_0^t \mel{n}{V(t')}{i}\,\ee^{i\omega_{ni}t'}\,\dd t'\right|^2\;}
+\]
+\end{clase}
+
+\begin{ojo}[Detalles que se suelen confundir]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item La frecuencia es $\omega_{fi}=(E_f-E_i)/\hbar$, \emph{final menos inicial}. Su signo importa en la
+perturbación armónica.
+\item En $c^{(2)}$ la suma es sobre los estados intermedios $m$, con los tiempos ordenados ($t''<t'$), y el prefactor es
+$(-i/\hbar)^2=-1/\hbar^2$. Aquí $c^{(2)}$ está escrito con el límite inferior $t_0=0$ (el de los apuntes).
+\item El primer orden es válido mientras $P_{i\to f}\ll1$. Si da $P>1$ (por ejemplo, a tiempos largos con
+$\omega_{fi}=0$), el resultado perturbativo ya no tiene sentido.
+\item Si el pulso actúa ``desde $t=-\infty$'' (como en los problemas 10.6 y 10.8 del Zettili), la integral va de $-\infty$ a
+$+\infty$.
+\item \emph{Reglas de selección:} si $\mel fVi=0$ (por paridad, por $\Delta m$ o porque el operador no conecta esos
+estados), la transición no ocurre a primer orden. Hay que revisarlo \emph{antes} de integrar en $t$.
+\end{itemize}
+\end{ojo}
+
+\paragraph{Factorización típica.} Si $V(t)=\hat W\,f(t)$ (operador por función del tiempo), entonces
+\[
+P_{i\to f}=\frac{|\mel f{\hat W}i|^2}{\hbar^2}\,\left|\int f(t)\,\ee^{i\omega_{fi}t}\,\dd t\right|^2 ,
+\]
+es decir, \emph{(elemento de matriz espacial)} $\times$ \emph{(transformada de Fourier del pulso en $\omega_{fi}$)}.
+La sección~\ref{sec:receta} reúne las transformadas que más se usan.
+
+%=====================================================================
+\section{Perturbación constante}
+%=====================================================================
+\begin{clase}[Clase del 24 de noviembre]
+Si $V$ se enciende en $t=0$ y luego no depende del tiempo:
+\[
+P_{i\to f}(t)=\frac{1}{\hbar^2}\big|\mel fVi\big|^2\left|\frac{\ee^{i\omega_{fi}t}-1}{\omega_{fi}}\right|^2
+=\frac{4\,|\mel fVi|^2}{\hbar^2}\,\frac{\sin^2(\omega_{fi}t/2)}{\omega_{fi}^2},
+\]
+usando $|\ee^{i\theta}-1|^2=4\sin^2(\theta/2)$.
+\end{clase}
+Para un $t$ fijo, $P$ como función de $\omega_{fi}$ tiene un pico central de altura $t^2/4$ y semiancho $2\pi/t$ (Fig.~\ref{fig:sinc}):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item el área es $\propto t$, así que la probabilidad total \emph{crece linealmente} con $t$;
+\item solo se pueblan apreciablemente estados con $|E_f-E_i|\lesssim2\pi\hbar/t$, lo que es una forma de la relación
+energía--tiempo;
+\item para un $\omega_{fi}\neq0$ fijo, $P$ oscila con período $2\pi/\omega_{fi}$ y nunca supera
+$4|V_{fi}|^2/\hbar^2\omega_{fi}^2$.
+\end{itemize}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.74\textwidth]{fig_sinc_constante.png}
+\caption{Factor $\sin^2(\omega_{fi}t/2)/\omega_{fi}^2$ para tres tiempos: el pico se angosta y crece, y tiende a
+$\tfrac{\pi t}{2}\,\delta(\omega_{fi})$.}\label{fig:sinc}
+\end{figure}
+
+\paragraph{Límite de tiempos largos.} Con $\displaystyle\lim_{t\to\infty}\frac{\sin^2(yt)}{\pi y^2t}=\delta(y)$
+(tomando $y=\omega_{fi}/2$) y $\delta(\omega_{fi})=\hbar\,\delta(E_f-E_i)$:
+\[
+\frac{\sin^2(\omega_{fi}t/2)}{\omega_{fi}^2}\;\xrightarrow{t\to\infty}\;\frac{\pi t}{2}\,\delta(\omega_{fi})
+=\frac{\pi\hbar t}{2}\,\delta(E_f-E_i)
+\quad\Longrightarrow\quad
+P_{i\to f}(t)\simeq\frac{2\pi t}{\hbar}\,|\mel fVi|^2\,\delta(E_f-E_i).
+\]
+De aquí sale la \textbf{tasa de transición} (probabilidad por unidad de tiempo):
+\[
+\boxed{\;\Gamma_{i\to f}=\frac{P_{i\to f}}{t}=\frac{2\pi}{\hbar}\,|\mel fVi|^2\,\delta(E_f-E_i)\;}
+\]
+Una perturbación constante \emph{no intercambia energía} con el sistema: solo induce transiciones entre estados de
+la misma energía.
+
+\subsection{Transición a un continuo: regla de oro de Fermi}
+\begin{clase}[Clase del 24 de noviembre]
+Si los estados finales forman un continuo con densidad $\rho(E_f)$ (número de estados por unidad de energía), el
+número de estados entre $E_f$ y $E_f+\dd E_f$ es $\rho(E_f)\,\dd E_f$, y la tasa total es
+\[
+W_{i\to f}=\int\frac{P_{i\to f}(t)}{t}\,\rho(E_f)\,\dd E_f
+=\frac{2\pi}{\hbar}\,|\mel fVi|^2\int\rho(E_f)\,\delta(E_f-E_i)\,\dd E_f ,
+\]
+\[
+\boxed{\;W_{i\to f}=\frac{2\pi}{\hbar}\,\big|\mel fVi\big|^2\,\rho(E_i)\;}
+\]
+Esta es la \textbf{regla de oro de Fermi}: si se espera lo suficiente, la tasa total es constante.
+\end{clase}
+\begin{ojo}[Validez de la regla de oro]
+Hacen falta tres condiciones a la vez: (i) $t$ largo comparado con $\hbar/\Delta E$, donde $\Delta E$ es el ancho de la
+banda de estados finales, para que el pico ya sea una $\delta$; (ii) $t$ corto comparado con $1/W$, para que
+$P\ll1$ y siga valiendo primer orden; (iii) $\rho$ y $\mel fVi$ suaves en una ventana $\sim\hbar/t$ alrededor de
+$E_i$. Para estados \emph{discretos} no se usa la regla de oro sino la fórmula con $\sin^2$.
+\end{ojo}
+\noindent\textbf{Densidad de estados de una partícula libre} (caja de volumen $V$):
+$\rho(E)\,\dd E\,\dd\Omega=\dfrac{V\,m\,k}{(2\pi)^3\hbar^2}\,\dd E\,\dd\Omega$, con $E=\hbar^2k^2/2m$. Para un
+\emph{fotón}: $\dd^3n=\dfrac{V\,\omega^2}{(2\pi)^3c^3}\,\dd\omega\,\dd\Omega$.
+
+%=====================================================================
+\section{Perturbación armónica}
+%=====================================================================
+\begin{clase}[Clase del 24 de noviembre]
+Sea $V(t)=\mathcal V\,\ee^{i\omega t}+\mathcal V^\dagger\ee^{-i\omega t}$, con $\mathcal V$ independiente del tiempo
+(lo que hace hermítico a $V$). Entonces
+\[
+P_{i\to f}(t)=\frac{1}{\hbar^2}\left|\mel f{\mathcal V}i\int_0^t\ee^{i(\omega_{fi}+\omega)t'}\dd t'
++\mel f{\mathcal V^\dagger}i\int_0^t\ee^{i(\omega_{fi}-\omega)t'}\dd t'\right|^2 .
+\]
+\end{clase}
+Si se desprecian los términos cruzados (no producen transiciones permanentes):
+\[
+P_{i\to f}(t)\simeq\frac{4}{\hbar^2}\left[\,|\mel f{\mathcal V}i|^2\frac{\sin^2[(\omega_{fi}+\omega)t/2]}{(\omega_{fi}+\omega)^2}
++|\mel f{\mathcal V^\dagger}i|^2\frac{\sin^2[(\omega_{fi}-\omega)t/2]}{(\omega_{fi}-\omega)^2}\right],
+\]
+y en el límite $t\to\infty$
+\[
+\boxed{\;\Gamma_{i\to f}=\frac{2\pi}{\hbar}\,|\mel f{\mathcal V}i|^2\,\delta(E_f-E_i+\hbar\omega)
++\frac{2\pi}{\hbar}\,|\mel f{\mathcal V^\dagger}i|^2\,\delta(E_f-E_i-\hbar\omega)\;}
+\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $E_f=E_i-\hbar\omega$: el sistema \textbf{cede} un cuanto $\hbar\omega$ (\emph{emisión estimulada}); el
+responsable es el término $\mathcal V\ee^{i\omega t}$.
+\item $E_f=E_i+\hbar\omega$: el sistema \textbf{absorbe} un cuanto $\hbar\omega$ (\emph{absorción}); el responsable
+es el término $\mathcal V^\dagger\ee^{-i\omega t}$.
+\item Las dos condiciones no se cumplen a la vez. Hay resonancia (Fig.~\ref{fig:arm}) cuando
+$\omega\simeq|\omega_{fi}|$, donde $P_{\max}=t^2|\cdot|^2/4\hbar^2$.
+\end{itemize}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.72\textwidth]{fig_armonica.png}
+\caption{Perturbación armónica: dos picos de resonancia, uno de emisión y otro de absorción.}\label{fig:arm}
+\end{figure}
+
+\paragraph{Balance detallado.} Para un continuo de estados finales,
+$W^{\rm abs}_{i\to f}=\frac{2\pi}{\hbar}|\mel f{\mathcal V^\dagger}i|^2\rho(E_f)\big|_{E_f=E_i+\hbar\omega}$ y
+$W^{\rm emi}_{i\to f}=\frac{2\pi}{\hbar}|\mel f{\mathcal V}i|^2\rho(E_f)\big|_{E_f=E_i-\hbar\omega}$. Como
+$|\mel f{\mathcal V}i|=|\mel i{\mathcal V^\dagger}f|$, se cumple
+\[
+\frac{W^{\rm abs}_{i\to f}}{\rho(E_f)}=\frac{W^{\rm emi}_{f\to i}}{\rho(E_i)} .
+\]
+
+\paragraph{Ejemplo útil: campo eléctrico oscilante.}
+$V(t)=e\,\vec r\cdot\vec E_0\cos\omega t=\tfrac e2\vec r\cdot\vec E_0\,(\ee^{i\omega t}+\ee^{-i\omega t})$, de
+modo que $\mathcal V=\mathcal V^\dagger=\tfrac e2\vec r\cdot\vec E_0$. Si el campo es $\vec E_0\sin\omega t$,
+entonces $\mathcal V=\tfrac{e}{2i}\vec r\cdot\vec E_0$ (problema 10.12, ionización del hidrógeno).
+
+%=====================================================================
+\section{Aproximaciones adiabática y repentina}
+%=====================================================================
+Integrando por partes $c_f^{(1)}$ (con $V$ nulo en los extremos):
+\[
+-\frac i\hbar\int_0^t\mel f{V(t')}i\,\ee^{i\omega_{fi}t'}\dd t'
+=\frac{1}{\hbar\omega_{fi}}\int_0^t\ee^{i\omega_{fi}t'}\,\frac{\partial}{\partial t'}\mel f{V(t')}i\,\dd t' .
+\]
+Lo que decide el resultado es la \emph{rapidez} con que cambia $V$ comparada con $1/\omega_{fi}$.
+
+\subsection{Aproximación adiabática (cambio lento)}
+\textbf{Teorema adiabático:} si el sistema está en el $n$-ésimo autoestado y $H$ cambia lentamente, al final queda en
+el $n$-ésimo autoestado del $H$ \emph{instantáneo}. No hay transiciones; los niveles se deforman continuamente. No
+hace falta que el cambio sea pequeño. A primer orden, con $\partial_tV_{fi}$ casi constante,
+\[
+P_{i\to f}\simeq\frac{4}{\hbar^2\omega_{fi}^4}\left|\frac{\partial V_{fi}}{\partial t}\right|^2\sin^2\frac{\omega_{fi}t}{2}\ll1,
+\qquad\text{válido si}\quad \frac{1}{\omega_{fi}}\left|\frac{\partial V_{fi}}{\partial t}\right|\ll|E_f-E_i| .
+\]
+\textbf{Receta:} estado final $=$ el mismo número cuántico en el potencial nuevo. El trabajo hecho es
+$W=E_n^{\rm nuevo}-E_n^{\rm viejo}$.
+
+\subsection{Aproximación repentina (cambio brusco)}
+Si $H_0\to H$ de golpe (en un tiempo $\ll1/\omega_{fi}$), la función de onda no alcanza a cambiar: justo después
+sigue siendo $\ket{\psi_m}$, pero ahora se desarrolla en los autoestados $\ket{\phi_n}$ del nuevo $H$:
+\[
+\boxed{\;P_{m\to n}=|\braket{\phi_n}{\psi_m}|^2\;}\qquad(\text{exacta: } H-H_0 \text{ no necesita ser pequeño}).
+\]
+Si además el cambio es pequeño, a primer orden $P_{i\to f}\simeq|\mel fVi|^2/\hbar^2\omega_{fi}^2$. La energía media
+después del cambio es $\mel{\psi_m}{H}{\psi_m}$, y el trabajo hecho es $W=\mel{\psi_m}{H}{\psi_m}-E_m^{(0)}$.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.72\textwidth]{fig_repentino.png}
+\caption{Ejemplo 10.2 del Zettili: pared de un pozo infinito movida bruscamente de $a$ a $8a$.}\label{fig:rep}
+\end{figure}
+
+\begin{ojo}[Errata del Zettili, ejemplo 10.2]
+El libro da $P_{1\to2}\simeq17\%$ y $P_{1\to3}\simeq24\%$, pero esos números son las \emph{amplitudes}
+($8/15\pi=0.170$ y $0.242$). Las probabilidades son $P_{1\to2}=(8/15\pi)^2=2.9\%$ y $P_{1\to3}=5.9\%$.
+$P_{1\to1}=0.77\%$ sí está bien. El nivel más probable es $n=8$, con $P=1/8$ (Fig.~\ref{fig:rep}).
+\end{ojo}
+
+%=====================================================================
+\section{Interacción de átomos con radiación}
+%=====================================================================
+\subsection{Hamiltoniano de interacción}
+Para un electrón (carga $-e$, aunque el Zettili escribe $e$) en un campo de radiación con potencial vector $\vec A$
+(gauge de Coulomb, $\nabla\cdot\vec A=0$, $\phi=0$):
+\[
+H=\frac{1}{2m_e}\Big(\vec P-\frac ec\vec A\Big)^2+V_0(r)\simeq H_0-\frac{e}{m_ec}\vec A\cdot\vec P ,
+\qquad V(t)=-\frac{e}{m_ec}\vec A(\vec r,t)\cdot\vec P ,
+\]
+despreciando el término en $A^2$. Con una onda plana
+$\vec A=A_0\hat\varepsilon\big[\ee^{i(\vec k\cdot\vec r-\omega t)}+\text{c.c.}\big]$ queda
+$V(t)=\mathcal V\ee^{i\omega t}+\mathcal V^\dagger\ee^{-i\omega t}$: \emph{la radiación es una perturbación
+armónica}.
+
+\subsection{Tratamiento clásico y cuántico del campo}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Clásico} ($\vec A$ es un campo continuo): da absorción y emisión estimulada, con tasas
+\[
+\Gamma^{\rm abs}_{i\to f}=\frac{4\pi^2e^2}{m_e^2\omega V}\big|\mel f{\ee^{i\vec k\cdot\vec r}\hat\varepsilon\cdot\vec P}i\big|^2\delta(E_f-E_i-\hbar\omega),
+\]
+y la de emisión es igual con $\ee^{-i\vec k\cdot\vec r}\hat\varepsilon^*$ y $\delta(E_f-E_i+\hbar\omega)$. Si
+$\vec A=0$, no hay transición: \emph{la teoría clásica no explica la emisión espontánea}.
+\item \textbf{Cuántico} (segunda cuantización): el campo es un conjunto de osciladores,
+$H_r=\sum_{\vec k,\lambda}\hbar\omega_k(N_{\vec k\lambda}+\tfrac12)$, y $\vec A$ se escribe con operadores
+$a_{\vec k\lambda}$ y $a^\dagger_{\vec k\lambda}$. Al emitir, el estado del campo pasa de $\ket{n}$ a
+$\ket{n+1}$ y aparece el factor $\sqrt{n+1}$; al absorber, de $\ket n$ a $\ket{n-1}$, con factor $\sqrt n$:
+\[
+\Gamma^{\rm emi}\propto (n_{\vec k\lambda}+1),\qquad \Gamma^{\rm abs}\propto n_{\vec k\lambda}.
+\]
+El ``$+1$'' es la \textbf{emisión espontánea}: existe aunque no haya fotones ($n=0$). El término proporcional a
+$n$ es la emisión estimulada, que es la base del láser y del máser.
+\end{itemize}
+
+\subsection{Aproximación dipolar eléctrica}
+Como $kr\sim2\pi a_0/\lambda\sim10^{-3}$ (luz visible o UV sobre un átomo), se toma
+$\ee^{i\vec k\cdot\vec r}\simeq1$. Usando $[\vec r,H_0]=i\hbar\vec P/m_e$:
+\[
+\mel f{\vec P}i=i\,m_e\,\omega_{fi}\,\mel f{\vec r}i
+\quad\Longrightarrow\quad
+\text{todo queda en función del dipolo } \vec d_{fi}=e\mel f{\vec r}i .
+\]
+
+\subsection{Reglas de selección dipolares}
+Escribiendo $\hat\varepsilon\cdot\vec r=\sqrt{4\pi/3}\;r\left[\tfrac{-\varepsilon_x+i\varepsilon_y}{\sqrt2}Y_{11}
++\tfrac{\varepsilon_x+i\varepsilon_y}{\sqrt2}Y_{1,-1}+\varepsilon_zY_{10}\right]$ y aplicando Wigner--Eckart:
+\[
+\int Y^*_{l_fm_f}Y_{1m'}Y_{l_im_i}\,\dd\Omega=\sqrt{\frac{3(2l_i+1)}{4\pi(2l_f+1)}}\;
+\langle l_i,1;0,0|l_f,0\rangle\,\langle l_i,1;m_i,m'|l_f,m_f\rangle ,
+\]
+de donde se obtiene
+\[
+\boxed{\;\Delta l=l_f-l_i=\pm1,\qquad \Delta m=m_f-m_i=0,\pm1\;}
+\]
+La paridad cambia: $1s\to2p$ y $2p\to3s$ están permitidas; $1s\to2s$ y $2p\to3p$, prohibidas, y $l=0\to l=0$ nunca
+ocurre. Con espín se agrega $\Delta s=0$ (el operador $\vec r$ no actúa sobre el espín) y, para $j$, $\Delta j=0,\pm1$
+sin $0\to0$. La componente $z$ ($\varepsilon_z$, $\pi$) da $\Delta m=0$, y $x\pm iy$ ($\sigma^\pm$) da $\Delta m=\pm1$.
+
+\begin{resultado}
+\textbf{Elementos de matriz angulares} (muy usados):
+$\mel{Y_{10}}{\cos\theta}{Y_{00}}=\tfrac1{\sqrt3}$;\quad
+$\mel{Y_{1,\pm1}}{\sin\theta\cos\phi}{Y_{00}}=\mp\tfrac1{\sqrt6}$;\quad
+$\mel{Y_{1,\pm1}}{\sin\theta\sin\phi}{Y_{00}}=\tfrac{i}{\sqrt6}$.
+Además $\sum_m\sum_{k=x,y,z}|\mel{Y_{1m}}{\hat n_k}{Y_{00}}|^2=1$.\\[3pt]
+\textbf{Radiales del hidrógeno} (en unidades de $a_0$): $\int r^3R_{21}R_{10}\dd r=\tfrac{24}{\sqrt6}(\tfrac23)^5=1.290$;
+\ $\int r^3R_{21}R_{30}\dd r=0.938$; \ $\int r^3R_{21}R_{32}\dd r=\tfrac{64}{15\sqrt5}(\tfrac65)^5=4.748$.
+Por eso $|\mel{210}{z}{100}|^2=\tfrac{2^{15}}{3^{10}}a_0^2=0.555\,a_0^2$.
+\end{resultado}
+
+\subsection{Emisión espontánea, potencia y vida media}
+Con $n=0$, sumando sobre las dos polarizaciones y todas las direcciones del fotón:
+\[
+\boxed{\;W^{\rm esp}_{i\to f}=\frac{4\,\omega^3}{3\hbar c^3}\,|\vec d_{fi}|^2=\frac{4\,e^2\omega^3}{3\hbar c^3}\,\big|\mel f{\vec r}i\big|^2
+=\frac43\,\alpha\,\frac{\omega^3}{c^2}\,\big|\mel f{\vec r}i\big|^2\;},\qquad \omega=\frac{E_i-E_f}{\hbar}.
+\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Potencia radiada: $I_{i\to f}=\hbar\omega\,W_{i\to f}=\dfrac{4e^2\omega^4}{3c^3}|\mel f{\vec r}i|^2$.
+\item Si el nivel final está degenerado se \emph{suma} sobre los $m_f$; si el inicial lo está y se desconoce
+$m_i$, se \emph{promedia} sobre $m_i$. Para el hidrógeno la suma sobre $m_f$ no depende de $m_i$.
+\item Vida media: $\tau=1/\sum_fW_{i\to f}$, sumando sobre todos los canales de decaimiento permitidos.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Transición & $W$ & $\tau$\\\midrule
+H: $2p\to1s$ & $(2/3)^8\,c\alpha^4/a_0=6.27\times10^8$~s$^{-1}$ & $1.6$~ns\\
+H: $3s\to2p$ (único canal) & $6.3\times10^6$~s$^{-1}$ & $158$~ns\\
+H: $3d\to2p$ & $6.47\times10^7$~s$^{-1}$ & $15.5$~ns\\
+Oscilador 1D, $\ket1\to\ket0$ & $2q^2\omega^2/3mc^3$ & $3mc^3/2q^2\omega^2$\\
+Oscilador 1D, $\ket n\to\ket{n-1}$ & $2nq^2\omega^2/3mc^3$ & $\tau_n=\tau_1/n$\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Órdenes de magnitud:} en átomos ($\hbar\omega\sim$ eV, $r\sim$ Å), $\tau\sim10^{-9}$--$10^{-8}$~s; en
+núcleos ($\hbar\omega\sim$ MeV, $r\sim$ fm), $\tau\sim10^{-16}$~s. Como $W\propto\omega^3r^2$, los niveles más
+energéticos decaen más rápido.
+
+\paragraph{Por qué un electrón libre no emite ni absorbe fotones (problema 10.11).} La conservación del momento,
+$\vec p_i=\vec p_f+\hbar\vec k$, es incompatible con la de la energía, $E_f=E_i\pm\hbar ck$, para una partícula
+masiva aislada: en el sistema en reposo del electrón inicial se obtendría $p_f=2m_ec$. Hace falta un tercer cuerpo
+(un núcleo, por ejemplo).
+
+%=====================================================================
+\section{Receta para problemas y tablas de integrales}\label{sec:receta}
+%=====================================================================
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Identificar $H_0$, sus autoestados $\ket n$ y energías $E_n$, el estado inicial $\ket i$ y el final $\ket f$.
+\item Escribir $V(t)=\hat W\,f(t)$ y calcular $\mel f{\hat W}i$. \emph{Revisar las reglas de selección primero}:
+paridad, $\Delta m$, y si el operador conecta $i$ con $f$ (por ejemplo, $x^3$ en el oscilador solo conecta
+$0\to1,3$).
+\item Calcular $\omega_{fi}=(E_f-E_i)/\hbar$.
+\item Hacer la integral temporal $\int f(t)\ee^{i\omega_{fi}t}\dd t$, ojo con los límites (desde $0$ o desde
+$-\infty$), y armar $P=|\hat W_{fi}|^2|\int|^2/\hbar^2$.
+\item Revisar límites: si $\tau\to0$ (pulso corto) o $\tau\to\infty$ (adiabático), $P\to0$. Si el pulso es
+muy largo y $\omega_{fi}=0$, el primer orden falla.
+\end{enumerate}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}\toprule
+Pulso $f(t)$ & Intervalo & $\big|\int f(t)\,\ee^{i\omega t}\dd t\big|^2$\\\midrule
+$\ee^{-t/\tau}$ & $[0,\infty)$ & $\dfrac{1}{\omega^2+1/\tau^2}=\dfrac{\tau^2}{1+\omega^2\tau^2}$\\
+$\ee^{-t^2/\tau^2}$ & $(-\infty,\infty)$ & $\pi\tau^2\,\ee^{-\omega^2\tau^2/2}$\\
+$\ee^{-t^2/\tau^2}$ & $[0,\infty)$ & $\tfrac{\pi\tau^2}{4}\ee^{-\omega^2\tau^2/2}+\tau^2F(\omega\tau/2)^2$ \ (*)\\
+$\dfrac{\tau}{t^2+\tau^2}$ & $(-\infty,\infty)$ & $\pi^2\,\ee^{-2|\omega|\tau}$ \ (residuos, polo en $t=i\tau$)\\
+$1$ (constante) & $[0,t]$ & $\dfrac{4\sin^2(\omega t/2)}{\omega^2}$\\
+$\cos\omega_0t$ & $[0,t]$ & $\simeq\dfrac{\sin^2[(\omega\mp\omega_0)t/2]}{(\omega\mp\omega_0)^2}$ (resonancia)\\\bottomrule
+\end{tabular}\\[2pt]
+{\small (*) $F(z)=\ee^{-z^2}\!\int_0^z\ee^{u^2}\dd u$ es la función de Dawson. Si el enunciado dice que el pulso
+gaussiano ``se enciende en $t=0$'' se usa esta fila; si el pulso actúa en todo tiempo, la anterior.}
+\end{center}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}ll@{}}\toprule
+Sistema & Elementos de matriz útiles\\\midrule
+Pozo infinito $[0,a]$ & $E_n=\dfrac{n^2\pi^2\hbar^2}{2ma^2}$,\quad $\omega_{21}=\dfrac{3\pi^2\hbar}{2ma^2}$,\quad $\mel nxn=\dfrac a2$\\
+ & $\mel mxn=-\dfrac{8amn}{\pi^2(m^2-n^2)^2}$ si $m+n$ impar; $0$ si $m+n$ par ($m\ne n$)\\
+ & $\mel m{x^2}n=(-1)^{m+n}\dfrac{8a^2mn}{\pi^2(m^2-n^2)^2}$ ($m\ne n$);\quad $\mel n{x^2}n=a^2\Big(\dfrac13-\dfrac1{2n^2\pi^2}\Big)$\\
+Oscilador & $x=\sqrt{\tfrac{\hbar}{2m\omega}}(a+a^\dagger)$,\quad $p=i\sqrt{\tfrac{m\hbar\omega}{2}}(a^\dagger-a)$,\quad $\omega_{n0}=n\omega$\\
+ & $\mel1x0=\sqrt{\tfrac{\hbar}{2m\omega}}$,\quad $\mel2{x^2}0=\sqrt2\,\tfrac{\hbar}{2m\omega}$,\quad
+ $\mel1{x^3}0=3(\tfrac{\hbar}{2m\omega})^{3/2}$,\quad $\mel3{x^3}0=\sqrt6(\tfrac{\hbar}{2m\omega})^{3/2}$\\
+Hidrógeno & $\omega_{2p,1s}=\dfrac{3e^2}{8\hbar a_0}$,\quad $\mel{210}z{100}=\dfrac{2^{7}\sqrt2}{3^5}a_0=0.745\,a_0$,\quad $\mel{200}{\vec r}{100}=0$\\\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================
+\section{Correcciones a los apuntes de clase}
+%=====================================================================
+\begin{ojo}[Detalles de los apuntes del 17--24 de noviembre que conviene corregir]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Serie de Dyson (19 nov.):} en la primera iteración debe ir $V_I(t')$, no $V(t')$.
+\item \textbf{$c_n^{(2)}$ (19 nov.):} el prefactor es $(-i/\hbar)^2$, la suma va sobre el estado intermedio $m$ y el
+primer elemento es $V_{nm}(t')$, no $V_{nm}(t)$. En $c_n^{(1)}$ el límite inferior pasa de $t_0$ a $0$: es lo
+mismo si se toma $t_0=0$.
+\item \textbf{Límite de la delta (24 nov.):} es $\lim_{t\to\infty}\sin^2(yt)/(\pi y^2t)=\delta(y)$.
+\item \textbf{Tasa $\Gamma_{if}$:} falta el cuadrado, $|\mel{\psi_f}V{\psi_i}|^2$.
+\item \textbf{Regla de oro:} dentro de la integral va el \emph{producto} $\rho(E_f)\,\delta(E_f-E_i)$, y el resultado
+es $\rho(E_i)$. Es la regla de oro de \emph{Fermi}.
+\item \textbf{Perturbación armónica:} en $P_{if}$ hay un ``$=$'' que debe ser una multiplicación por la integral.
+\end{itemize}
+\end{ojo}
+
+\end{document}

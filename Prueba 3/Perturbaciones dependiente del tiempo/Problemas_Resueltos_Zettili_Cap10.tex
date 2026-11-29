@@ -1,0 +1,848 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\input{preambulo_cap10}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Zettili cap.~10: todos los problemas resueltos}
+\rhead{\small Mecánica Cuántica II}
+\cfoot{\thepage}
+
+\title{\textbf{Perturbaciones dependientes del tiempo}\\[4pt]
+\large Zettili, cap.~10: ejemplos, problemas resueltos y ejercicios propuestos\\[2pt]
+\normalsize Los 39 problemas del capítulo con solución completa}
+\author{Mecánica Cuántica II}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{Qué contiene.} Todo lo que el Zettili plantea en el cap.~10, con la numeración del libro:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Parte A}: los 3 ejemplos del texto (10.1--10.3).
+\item \textbf{Parte B}: los 12 problemas resueltos (sección 10.6). Las soluciones están reescritas paso a paso.
+\item \textbf{Parte C}: los 24 ejercicios propuestos (sección 10.7), que el libro deja sin solución. Aquí están todos
+resueltos.
+\end{itemize}
+Los enunciados están traducidos y a veces resumidos. Todos los resultados finales se verificaron numéricamente en
+Python: elementos de matriz por integración directa, evolución temporal con $\ee^{-iHt/\hbar}$ en matrices
+truncadas, coeficientes de Clebsch--Gordan con \texttt{sympy} y tasas de emisión con constantes físicas reales.
+Se usan unidades gaussianas como en el libro ($\alpha=e^2/\hbar c$). La teoría está en
+\texttt{Teoria\_Perturbaciones\_Dependientes\_Tiempo.pdf}.
+
+\smallskip
+\noindent\textbf{Fórmula maestra} (primer orden, $V(t)=\hat W f(t)$, $\omega_{fi}=(E_f-E_i)/\hbar$):
+\[
+P_{i\to f}=\frac{|\mel f{\hat W}i|^2}{\hbar^2}\left|\int f(t)\,\ee^{i\omega_{fi}t}\dd t\right|^2,
+\]
+\[
+\left|\int_0^\infty\ee^{-t/\tau}\ee^{i\omega t}\dd t\right|^2=\frac{\tau^2}{1+\omega^2\tau^2},\qquad
+\left|\int_{-\infty}^\infty\ee^{-t^2/\tau^2}\ee^{i\omega t}\dd t\right|^2=\pi\tau^2\ee^{-\omega^2\tau^2/2},
+\]
+\[
+\left|\int_{-\infty}^\infty\frac{\tau\,\ee^{i\omega t}}{t^2+\tau^2}\dd t\right|^2=\pi^2\ee^{-2|\omega|\tau}.
+\]
+
+\begin{ojo}[Problemas del libro que conviene saber]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Ejemplo 10.2:} los valores $P_{1\to2}\simeq17\%$ y $P_{1\to3}\simeq24\%$ son \emph{amplitudes}, no
+probabilidades. Las probabilidades correctas son $2.9\%$ y $5.9\%$.
+\item \textbf{Problema 10.5:} usa $X_H(t)=X+Pt/m$ y $P_H=P$, que valen para una partícula libre pero \emph{no} en
+un pozo infinito, porque las paredes cambian el momento. Su propio resultado (c), $\langle P\rangle$ oscilante,
+lo contradice. Además la parte (d) mezcla los esquemas. Más abajo está la versión correcta.
+\item \textbf{Pulsos que ``se encienden en $t=0$''} (ejercicios 10.10, 10.16, 10.21, 10.24): el libro usa pulsos
+gaussianos o lorentzianos, que son simétricos en $t$. Se resuelve con el pulso completo,
+$\int_{-\infty}^{\infty}$, como en los problemas 10.6 y 10.8, y se indica qué cambia si se integra solo desde $t=0$.
+\end{itemize}
+\end{ojo}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section*{Parte A. Ejemplos del texto}
+\addcontentsline{toc}{section}{Parte A. Ejemplos del texto}
+%=====================================================================
+
+\subsection*{Ejemplo 10.1 \ (pulso exponencial en un pozo infinito)}
+\addcontentsline{toc}{subsection}{Ejemplo 10.1: pulso exponencial en un pozo}
+\begin{enunciado}[Ejemplo 10.1]
+Una partícula está en el estado fundamental de un pozo infinito $[0,a]$. Para $0\le t<\infty$ actúa
+$V(t)=x^2\ee^{-t/\tau}$. Calcule a primer orden la probabilidad de hallarla en el primer excitado cuando $t\to\infty$.
+\end{enunciado}
+\sol $E_n=n^2\pi^2\hbar^2/2ma^2$, $\phi_n=\sqrt{2/a}\sin(n\pi x/a)$, $\omega_{21}=3\pi^2\hbar/2ma^2$.
+\[
+\mel2{x^2}1=\frac2a\int_0^a x^2\sin\frac{2\pi x}{a}\sin\frac{\pi x}{a}\dd x=-\frac{16a^2}{9\pi^2},\qquad
+\left|\int_0^\infty\ee^{-t/\tau}\ee^{i\omega_{21}t}\dd t\right|^2=\frac{1}{\omega_{21}^2+1/\tau^2}.
+\]
+\begin{resultado}
+\[
+P_{1\to2}=\Big(\frac{16a^2}{9\pi^2\hbar}\Big)^2\left[\frac{9\pi^4\hbar^2}{4m^2a^4}+\frac1{\tau^2}\right]^{-1}.
+\]
+\end{resultado}
+\idea{si $\tau\to0$ el pulso es tan corto que no alcanza a producir transiciones, y $P\to0$. Si $\tau\to\infty$
+el pulso se apaga adiabáticamente y $P\to(16a^2/9\pi^2\hbar\omega_{21})^2$, que es finito: $V$ no se apaga a
+tiempos largos, así que esto es solo la deformación del estado.}
+
+\subsection*{Ejemplo 10.2 \ (pared movida lenta o bruscamente)}
+\addcontentsline{toc}{subsection}{Ejemplo 10.2: pared movida (adiabático y repentino)}
+\begin{enunciado}[Ejemplo 10.2]
+Partícula en el fundamental de un pozo infinito $[0,a]$. (a) La pared de $x=a$ se mueve \emph{lentamente} a
+$x=8a$: energía, función de onda y trabajo realizado. (b) La pared se mueve \emph{bruscamente} a $8a$: probabilidad
+de hallarla en el fundamental, el primer excitado y el segundo excitado del pozo nuevo.
+\end{enunciado}
+\parte{a} Por el teorema adiabático la partícula sigue en el fundamental del pozo nuevo:
+\[
+E_1'=\frac{\pi^2\hbar^2}{2m(8a)^2}=\frac{\pi^2\hbar^2}{128ma^2},\quad
+\phi_1'=\sqrt{\frac{2}{8a}}\sin\frac{\pi x}{8a},\quad
+W=E_1'-E_1=-\frac{63\pi^2\hbar^2}{128ma^2}.
+\]
+El trabajo es negativo: la partícula hace trabajo sobre la pared al expandirse.
+\parte{b} En la aproximación repentina, $P_{1\to n}=|\braket{\phi_n'}{\phi_1}|^2$ con
+$\braket{\phi_n'}{\phi_1}=\frac{2}{\sqrt8\,a}\int_0^a\sin\frac{n\pi x}{8a}\sin\frac{\pi x}{a}\dd x$ (la integral se corta
+en $a$ porque $\phi_1=0$ fuera de $[0,a]$):
+\begin{resultado}
+\[
+\braket{\phi_1'}{\phi_1}=\frac{16\sqrt{4-2\sqrt2}}{63\pi}\Rightarrow P_{1\to1}=0.77\%;\qquad
+\braket{\phi_2'}{\phi_1}=\frac{8}{15\pi}\Rightarrow P_{1\to2}=\frac{64}{225\pi^2}=2.9\%;
+\]
+\[
+\braket{\phi_3'}{\phi_1}=\frac{16\sqrt{4+2\sqrt2}}{55\pi}=0.242\Rightarrow P_{1\to3}=5.9\%.
+\]
+\end{resultado}
+\begin{ojo}[Errata]
+El libro escribe $P_{1\to2}=(8/15\pi)^2=0.1699$ y $P_{1\to3}=24.2\%$. Pero $0.1699$ es $8/15\pi$ sin elevar al
+cuadrado, y $0.242$ es la amplitud. Comprobación: $\sum_nP_{1\to n}=1$, y el máximo está en $n=8$ (donde
+$\phi_8'\propto\sin(\pi x/a)$), con $P_{1\to8}=1/8$.
+\end{ojo}
+
+\subsection*{Ejemplo 10.3 \ (emisión espontánea de un oscilador)}
+\addcontentsline{toc}{subsection}{Ejemplo 10.3: emisión espontánea de un oscilador}
+\begin{enunciado}[Ejemplo 10.3]
+Partícula de carga $q$ y masa $m$ en un oscilador 1D de frecuencia $\omega_0$. (a) Tasa de emisión espontánea
+$\ket n\to\ket0$. (b) Valor numérico y vida media para un electrón con $\omega_0=3\times10^{14}$~rad/s. (c) ¿Cuándo
+vale la aproximación dipolar?
+\end{enunciado}
+\parte{a} $W_{n\to0}=\frac{4\omega^3q^2}{3\hbar c^3}|\mel0Xn|^2$ con
+$\mel0Xn=\sqrt{\hbar/2m\omega_0}\,\delta_{n1}$. Solo $\ket1\to\ket0$ es posible, con $\omega=\omega_0$:
+\[
+W_{1\to0}=\frac{4\omega_0^3q^2}{3\hbar c^3}\,\frac{\hbar}{2m\omega_0}=\frac{2q^2\omega_0^2}{3mc^3}.
+\]
+\parte{b} Con $q=e$: $W=\frac23\,\alpha\,\frac{\hbar c}{m_ec^2}\,\frac{\omega_0^2}{c}
+=\frac23\cdot\frac1{137}\cdot\frac{197.3\text{ MeV fm}}{0.511\text{ MeV}}\cdot\frac{9\times10^{28}\text{ s}^{-2}}{3\times10^8\text{ m/s}}$.
+\begin{resultado}
+$W_{1\to0}\simeq5.6\times10^5$~s$^{-1}$,\qquad $\tau=1/W\simeq1.8\times10^{-6}$~s.
+\end{resultado}
+\parte{c} Hace falta $k\langle x\rangle\ll1$, con $k=\omega_0/c$ y $\langle x\rangle\sim\sqrt{\hbar/2m\omega_0}$:
+$k\langle x\rangle=\sqrt{\hbar\omega_0/2mc^2}\ll1\iff\hbar\omega_0\ll2mc^2$. Se cumple de sobra:
+$\hbar\omega_0=2\times10^{-7}$~MeV frente a $2m_ec^2=1.02$~MeV.
+
+%=====================================================================
+\section*{Parte B. Problemas resueltos del libro (sección 10.6)}
+\addcontentsline{toc}{section}{Parte B. Problemas resueltos (10.6)}
+%=====================================================================
+
+\subsection*{Problema 10.1 \ ($X_H$ y $P_H$ del oscilador)}
+\addcontentsline{toc}{subsection}{Problema 10.1: $X_H(t)$, $P_H(t)$ del oscilador}
+\begin{enunciado}[Problema 10.1]
+(a) Calcule $X_H(t)$ y $P_H(t)$ para el oscilador armónico 1D. (b) Escriba sus ecuaciones de Heisenberg.
+\end{enunciado}
+\sol $H=P^2/2m+\tfrac12m\omega^2X^2$, con $[H,X]=-i\hbar P/m$ y $[H,P]=i\hbar m\omega^2X$. Por Baker--Hausdorff,
+\[
+X_H(t)=\ee^{iHt/\hbar}X\ee^{-iHt/\hbar}=X+\frac{it}{\hbar}[H,X]+\frac{1}{2!}\Big(\frac{it}{\hbar}\Big)^2[H,[H,X]]+\cdots
+=X+\frac{t}{m}P-\frac{\omega^2t^2}{2!}X-\frac{\omega^2t^3}{3!}\frac Pm+\cdots
+\]
+Las potencias pares arman $\cos\omega t$ y las impares $\sin\omega t$:
+\begin{resultado}
+\[
+X_H(t)=X\cos\omega t+\frac{P}{m\omega}\sin\omega t,\qquad P_H(t)=P\cos\omega t-m\omega X\sin\omega t,
+\]
+\[
+\frac{\dd X_H}{\dd t}=\frac{1}{i\hbar}[X_H,H]=\frac{P_H}{m},\qquad
+\frac{\dd P_H}{\dd t}=\frac{1}{i\hbar}[P_H,H]=-m\omega^2X_H .
+\]
+\end{resultado}
+\idea{son las ecuaciones clásicas, ahora para operadores. Para obtener $X_H(t)$ basta resolverlas con
+$X_H(0)=X$ y $P_H(0)=P$.}
+
+\subsection*{Problema 10.2 \ (conmutadores a tiempos distintos)}
+\addcontentsline{toc}{subsection}{Problema 10.2: conmutadores a tiempos distintos}
+\begin{enunciado}[Problema 10.2]
+Con los resultados anteriores, calcule $[X_H(t_1),P_H(t_2)]$, $[X_H(t_1),X_H(t_2)]$ y $[P_H(t_1),P_H(t_2)]$.
+\end{enunciado}
+\sol Se usan $[X,P]=i\hbar$ y $[X,X]=[P,P]=0$, y se desarrolla:
+\begin{align*}
+[X_H(t_1),P_H(t_2)]&=[X,P]\cos\omega t_1\cos\omega t_2-[P,X]\sin\omega t_1\sin\omega t_2=i\hbar\cos\omega(t_1-t_2),\\
+[X_H(t_1),X_H(t_2)]&=\tfrac{1}{m\omega}\big([X,P]\cos\omega t_1\sin\omega t_2+[P,X]\sin\omega t_1\cos\omega t_2\big)=-\frac{i\hbar}{m\omega}\sin\omega(t_1-t_2),\\
+[P_H(t_1),P_H(t_2)]&=-m\omega\big([P,X]\cos\omega t_1\sin\omega t_2+[X,P]\sin\omega t_1\cos\omega t_2\big)=-i\hbar m\omega\sin\omega(t_1-t_2).
+\end{align*}
+\idea{a tiempos iguales se recuperan las relaciones canónicas. A tiempos distintos, la posición no conmuta
+consigo misma.}
+
+\subsection*{Problema 10.3 \ ($\mel n{X_H(t)X}n$)}
+\addcontentsline{toc}{subsection}{Problema 10.3: $\langle n|X_H(t)X|n\rangle$}
+\begin{enunciado}[Problema 10.3]
+Evalúe $\mel n{X_H(t)X}n$ para el estado $n$ del oscilador.
+\end{enunciado}
+\sol $\mel n{X_H(t)X}n=\mel n{X^2}n\cos\omega t+\frac1{m\omega}\mel n{PX}n\sin\omega t$. Con
+$X=\sqrt{\hbar/2m\omega}(a+a^\dagger)$ y $P=i\sqrt{m\hbar\omega/2}(a^\dagger-a)$:
+\[
+\mel n{X^2}n=\frac{\hbar}{2m\omega}(2n+1),\qquad \mel n{PX}n=-\frac{i\hbar}{2}\quad(\text{y }\mel n{XP}n=+\tfrac{i\hbar}{2}).
+\]
+\begin{resultado}
+\[
+\mel n{X_H(t)X}n=\frac{\hbar}{2m\omega}\big[(2n+1)\cos\omega t-i\sin\omega t\big].
+\]
+\end{resultado}
+\idea{este correlador es complejo porque $X_H(t)$ y $X$ no conmutan. Su parte imaginaria es
+$\tfrac1{2i}\langle[X_H(t),X]\rangle$.}
+
+\subsection*{Problema 10.4 \ (precesión de espín)}
+\addcontentsline{toc}{subsection}{Problema 10.4: precesión del espín (campo en $z$)}
+\begin{enunciado}[Problema 10.4]
+$H=-(qB/mc)S_z\equiv\omega S_z$. Escriba y resuelva las ecuaciones de Heisenberg para $S_x(t)$, $S_y(t)$ y $S_z(t)$.
+\end{enunciado}
+\sol Con $[S_x,S_z]=-i\hbar S_y$ y $[S_y,S_z]=i\hbar S_x$:
+\[
+\dot S_x=\frac{\omega}{i\hbar}[S_x,S_z]=-\omega S_y,\qquad \dot S_y=\frac{\omega}{i\hbar}[S_y,S_z]=\omega S_x,\qquad \dot S_z=0 .
+\]
+Con $S_\pm=S_x\pm iS_y$ queda $\dot S_\pm=\pm i\omega S_\pm$, es decir, $S_\pm(t)=S_\pm\ee^{\pm i\omega t}$:
+\begin{resultado}
+\[
+S_x(t)=S_x\cos\omega t-S_y\sin\omega t,\qquad S_y(t)=S_y\cos\omega t+S_x\sin\omega t,\qquad S_z(t)=S_z.
+\]
+\end{resultado}
+\idea{el espín precesa alrededor de $\vec B$ con la frecuencia de Larmor $\omega$.}
+
+\subsection*{Problema 10.5 \ (pozo infinito: esquemas de Schrödinger y Heisenberg)}
+\addcontentsline{toc}{subsection}{Problema 10.5: pozo infinito en ambos esquemas}
+\begin{enunciado}[Problema 10.5]
+Pozo infinito $[0,a]$. (a) $X_H(t)$ y $P_H(t)$. (b) Si $\psi(x,0)=[\phi_1+\phi_2]/\sqrt2$, halle $\psi(x,t)$.
+(c) $\langle X\rangle(t)$ y $\langle P\rangle(t)$ en el esquema de Schrödinger. (d) Lo mismo en el de Heisenberg.
+\end{enunciado}
+\parte{b} $\psi(x,t)=\frac1{\sqrt2}\big[\phi_1\ee^{-iE_1t/\hbar}+\phi_2\ee^{-iE_2t/\hbar}\big]$, con
+$E_n=n^2\pi^2\hbar^2/2ma^2$ y $\omega_{21}=3\pi^2\hbar/2ma^2$.
+\parte{c} Con $\mel nXn=a/2$, $\mel1X2=-16a/9\pi^2$, $\mel nPn=0$ y $\mel1P2=8i\hbar/3a=-\mel2P1$:
+\begin{resultado}
+\[
+\langle X\rangle(t)=\frac a2-\frac{16a}{9\pi^2}\cos\omega_{21}t,\qquad
+\langle P\rangle(t)=\frac{8\hbar}{3a}\sin\omega_{21}t .
+\]
+\end{resultado}
+Comprobación (Ehrenfest): $m\,\dd\langle X\rangle/\dd t=m\frac{16a}{9\pi^2}\omega_{21}\sin\omega_{21}t=\langle P\rangle$.
+\parte{a, d} \textbf{Versión correcta.} En un pozo infinito $H$ no es solo $P^2/2m$: las paredes son parte de $H$,
+así que $[H,P]\neq0$ (el momento cambia al rebotar). En la base de energía,
+\[
+\mel m{X_H(t)}n=\mel mXn\,\ee^{i\omega_{mn}t},\qquad \mel m{P_H(t)}n=\mel mPn\,\ee^{i\omega_{mn}t},
+\]
+y $\langle X\rangle_H=\langle\psi(0)|X_H(t)|\psi(0)\rangle$ reproduce \emph{exactamente} los resultados de (c), como
+debe ser, porque los esquemas son equivalentes.
+
+\begin{ojo}[Lo que hace el libro]
+El libro toma $X_H=X+Pt/m$ y $P_H=P$, como si la partícula fuera libre. Eso daría $\langle P\rangle$ constante, lo que
+contradice su propio resultado (c). Después calcula $\langle\psi(t)|X_H(t)|\psi(t)\rangle$, mezclando estado de
+Schrödinger con operador de Heisenberg, y obtiene
+$\frac a2-\frac{16a}{9\pi^2}\cos\omega_{21}t+\frac{8\hbar t}{3ma}\sin\omega_{21}t$. Ese valor no corresponde a
+ninguna medición: crece sin límite y saca la partícula del pozo.
+\end{ojo}
+
+\subsection*{Problema 10.6 \ (pulso gaussiano en un pozo)}
+\addcontentsline{toc}{subsection}{Problema 10.6: pulso gaussiano en un pozo}
+\begin{enunciado}[Problema 10.6]
+Partícula en el fundamental de un pozo $[0,a]$ desde $t=-\infty$, sometida a $V(t)=\lambda x\,\ee^{-t^2}$ ($\lambda$
+pequeño). Probabilidad de hallarla en el primer excitado en $t=+\infty$.
+\end{enunciado}
+\sol $\mel2x1=-16a/9\pi^2$ y $\omega_{21}=3\pi^2\hbar/2ma^2$. Completando el cuadrado, con
+$y=t-i\omega_{21}/2$:
+\[
+\int_{-\infty}^\infty\ee^{i\omega_{21}t-t^2}\dd t=\ee^{-\omega_{21}^2/4}\int_{-\infty}^{\infty}\ee^{-y^2}\dd y=\sqrt\pi\,\ee^{-\omega_{21}^2/4}.
+\]
+\begin{resultado}
+\[
+P_{1\to2}=\pi\lambda^2\Big(\frac{16a}{9\pi^2\hbar}\Big)^2\exp\!\Big(-\frac{9\pi^4\hbar^2}{8m^2a^4}\Big).
+\]
+\end{resultado}
+\idea{en $\ee^{-t^2}$ el tiempo está medido en alguna unidad $\tau=1$. Con un ancho $\tau$ general el exponente
+es $-\omega_{21}^2\tau^2/2$: un pulso muy largo (adiabático) no produce transiciones.}
+
+\subsection*{Problema 10.7 \ ($V_0x^3\ee^{-t/\tau}$ en un oscilador)}
+\addcontentsline{toc}{subsection}{Problema 10.7: $V_0x^3e^{-t/\tau}$ en un oscilador}
+\begin{enunciado}[Problema 10.7]
+Oscilador en el fundamental. En $t=0$ se enciende $V=V_0x^3\ee^{-t/\tau}$. Probabilidad de transición a cada
+estado excitado para $t\to\infty$.
+\end{enunciado}
+\sol $P_{0\to n}=\frac{V_0^2}{\hbar^2}|\mel n{x^3}0|^2\frac{1}{n^2\omega^2+1/\tau^2}$. Con
+$x^3=(\hbar/2m\omega)^{3/2}(a+a^\dagger)^3$, sobre $\ket0$ solo sobreviven $a^{\dagger3}\ket0=\sqrt6\ket3$ y
+$(aa^{\dagger2}+a^\dagger aa^\dagger)\ket0=3\ket1$:
+\[
+\mel n{x^3}0=\Big(\frac{\hbar}{2m\omega}\Big)^{3/2}\big(3\,\delta_{n1}+\sqrt6\,\delta_{n3}\big).
+\]
+\begin{resultado}
+\[
+P_{0\to1}=\Big(\frac{\hbar}{2m\omega}\Big)^3\frac{9V_0^2}{\hbar^2\omega^2+\hbar^2/\tau^2},\qquad
+P_{0\to3}=\Big(\frac{\hbar}{2m\omega}\Big)^3\frac{6V_0^2}{9\hbar^2\omega^2+\hbar^2/\tau^2},\qquad
+P_{0\to2}=P_{0\to n>3}=0 .
+\]
+\end{resultado}
+\idea{$x^3$ es impar, así que solo conecta el fundamental con estados impares, y como mucho sube 3 cuantos.}
+
+\subsection*{Problema 10.8 \ (hidrógeno y pulso lorentziano)}
+\addcontentsline{toc}{subsection}{Problema 10.8: hidrógeno y pulso lorentziano}
+\begin{enunciado}[Problema 10.8]
+Hidrógeno en $1s$ desde $t=-\infty$, sometido a $\vec E(t)=E_0\tau\hat k/(\tau^2+t^2)$. Probabilidad de hallarlo en
+$2p$ en $t=+\infty$.
+\end{enunciado}
+\sol $V=e\vec r\cdot\vec E=eE_0\tau z/(\tau^2+t^2)$. Como $z\propto Y_{10}$, solo se puebla $2p$ con $m=0$:
+\[
+\mel{210}{z}{100}=\frac{1}{\sqrt3}\int_0^\infty r^3R_{21}R_{10}\dd r=\frac{2^7\sqrt2}{3^5}a_0,\qquad
+|\mel{210}{z}{100}|^2=\frac{2^{15}}{3^{10}}a_0^2 .
+\]
+Por residuos, cerrando el contorno arriba (polo en $t=i\tau$):
+$\int_{-\infty}^\infty\frac{\ee^{i\omega t}}{\tau^2+t^2}\dd t=\frac\pi\tau\ee^{-\omega\tau}$, con
+$\omega_{21}=\frac{E_{2p}-E_{1s}}{\hbar}=\frac{3}{4}\frac{\text{Ry}}{\hbar}=\frac{3e^2}{8\hbar a_0}$.
+\begin{resultado}
+\[
+P_{1s\to2p}=\frac{2^{15}\pi^2e^2E_0^2a_0^2}{3^{10}\hbar^2}\exp\!\Big(-\frac{3\,\text{Ry}\,\tau}{2\hbar}\Big).
+\]
+\end{resultado}
+
+\subsection*{Problema 10.9 \ (vida media del $2p$ del hidrógeno)}
+\addcontentsline{toc}{subsection}{Problema 10.9: vida media del $2p$}
+\begin{enunciado}[Problema 10.9]
+Tasa de la transición $2p\to1s$ (Lyman $\alpha$) y vida media del estado $2p$.
+\end{enunciado}
+\sol $W=\frac{4\omega^3e^2}{3\hbar c^3}|\mel{100}{\vec r}{21m}|^2$. Para cualquier $m$,
+\[
+|\mel{100}{\vec r}{21m}|^2=\frac13\Big(\int r^3R_{21}R_{10}\dd r\Big)^2=\frac{96}{3}\Big(\frac23\Big)^{10}a_0^2=\frac{2^{15}}{3^{10}}a_0^2 .
+\]
+Con $\omega=3e^2/8\hbar a_0$ y $\alpha=e^2/\hbar c$:
+\begin{resultado}
+\[
+W_{2p\to1s}=\Big(\frac23\Big)^8\frac{c\,\alpha^4}{a_0}=6.27\times10^8\ \text{s}^{-1},\qquad
+\tau_{2p}=1.6\times10^{-9}\ \text{s},
+\]
+en muy buen acuerdo con el experimento.
+\end{resultado}
+
+\subsection*{Problema 10.10 \ (oscilador isótropo: $1p\to1s$)}
+\addcontentsline{toc}{subsection}{Problema 10.10: oscilador isótropo $1p\to1s$}
+\begin{enunciado}[Problema 10.10]
+(a) Tasa $1p\to1s$ para un oscilador isótropo 3D de carga $q$. (b) Valor numérico y vida media para un electrón con
+$\omega=10^{15}$~rad/s.
+\end{enunciado}
+\sol $E_{1s}=\tfrac32\hbar\omega$ y $E_{1p}=\tfrac52\hbar\omega$, así que la frecuencia emitida es $\omega$. Radial:
+$\int r^3R_{11}R_{00}\dd r=\sqrt{3\hbar/2m\omega}$. Igual que en el hidrógeno,
+$|\mel{000}{\vec r}{11m}|^2=\frac13\cdot\frac{3\hbar}{2m\omega}=\frac{\hbar}{2m\omega}$ para cada $m$. En cartesianas
+es inmediato: $\mel{000}{x}{100}=\sqrt{\hbar/2m\omega}$.
+\begin{resultado}
+\[
+W_{1p\to1s}=\frac{4q^2\omega^3}{3\hbar c^3}\,\frac{\hbar}{2m\omega}=\frac{2q^2\omega^2}{3mc^3};\qquad
+\text{electrón: } W=6.3\times10^6\ \text{s}^{-1},\quad \tau=1.6\times10^{-7}\ \text{s}.
+\]
+\end{resultado}
+
+\subsection*{Problema 10.11 \ (el electrón libre no emite ni absorbe)}
+\addcontentsline{toc}{subsection}{Problema 10.11: el electrón libre no emite ni absorbe}
+\begin{enunciado}[Problema 10.11]
+Muestre que un electrón libre no puede emitir ni absorber fotones.
+\end{enunciado}
+\sol Con ondas planas, $\mel{\vec k_f}{\ee^{\pm i\vec k\cdot\vec r}}{\vec k_i}\propto\delta(\vec k_i-\vec k_f\pm\vec k)$:
+el elemento de matriz impone conservación del momento, y la $\delta$ de la regla de oro impone conservación de la
+energía. En el sistema en reposo del electrón inicial ($\vec p_i=0$), al absorber un fotón,
+$\vec p_f=\hbar\vec k$ y $p_f^2/2m_e=c\hbar k=cp_f$, de donde $p_f=0$ o $p_f=2m_ec$. Lo primero implica que no había
+fotón; lo segundo daría $v_f=2c$, que es imposible. Para la emisión el argumento es el mismo.
+\idea{las dos leyes de conservación no se pueden satisfacer a la vez. Hace falta un tercer cuerpo, por ejemplo un
+núcleo, que absorba momento; así funciona el \emph{bremsstrahlung}.}
+
+\subsection*{Problema 10.12 \ (ionización del hidrógeno por un campo oscilante)}
+\addcontentsline{toc}{subsection}{Problema 10.12: ionización del hidrógeno}
+\begin{enunciado}[Problema 10.12]
+Hidrógeno en $1s$ en un campo $\vec E(t)=\vec E_0\sin\omega t$ con $\hbar\omega>m_ee^4/2\hbar^2$. (a) Tasa de
+ionización. (b) Tasa máxima.
+\end{enunciado}
+\sol $V=e\vec r\cdot\vec E_0\sin\omega t=\frac{e}{2i}\vec r\cdot\vec E_0\,(\ee^{i\omega t}-\ee^{-i\omega t})$. El
+estado final se aproxima por una onda plana, $\psi_k=(2\pi)^{-3/2}\ee^{i\vec k\cdot\vec r}$ con
+$E_k=\hbar^2k^2/2m_e$. Solo contribuye la absorción, $\delta(E_k-E_{1s}-\hbar\omega)$. Tomando $\vec k\parallel\hat z$
+y llamando $\vartheta$ al ángulo entre $\vec E_0$ y $\vec k$:
+\[
+|\mel{\psi_k}{\vec r\cdot\vec E_0}{100}|^2=\frac{128\,E_0^2\cos^2\vartheta}{\pi^2}\,\frac{a_0^7k^2}{(1+a_0^2k^2)^6}.
+\]
+Se integra sobre las direcciones ($\int\cos^2\vartheta\,\dd\Omega=4\pi/3$) y sobre $k$ con la $\delta$, usando
+$a_0^2k^2=\omega/\omega_0-1$ y $\hbar\omega_0=|E_{1s}|=13.6$~eV:
+\begin{resultado}
+\[
+\Gamma(\omega)=\frac{256\,E_0^2a_0^3}{3\hbar}\Big(\frac{\omega_0}{\omega}\Big)^6\Big(\frac{\omega}{\omega_0}-1\Big)^{3/2},
+\qquad \Gamma=0 \ \text{si } \omega\le\omega_0 .
+\]
+\parte{b} $\dfrac{\dd\Gamma}{\dd\omega}=0\Rightarrow-\dfrac6x+\dfrac{3/2}{x-1}=0$ con $x=\omega/\omega_0$, de donde
+$\omega=\tfrac43\omega_0$ y
+\[
+\Gamma_{\max}=\frac{256}{3}\Big(\frac34\Big)^6\Big(\frac13\Big)^{3/2}\frac{E_0^2a_0^3}{\hbar}=\frac{3^{7/2}}{2^4}\frac{E_0^2a_0^3}{\hbar}\simeq2.92\,\frac{E_0^2a_0^3}{\hbar}.
+\]
+\end{resultado}
+\idea{la tasa crece desde el umbral como $(\omega-\omega_0)^{3/2}$, por la densidad de estados $\propto k$ y el
+elemento de matriz $\propto k^2$, y cae como $\omega^{-9/2}$ a frecuencias altas. La onda plana ignora la atracción
+coulombiana del protón en el estado final, así que el resultado es solo cualitativo cerca del umbral.}
+
+%=====================================================================
+\section*{Parte C. Ejercicios propuestos del libro (sección 10.7), resueltos}
+\addcontentsline{toc}{section}{Parte C. Ejercicios propuestos (10.7), resueltos}
+%=====================================================================
+
+\subsection*{Ejercicio 10.1 \ (pozo: $\phi_1+\phi_3$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.1: pozo, estado $(\phi_1+\phi_3)/\sqrt2$}
+\begin{enunciado}[Ejercicio 10.1]
+Pozo infinito $[0,a]$ con $\psi(x,0)=[\phi_1+\phi_3]/\sqrt2$. (a) $\psi(x,t)$. (b) $\langle X\rangle$,
+$\langle P\rangle$, $\langle X^2\rangle$ y $\langle P^2\rangle$ en el esquema de Schrödinger. (c) Lo mismo en el de
+Heisenberg.
+\end{enunciado}
+\parte{a} $\psi(x,t)=\frac1{\sqrt2}\big[\phi_1\ee^{-iE_1t/\hbar}+\phi_3\ee^{-iE_3t/\hbar}\big]$, con
+$\omega_{31}=\frac{(9-1)\pi^2\hbar}{2ma^2}=\frac{4\pi^2\hbar}{ma^2}$.
+\parte{b} En general
+$\langle A\rangle=\tfrac12(A_{11}+A_{33})+\text{Re}\big[A_{13}\ee^{-i\omega_{31}t}\big]$. Elementos necesarios:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item $\mel1X3=0$ ($1+3$ par: $\phi_1\phi_3$ es simétrico respecto de $a/2$) y $\mel nXn=a/2$;
+\item $\mel1P3=im\omega_{13}\mel1X3=0$;
+\item $\mel n{X^2}n=a^2\big(\tfrac13-\tfrac1{2n^2\pi^2}\big)$ y $\mel1{X^2}3=\frac{3a^2}{8\pi^2}$;
+\item $P^2=2mH$ dentro del pozo, así que $\mel n{P^2}m=2mE_n\delta_{nm}$.
+\end{itemize}
+\begin{resultado}
+\[
+\langle X\rangle=\frac a2,\qquad \langle P\rangle=0,\qquad
+\langle X^2\rangle=\frac{a^2}{3}-\frac{5a^2}{18\pi^2}+\frac{3a^2}{8\pi^2}\cos\frac{4\pi^2\hbar t}{ma^2},\qquad
+\langle P^2\rangle=m(E_1+E_3)=\frac{5\pi^2\hbar^2}{a^2}.
+\]
+\end{resultado}
+\idea{la superposición de $\phi_1$ y $\phi_3$ es simétrica respecto del centro del pozo, así que la partícula no
+oscila de lado a lado; lo que cambia en el tiempo es el ancho del paquete, $\langle X^2\rangle$.}
+\parte{c} $\langle A\rangle_H=\mel{\psi(0)}{A_H(t)}{\psi(0)}$ con $\mel m{A_H(t)}n=A_{mn}\ee^{i\omega_{mn}t}$ da
+\emph{exactamente} los mismos cuatro resultados: los esquemas son equivalentes. No se debe usar $X_H=X+Pt/m$
+(ver el problema 10.5).
+
+\subsection*{Ejercicio 10.2 \ ($\langle X_H(t)P\rangle$ en $n=3$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.2: $\langle X_H(t)P\rangle_3$}
+\begin{enunciado}[Ejercicio 10.2]
+Evalúe $\mel3{X_H(t)P}3$ para el oscilador.
+\end{enunciado}
+\sol $X_H(t)P=XP\cos\omega t+\frac{P^2}{m\omega}\sin\omega t$, con $\mel n{XP}n=i\hbar/2$ y
+$\mel n{P^2}n=m\hbar\omega(n+\tfrac12)$.
+\begin{resultado}
+\[
+\mel n{X_H(t)P}n=\frac{\hbar}{2}\big[i\cos\omega t+(2n+1)\sin\omega t\big]
+\ \xrightarrow{\,n=3\,}\ \frac{\hbar}{2}\big[i\cos\omega t+7\sin\omega t\big].
+\]
+\end{resultado}
+
+\subsection*{Ejercicio 10.3 \ ($\langle XP_H(t)\rangle$ en $n$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.3: $\langle XP_H(t)\rangle_n$}
+\begin{enunciado}[Ejercicio 10.3]
+Evalúe $\mel n{X\,P_H(t)}n$ para el oscilador.
+\end{enunciado}
+\sol $XP_H(t)=XP\cos\omega t-m\omega X^2\sin\omega t$, con $\mel n{X^2}n=\frac{\hbar}{2m\omega}(2n+1)$:
+\begin{resultado}
+\[
+\mel n{X\,P_H(t)}n=\frac{\hbar}{2}\big[i\cos\omega t-(2n+1)\sin\omega t\big].
+\]
+\end{resultado}
+
+\subsection*{Ejercicio 10.4 \ (oscilador en $(\ket0+\ket1)/\sqrt2$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.4: oscilador en $(|0\rangle+|1\rangle)/\sqrt2$}
+\begin{enunciado}[Ejercicio 10.4]
+Oscilador con $\ket{\psi(0)}=(\ket0+\ket1)/\sqrt2$. (a) $\ket{\psi(t)}$. (b) $\langle X\rangle$, $\langle P\rangle$,
+$\langle X^2\rangle$ y $\langle P^2\rangle$ en el esquema de Schrödinger. (c) En el de Heisenberg.
+\end{enunciado}
+\parte{a} $\ket{\psi(t)}=\frac{1}{\sqrt2}\big(\ee^{-i\omega t/2}\ket0+\ee^{-3i\omega t/2}\ket1\big)$.
+\parte{b} Con $\mel0X1=\sqrt{\hbar/2m\omega}$ y $\mel0P1=-i\sqrt{m\hbar\omega/2}$. $X^2$ y $P^2$ solo conectan
+$n\to n,n\pm2$, así que no hay términos cruzados entre $\ket0$ y $\ket1$:
+\begin{resultado}
+\[
+\langle X\rangle=\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t,\quad
+\langle P\rangle=-\sqrt{\frac{m\hbar\omega}{2}}\sin\omega t,\quad
+\langle X^2\rangle=\frac{\hbar}{m\omega},\quad \langle P^2\rangle=m\hbar\omega .
+\]
+\end{resultado}
+\parte{c} $\langle X_H(t)\rangle=\langle X\rangle_0\cos\omega t+\frac{\langle P\rangle_0}{m\omega}\sin\omega t$ con
+$\langle X\rangle_0=\sqrt{\hbar/2m\omega}$ y $\langle P\rangle_0=0$: da lo mismo. Para $X^2$ aparece el término
+cruzado $\langle XP+PX\rangle_0=i\hbar\langle a^{\dagger2}-a^2\rangle_0=0$, y
+$\langle X^2\rangle_0=\langle P^2\rangle_0/m^2\omega^2=\hbar/m\omega$, así que $\langle X_H^2\rangle=\hbar/m\omega$.
+Las cuatro coinciden con (b).
+
+\subsection*{Ejercicio 10.5 \ (partícula libre)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.5: partícula libre, $[X_H(t),X_H(0)]$}
+\begin{enunciado}[Ejercicio 10.5]
+(a) $X_H(t)$ para una partícula libre en 1D. (b) $[X_H(t),X_H(0)]$.
+\end{enunciado}
+\sol $[H,X]=-i\hbar P/m$ y $[H,P]=0$, así que la serie de Baker--Hausdorff se corta en el primer término:
+\begin{resultado}
+\[
+X_H(t)=X+\frac{P}{m}t,\qquad [X_H(t),X_H(0)]=\frac tm[P,X]=-\frac{i\hbar t}{m}.
+\]
+\end{resultado}
+\idea{de aquí sale $\Delta x(t)\,\Delta x(0)\ge\hbar t/2m$: el paquete libre se ensancha.}
+
+\subsection*{Ejercicio 10.6 \ (espín con $H=\omega S_x$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.6: espín con $H=\omega S_x$}
+\begin{enunciado}[Ejercicio 10.6]
+$H=-(eB/mc)S_x=\omega S_x$. (a) Ecuaciones de Heisenberg para $S_x$, $S_y$ y $S_z$. (b) Resuélvalas.
+\end{enunciado}
+\sol $\dot S_x=0$, \ $\dot S_y=\frac{\omega}{i\hbar}[S_y,S_x]=-\omega S_z$, \ $\dot S_z=\frac{\omega}{i\hbar}[S_z,S_x]=\omega S_y$.
+\begin{resultado}
+\[
+S_x(t)=S_x,\qquad S_y(t)=S_y\cos\omega t-S_z\sin\omega t,\qquad S_z(t)=S_z\cos\omega t+S_y\sin\omega t .
+\]
+\end{resultado}
+\idea{es la precesión alrededor del eje $x$: el resultado del problema 10.4 con $(x,y,z)\to(y,z,x)$.}
+
+\subsection*{Ejercicio 10.7 \ ($\langle P_H(t)P\rangle_n$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.7: $\langle P_H(t)P\rangle_n$}
+\begin{enunciado}[Ejercicio 10.7]
+Evalúe $\mel n{P_H(t)P}n$ para el oscilador.
+\end{enunciado}
+\sol $P_H(t)P=P^2\cos\omega t-m\omega XP\sin\omega t$:
+\begin{resultado}
+\[
+\mel n{P_H(t)P}n=\frac{m\hbar\omega}{2}\big[(2n+1)\cos\omega t-i\sin\omega t\big].
+\]
+\end{resultado}
+
+\subsection*{Ejercicio 10.8 \ (espín con campo en $y$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.8: espín con campo en $y$}
+\begin{enunciado}[Ejercicio 10.8]
+$H=-(qB/mc)S_y$ con $q<0$. (a) $\dot S_x$, $\dot S_y$ y $\dot S_z$. (b) Resuelva.
+\end{enunciado}
+\sol Sea $\omega=-qB/mc>0$, de modo que $H=\omega S_y$. Entonces
+$\dot S_x=\frac{\omega}{i\hbar}[S_x,S_y]=\omega S_z$, \ $\dot S_y=0$, \ $\dot S_z=\frac{\omega}{i\hbar}[S_z,S_y]=-\omega S_x$.
+\begin{resultado}
+\[
+S_x(t)=S_x\cos\omega t+S_z\sin\omega t,\qquad S_y(t)=S_y,\qquad S_z(t)=S_z\cos\omega t-S_x\sin\omega t .
+\]
+\end{resultado}
+
+\subsection*{Ejercicio 10.9 \ ($V_0x^2\ee^{-t/\tau}$ en un oscilador)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.9: $V_0x^2e^{-t/\tau}$ en un oscilador}
+\begin{enunciado}[Ejercicio 10.9]
+Oscilador en el fundamental; en $t=0$ se enciende $V=V_0x^2\ee^{-t/\tau}$. Probabilidad de transición a cada
+estado excitado para $t\to\infty$.
+\end{enunciado}
+\sol $x^2\ket0=\frac{\hbar}{2m\omega}(a+a^\dagger)^2\ket0=\frac{\hbar}{2m\omega}(\ket0+\sqrt2\ket2)$, así que
+solo se puebla $n=2$, con $\omega_{20}=2\omega$:
+\begin{resultado}
+\[
+P_{0\to2}=\frac{V_0^2}{\hbar^2}\cdot2\Big(\frac{\hbar}{2m\omega}\Big)^2\frac{1}{4\omega^2+1/\tau^2}
+=\frac{V_0^2\,\tau^2}{2m^2\omega^2(1+4\omega^2\tau^2)},\qquad P_{0\to n\neq2}=0 .
+\]
+\end{resultado}
+\idea{$x^2$ es par, así que solo conecta estados de la misma paridad, y como mucho sube 2 cuantos.}
+
+\subsection*{Ejercicio 10.10 \ ($V_0x^2\ee^{-t^2}$ en un pozo: $1\to3$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.10: $V_0x^2e^{-t^2}$ en un pozo, $1\to3$}
+\begin{enunciado}[Ejercicio 10.10]
+Pozo $[0,a]$, fundamental. Desde $t=0$ actúa $V=V_0x^2\ee^{-t^2}$. Probabilidad de hallar la partícula en el segundo
+excitado en $t=+\infty$.
+\end{enunciado}
+\sol $\mel3{x^2}1=\frac{8a^2\cdot3}{\pi^2(9-1)^2}=\frac{3a^2}{8\pi^2}$, que \emph{no} es cero aunque $1+3$ sea par:
+$x^2$ no tiene paridad definida respecto del centro del pozo. Además $\omega_{31}=4\pi^2\hbar/ma^2$.
+\begin{resultado}
+\[
+P_{1\to3}=\frac{V_0^2}{\hbar^2}\Big(\frac{3a^2}{8\pi^2}\Big)^2\,\pi\,\ee^{-\omega_{31}^2/2}
+=\frac{9\pi V_0^2a^4}{64\pi^4\hbar^2}\exp\!\Big(-\frac{8\pi^4\hbar^2}{m^2a^4}\Big)\qquad(\text{pulso completo}).
+\]
+Si el pulso se integra solo desde $t=0$: $\pi\ee^{-\omega^2/2}\to\tfrac\pi4\ee^{-\omega^2/2}+F(\omega/2)^2$, donde $F$
+es la función de Dawson.
+\end{resultado}
+
+\subsection*{Ejercicio 10.11 \ (intensidad de $3s\to2p$ en hidrógeno)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.11: intensidad $3s\to2p$ del hidrógeno}
+\begin{enunciado}[Ejercicio 10.11]
+Halle la intensidad asociada a la transición $3s\to2p$ en el hidrógeno.
+\end{enunciado}
+\sol $I=\hbar\omega W=\frac{4e^2\omega^4}{3c^3}\sum_{m_f}|\mel{21m_f}{\vec r}{300}|^2$. Como
+$\sum_{m}\sum_k|\mel{Y_{1m}}{\hat n_k}{Y_{00}}|^2=1$, la suma es el cuadrado del radial:
+\[
+\int_0^\infty r^3R_{21}R_{30}\dd r=\frac{2^7\,3^4\sqrt2}{5^6}a_0=0.938\,a_0,\qquad
+\hbar\omega=\text{Ry}\Big(\frac14-\frac19\Big)=\frac{5}{36}\text{Ry}=1.89\text{ eV}.
+\]
+\begin{resultado}
+\[
+I_{3s\to2p}=\frac{4e^2\omega^4}{3c^3}(0.938\,a_0)^2\simeq1.9\times10^{-12}\ \text{W}=1.2\times10^7\ \text{eV/s},
+\]
+con $W=6.3\times10^6$~s$^{-1}$. Como $3s$ solo puede decaer a $2p$ ($\Delta l=\pm1$), su vida media es
+$\tau_{3s}=158$~ns.
+\end{resultado}
+
+\subsection*{Ejercicio 10.12 \ (hidrógeno en un campo exponencial a lo largo de $(1,1,1)$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.12: hidrógeno, campo $E_0(\hat\imath+\hat\jmath+\hat k)e^{-t/\tau}$}
+\begin{enunciado}[Ejercicio 10.12]
+Hidrógeno en $1s$; en $t=0$ se enciende $\vec E=E_0(\hat\imath+\hat\jmath+\hat k)\ee^{-t/\tau}$. Probabilidad de
+hallarlo en cada estado de $n=2$ para $t\gg\tau$.
+\end{enunciado}
+\sol $V=eE_0(x+y+z)\ee^{-t/\tau}$ y $R\equiv\int r^3R_{21}R_{10}\dd r=\frac{24a_0}{\sqrt6}(\tfrac23)^5$. Los
+elementos angulares son $\mel{Y_{1,\pm1}}{\hat x+\hat y+\hat z}{Y_{00}}=\frac{\mp1+i}{\sqrt6}$ y
+$\mel{Y_{10}}{\hat x+\hat y+\hat z}{Y_{00}}=\frac1{\sqrt3}$. Por paridad, $\mel{200}{\vec r}{100}=0$. Entonces
+$|\mel{21m}{x+y+z}{100}|^2=R^2/3=\frac{2^{15}}{3^{10}}a_0^2$ para los tres $m$, con
+$\omega_{21}=3e^2/8\hbar a_0$.
+\begin{resultado}
+\[
+P_{1s\to2s}=0,\qquad
+P_{1s\to2p,m}=\frac{2^{15}}{3^{10}}\,\frac{e^2E_0^2a_0^2}{\hbar^2}\,\frac{\tau^2}{1+\omega_{21}^2\tau^2}
+\quad(m=-1,0,+1,\text{ iguales}),
+\]
+y la probabilidad total de dejar $1s$ es el triple.
+\end{resultado}
+\idea{comprobación: el campo tiene módulo $\sqrt3E_0$. Cuantizando a lo largo de $\vec E$, solo se puebla
+\emph{un} estado $2p$, con $|\mel{2p}{r_\parallel}{1s}|^2=2^{15}a_0^2/3^{10}$, y $3E_0^2\times$ eso coincide con la
+suma de las tres probabilidades.}
+
+\subsection*{Ejercicio 10.13 \ (Wigner--Eckart y la transición $3d\to2p$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.13: Wigner--Eckart y $3d\to2p$}
+\begin{enunciado}[Ejercicio 10.13]
+(a) Calcule $\langle1\|Y_1\|2\rangle$. (b) Calcule $\mel{1,m}{Y_{1m'}}{2,m''}$ para todos los $m$, $m'$ y $m''$.
+(c) Tasa $3d\to2p$ del hidrógeno en la aproximación dipolar.
+\end{enunciado}
+\parte{a} Convención del Zettili:
+\[
+\mel{j',m'}{T^k_q}{j,m}=\langle j,k;m,q|j',m'\rangle\,\langle j'\|T^k\|j\rangle .
+\]
+Cálculo directo y coeficiente de Clebsch--Gordan con la fórmula de la pista ($j=2$, $m=0$):
+\[
+\mel{1,0}{Y_{10}}{2,0}=\int Y_{10}Y_{10}Y_{20}\,\dd\Omega=\frac{1}{\sqrt{5\pi}},\qquad
+\langle2,1;0,0|1,0\rangle=-\sqrt{\frac{(j-m)(j+m)}{j(2j+1)}}=-\sqrt{\frac25}.
+\]
+Entonces
+\begin{resultado}
+\[
+\langle1\|Y_1\|2\rangle=\frac{1/\sqrt{5\pi}}{-\sqrt{2/5}}=-\frac{1}{\sqrt{2\pi}} .
+\]
+\end{resultado}
+\parte{b} $\mel{1,m}{Y_{1m'}}{2,m''}=-\frac{1}{\sqrt{2\pi}}\langle2,1;m'',m'|1,m\rangle$, distinto de cero solo si
+$m=m'+m''$. En unidades de $1/\sqrt\pi$:
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}c|ccc@{}}\toprule
+$m\backslash m'$ & $-1$ & $0$ & $+1$\\\midrule
+$-1$ & $-\tfrac{\sqrt5}{10}$ \ ($m''=0$) & $\tfrac{\sqrt{15}}{10}$ \ ($m''=-1$) & $-\tfrac{\sqrt{30}}{10}$ \ ($m''=-2$)\\
+$0$ & $-\tfrac{\sqrt{15}}{10}$ \ ($m''=1$) & $\tfrac{\sqrt5}{5}$ \ ($m''=0$) & $-\tfrac{\sqrt{15}}{10}$ \ ($m''=-1$)\\
+$+1$ & $-\tfrac{\sqrt{30}}{10}$ \ ($m''=2$) & $\tfrac{\sqrt{15}}{10}$ \ ($m''=1$) & $-\tfrac{\sqrt5}{10}$ \ ($m''=0$)\\\bottomrule
+\end{tabular}
+\end{center}
+Los nueve valores se verificaron por integración directa de los tres armónicos esféricos.
+\parte{c} $W=\frac{4e^2\omega^3}{3\hbar c^3}\sum_{m_f}|\mel{21m_f}{\vec r}{32m_i}|^2$. Usando $\hat r$ en la base
+esférica, $\sum_{q,m_f}\langle2,1;m_i,q|1,m_f\rangle^2=\tfrac35$ para todo $m_i$, y entonces
+\[
+\sum_{m_f}|\mel{21m_f}{\vec r}{32m_i}|^2=\frac{4\pi}{3}\,|\langle1\|Y_1\|2\rangle|^2\,\frac35\,R^2=\frac25R^2,\qquad
+R=\int r^3R_{21}R_{32}\dd r=\frac{64a_0}{15\sqrt5}\Big(\frac65\Big)^5=4.748\,a_0 .
+\]
+\begin{resultado}
+\[
+W_{3d\to2p}=\frac{4e^2\omega^3}{3\hbar c^3}\cdot\frac25R^2\simeq6.5\times10^7\ \text{s}^{-1},\qquad
+\tau_{3d}=15.5\ \text{ns}\qquad(\hbar\omega=1.89\text{ eV}),
+\]
+igual para los cinco $m_i$, como debe ser.
+\end{resultado}
+
+\subsection*{Ejercicio 10.14 \ (pared movida bruscamente de $a$ a $10a$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.14: pared movida bruscamente a $10a$}
+\begin{enunciado}[Ejercicio 10.14]
+Fundamental de un pozo $[0,a]$; la pared se mueve bruscamente a $10a$. Probabilidad de hallar la partícula en
+(a) $n=5$ y (b) $n=10$ del pozo nuevo.
+\end{enunciado}
+\sol $\braket{\phi_n'}{\phi_1}=\frac{2}{\sqrt{10}\,a}\int_0^a\sin\frac{n\pi x}{10a}\sin\frac{\pi x}{a}\dd x$.
+\parte{a} $n=5$: la integral vale $\frac12\big[\frac{2a}{\pi}+\frac{2a}{3\pi}\big]=\frac{4a}{3\pi}$, así que
+$\braket{\phi_5'}{\phi_1}=\frac{8}{3\pi\sqrt{10}}$.
+\parte{b} $n=10$: $\phi'_{10}=\frac1{\sqrt{10}}\phi_1$ dentro de $[0,a]$, así que $\braket{\phi_{10}'}{\phi_1}=\frac1{\sqrt{10}}$.
+\begin{resultado}
+\[
+P_{1\to5}=\frac{32}{45\pi^2}\simeq7.2\%,\qquad P_{1\to10}=\frac1{10}=10\%.
+\]
+\end{resultado}
+\idea{el máximo está en $n=10$: es el estado del pozo nuevo que ``se parece'' a $\phi_1$, con la misma longitud de
+onda.}
+
+\subsection*{Ejercicio 10.15 \ ($-V_0x\ee^{-t/\tau}$ en un oscilador)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.15: $-V_0xe^{-t/\tau}$ en un oscilador}
+\begin{enunciado}[Ejercicio 10.15]
+Oscilador en el fundamental con $V=-V_0x\ee^{-t/\tau}$. Probabilidad de hallarlo en el primer excitado tras mucho
+tiempo.
+\end{enunciado}
+\sol $|\mel1x0|^2=\hbar/2m\omega$, $\omega_{10}=\omega$, y solo se puebla $n=1$:
+\begin{resultado}
+\[
+P_{0\to1}=\frac{V_0^2}{\hbar^2}\frac{\hbar}{2m\omega}\frac{1}{\omega^2+1/\tau^2}=\frac{V_0^2\tau^2}{2m\hbar\omega(1+\omega^2\tau^2)} .
+\]
+\end{resultado}
+
+\subsection*{Ejercicio 10.16 \ (pulso lorentziano en un pozo: $2\to3$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.16: pulso lorentziano en un pozo, $2\to3$}
+\begin{enunciado}[Ejercicio 10.16]
+Pozo $[0,a]$, primer excitado; actúa $V=V_0\tau x/(t^2+\tau^2)$. Probabilidad de hallarla en el segundo excitado en
+$t=+\infty$.
+\end{enunciado}
+\sol $\mel3x2=-\frac{8a\cdot6}{\pi^2(9-4)^2}=-\frac{48a}{25\pi^2}$ ($3+2$ impar) y
+$\omega_{32}=\frac{5\pi^2\hbar}{2ma^2}$. Por residuos,
+$\big|\int_{-\infty}^\infty\frac{\tau\,\ee^{i\omega t}}{t^2+\tau^2}\dd t\big|^2=\pi^2\ee^{-2\omega\tau}$.
+\begin{resultado}
+\[
+P_{2\to3}=\Big(\frac{48\,V_0\,a}{25\pi\hbar}\Big)^2\exp\!\Big(-\frac{5\pi^2\hbar\tau}{ma^2}\Big).
+\]
+\end{resultado}
+Si se integra solo desde $t=0$, la parte real de la integral es la mitad, $\tfrac\pi2\ee^{-\omega\tau}$, y aparece
+además una parte imaginaria no elemental (con funciones exponenciales integrales).
+
+\subsection*{Ejercicio 10.17 \ (constante del resorte reducida bruscamente a la mitad)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.17: constante del resorte reducida a la mitad}
+\begin{enunciado}[Ejercicio 10.17]
+La constante de un oscilador se reduce bruscamente a la mitad. (a) Si estaba en el fundamental, ¿cuál es la
+probabilidad de que siga en el fundamental? (b) Trabajo asociado.
+\end{enunciado}
+\sol $k\to k/2$ implica $\omega'=\omega/\sqrt2$. Solapamiento de dos gaussianas,
+$\psi_0\propto\ee^{-m\omega x^2/2\hbar}$:
+\[
+\braket{0'}{0}=\Big(\frac{2\sqrt{\omega\omega'}}{\omega+\omega'}\Big)^{1/2}
+\ \Longrightarrow\ P=\frac{2\sqrt{\omega\omega'}}{\omega+\omega'}=\frac{2\cdot2^{-1/4}}{1+2^{-1/2}} .
+\]
+\begin{resultado}
+\parte{a} $P_{0\to0'}=\dfrac{2^{3/4}}{1+1/\sqrt2}\simeq0.985$.\qquad
+\parte{b} Justo después del cambio,
+$\langle H'\rangle=\big\langle\frac{p^2}{2m}\big\rangle+\frac{k}{4}\langle x^2\rangle=\frac{\hbar\omega}{4}+\frac{\hbar\omega}{8}=\frac{3\hbar\omega}{8}$,
+así que $W=\langle H'\rangle-\frac{\hbar\omega}{2}=-\frac{\hbar\omega}{8}$.
+\end{resultado}
+\idea{si el cambio fuera adiabático, $W=\frac{\hbar}{2}(\omega'-\omega)=-0.146\,\hbar\omega$. El cambio brusco cede
+menos energía, $0.125\,\hbar\omega$, porque una parte queda como excitación.}
+
+\subsection*{Ejercicio 10.18 \ (decaimiento $n\to n-1$ de un oscilador cargado)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.18: decaimiento $n\to n-1$ de un oscilador}
+\begin{enunciado}[Ejercicio 10.18]
+Oscilador de carga $q$ y masa $m$ que decae de $n$ a $n-1$. (a) Tasa. (b) Potencia radiada. (c) Vida media.
+(d) Órdenes de magnitud para $n=5$, $q=e$, $\omega=10^{15}$~rad/s.
+\end{enunciado}
+\sol $|\mel{n-1}{x}{n}|^2=n\hbar/2m\omega$. Es el único decaimiento dipolar posible, porque $x$ solo conecta
+$n\to n\pm1$.
+\begin{resultado}
+\[
+\text{(a) } W_n=\frac{4q^2\omega^3}{3\hbar c^3}\frac{n\hbar}{2m\omega}=\frac{2nq^2\omega^2}{3mc^3},\qquad
+\text{(b) } I_n=\hbar\omega W_n=\frac{2nq^2\hbar\omega^3}{3mc^3},\qquad
+\text{(c) } \tau_n=\frac{3mc^3}{2nq^2\omega^2}.
+\]
+(d) Para $n=5$: $W\simeq3.1\times10^7$~s$^{-1}$, $\tau\simeq3.2\times10^{-8}$~s e
+$I\simeq3.3\times10^{-12}$~W (unos $2\times10^7$~eV/s).
+\end{resultado}
+\idea{$W_n=nW_1$: los niveles altos decaen más rápido. La energía radiada,
+$\hbar\omega W_n=\tfrac23q^2\omega^2\cdot\frac{n\hbar}{mc^3}\omega$, coincide con la fórmula clásica de Larmor si se
+reemplaza $\langle\ddot x^2\rangle$ por su valor cuántico. Es el principio de correspondencia.}
+
+\subsection*{Ejercicio 10.19 \ (órdenes de magnitud de vidas medias)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.19: vidas medias, átomo y núcleo}
+\begin{enunciado}[Ejercicio 10.19]
+Si $\mel f{\vec r}i\sim$ tamaño del sistema, estime la vida media de una transición dipolar (a) atómica, con
+$\hbar\omega\sim10$~eV, y (b) nuclear, con $\hbar\omega\sim1$~MeV.
+\end{enunciado}
+\sol $W=\frac43\alpha\frac{\omega^3}{c^2}r^2$.
+\begin{resultado}
+(a) $\omega=1.5\times10^{16}$~s$^{-1}$ y $r\sim1$~Å dan $W\sim4\times10^9$~s$^{-1}$, es decir,
+$\tau\sim10^{-10}$--$10^{-9}$~s.\\
+(b) $\omega=1.5\times10^{21}$~s$^{-1}$ y $r\sim5$~fm dan $W\sim10^{16}$~s$^{-1}$, es decir, $\tau\sim10^{-16}$~s.
+\end{resultado}
+\idea{$\tau\propto1/(\omega^3r^2)$. Al pasar del átomo al núcleo $\omega$ crece $10^5$ veces ($\omega^3$: $10^{15}$)
+y $r^2$ baja unas $10^{9}$ veces, así que la vida media es unas $10^{6}$ veces menor.}
+
+\subsection*{Ejercicio 10.20 \ (pozo delta: cambio lento y brusco)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.20: pozo delta, lento y brusco}
+\begin{enunciado}[Ejercicio 10.20]
+Fundamental de $V=-V_0\delta(x)$. (a) La intensidad cambia \emph{lentamente} a $3V_0$: energía y función de onda.
+(b) Trabajo, y su valor en MeV para un electrón con $V_0=200$~MeV\,fm. (c) Si el cambio es \emph{brusco},
+probabilidad de quedar en el fundamental nuevo.
+\end{enunciado}
+\sol El único estado ligado de $-V_0\delta(x)$ es $\psi=\sqrt\kappa\,\ee^{-\kappa|x|}$, con $\kappa=mV_0/\hbar^2$ y
+$E=-mV_0^2/2\hbar^2$.
+\begin{resultado}
+\parte{a} $E'=-\dfrac{9mV_0^2}{2\hbar^2}$, \quad $\psi'=\sqrt{3\kappa}\,\ee^{-3\kappa|x|}$.\\
+\parte{b} $W=E'-E=-\dfrac{4mV_0^2}{\hbar^2}=-4\,m_ec^2\Big(\dfrac{V_0}{\hbar c}\Big)^2=-4(0.511)\Big(\dfrac{200}{197.3}\Big)^2\text{ MeV}\simeq-2.1$~MeV.\\
+\parte{c} $\braket{\psi'}{\psi}=\sqrt3\,\kappa\int\ee^{-4\kappa|x|}\dd x=\frac{\sqrt3}{2}$, así que $P=\dfrac34$.
+\end{resultado}
+\idea{con estos números, $|E|\sim m_ec^2$, así que en rigor el problema ya no sería no relativista; aquí se usa
+solo como ejercicio numérico.}
+
+\subsection*{Ejercicio 10.21 \ (hidrógeno con un pulso gaussiano en $y$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.21: hidrógeno, pulso gaussiano en $y$}
+\begin{enunciado}[Ejercicio 10.21]
+Hidrógeno en $1s$ con $\vec E=E_0\hat\jmath\,\ee^{-t^2/\tau^2}$. Probabilidad de hallarlo en cada estado de $n=2$ en
+$t=+\infty$.
+\end{enunciado}
+\sol $V=eE_0\,y\,\ee^{-t^2/\tau^2}$. Con $\mel{Y_{1m}}{\hat y}{Y_{00}}=\frac{i}{\sqrt6}(\delta_{m,1}+\delta_{m,-1})$,
+solo se pueblan $2p_{\pm1}$, con $|\mel{21,\pm1}{y}{100}|^2=R^2/6=\frac{2^{14}}{3^{10}}a_0^2$.
+\begin{resultado}
+\[
+P_{1s\to2p,\pm1}=\frac{2^{14}}{3^{10}}\frac{e^2E_0^2a_0^2}{\hbar^2}\,\pi\tau^2\,\ee^{-\omega_{21}^2\tau^2/2}\ \ (\text{cada uno}),\qquad
+P_{1s\to2s}=P_{1s\to2p,0}=0,
+\]
+con $\omega_{21}=3e^2/8\hbar a_0$, y total $2\times$. Si se integra desde $t=0$:
+$\pi\tau^2\ee^{-\omega^2\tau^2/2}\to\frac{\pi\tau^2}4\ee^{-\omega^2\tau^2/2}+\tau^2F(\omega\tau/2)^2$.
+\end{resultado}
+\idea{en la base de $L_z$ el campo en $y$ es una combinación de $\sigma^\pm$, así que da $\Delta m=\pm1$. Si se
+cuantiza a lo largo de $y$, se puebla un solo estado.}
+
+\subsection*{Ejercicio 10.22 \ (perturbación con delta en un pozo)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.22: perturbación con delta en un pozo}
+\begin{enunciado}[Ejercicio 10.22]
+Pozo $[0,a]$, fundamental; desde $t=0$ actúa $V=V_0\,x\,\delta(x-3a/4)\,\ee^{-t/\tau}$. Probabilidad de hallarla en
+$n=2$ en $t=+\infty$.
+\end{enunciado}
+\sol La delta evalúa el integrando en $x_0=3a/4$:
+\[
+\mel2{\hat W}1=V_0\,x_0\,\phi_2(x_0)\phi_1(x_0)=V_0\frac{3a}{4}\cdot\frac2a\sin\frac{3\pi}{2}\sin\frac{3\pi}{4}=-\frac{3\sqrt2}{4}V_0 .
+\]
+\begin{resultado}
+\[
+P_{1\to2}=\frac{9V_0^2}{8\hbar^2}\,\frac{\tau^2}{1+\omega_{21}^2\tau^2},\qquad \omega_{21}=\frac{3\pi^2\hbar}{2ma^2}.
+\]
+\end{resultado}
+
+\subsection*{Ejercicio 10.23 \ (oscilador isótropo: $2s\to1p$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.23: oscilador isótropo $2s\to1p$}
+\begin{enunciado}[Ejercicio 10.23]
+Oscilador isótropo 3D que decae de $2s$ a $1p$. (a) Tasa. (b) Intensidad.
+\end{enunciado}
+\sol $E_{2s}=\tfrac72\hbar\omega$ y $E_{1p}=\tfrac52\hbar\omega$, así que el fotón tiene frecuencia $\omega$. En
+cartesianas, $\ket{2s}=\frac{1}{\sqrt3}\big(\ket{200}+\ket{020}+\ket{002}\big)$ (salvo un signo global) y $1p$ está
+generado por $\ket{100}$, $\ket{010}$ y $\ket{001}$. Como
+$x\ket{200}=\sqrt{\hbar/2m\omega}\,(\sqrt2\ket{100}+\sqrt3\ket{300})$,
+\[
+\sum_{f\in1p}|\mel f{\vec r}{2s}|^2=3\times\frac13\cdot2\cdot\frac{\hbar}{2m\omega}=\frac{\hbar}{m\omega}.
+\]
+Comprobado también con las funciones radiales: $\big(\int r^3R_{11}R_{20}\dd r\big)^2=\hbar/m\omega$.
+\begin{resultado}
+\[
+W_{2s\to1p}=\frac{4q^2\omega^3}{3\hbar c^3}\frac{\hbar}{m\omega}=\frac{4q^2\omega^2}{3mc^3},\qquad
+I_{2s\to1p}=\hbar\omega W=\frac{4q^2\hbar\omega^3}{3mc^3}.
+\]
+\end{resultado}
+\idea{es el doble que $1p\to1s$ (problema 10.10), igual que en 1D, donde $W_{n}=nW_1$: el estado $2s$ tiene dos
+cuantos.}
+
+\subsection*{Ejercicio 10.24 \ (caja 3D $a\times2a\times4a$)}
+\addcontentsline{toc}{subsection}{Ejercicio 10.24: caja $a\times2a\times4a$}
+\begin{enunciado}[Ejercicio 10.24]
+Caja $0<x<a$, $0<y<2a$, $0<z<4a$. (a) Energías y funciones de onda del fundamental y del primer excitado. (b) Con
+$V=V_0\,xz\,\ee^{-t^2}$, probabilidad de hallar la partícula en el primer excitado en $t=+\infty$.
+\end{enunciado}
+\parte{a} $E=\frac{\pi^2\hbar^2}{2m}\Big(\frac{n_x^2}{a^2}+\frac{n_y^2}{4a^2}+\frac{n_z^2}{16a^2}\Big)
+=\frac{\pi^2\hbar^2}{32ma^2}(16n_x^2+4n_y^2+n_z^2)$. Los dos niveles más bajos son $(1,1,1)$, con $21$ unidades,
+y $(1,1,2)$, con $24$; el siguiente es $(1,1,3)$, con $29$.
+\begin{resultado}
+\begin{align*}
+E_{111}&=\frac{21\pi^2\hbar^2}{32ma^2}, & \psi_{111}&=\frac{1}{a^{3/2}}\sin\frac{\pi x}{a}\sin\frac{\pi y}{2a}\sin\frac{\pi z}{4a},\\
+E_{112}&=\frac{3\pi^2\hbar^2}{4ma^2}, & \psi_{112}&=\frac{1}{a^{3/2}}\sin\frac{\pi x}{a}\sin\frac{\pi y}{2a}\sin\frac{\pi z}{2a}.
+\end{align*}
+\end{resultado}
+\parte{b} El elemento de matriz factoriza:
+$\mel{112}{xz}{111}=\mel1x1_a\,\braket11_{2a}\,\mel2z1_{4a}=\frac a2\cdot\Big(-\frac{16\cdot4a}{9\pi^2}\Big)=-\frac{32a^2}{9\pi^2}$,
+con $\omega=\frac{E_{112}-E_{111}}{\hbar}=\frac{3\pi^2\hbar}{32ma^2}$.
+\begin{resultado}
+\[
+P_{111\to112}=\frac{V_0^2}{\hbar^2}\Big(\frac{32a^2}{9\pi^2}\Big)^2\pi\,\ee^{-\omega^2/2}
+=\frac{1024\,V_0^2a^4}{81\pi^3\hbar^2}\exp\!\Big(-\frac{9\pi^4\hbar^2}{2048\,m^2a^4}\Big)\quad(\text{pulso completo}).
+\]
+\end{resultado}
+
+\end{document}
