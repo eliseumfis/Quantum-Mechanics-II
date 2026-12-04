@@ -1,0 +1,432 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{resultado}{enhanced,breakable,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\rme}[3]{\langle #1\| #2\| #3\rangle}
+\newcommand{\cg}[6]{\langle #1,#2;#3,#4|#5,#6\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\parte}[1]{\par\medskip\noindent\textbf{(#1)}\ }
+\newcommand{\idea}[1]{\par\smallskip\noindent{\color{gris}\textit{Idea clave:} #1}\par}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\AtBeginDocument{\spanishplainpercent}
+
+\title{\textbf{Mecánica Cuántica II}\\[2pt]\large Solucionario de todas las pruebas del semestre}
+\author{Preparación para el examen}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{ojo}[Convenciones]
+\begin{itemize}[leftmargin=*,nosep]
+\item Armónicos esféricos con fase de Condon--Shortley: $Y_1^{\pm1}=\mp\sqrt{\tfrac{3}{8\pi}}\sin\theta\,\ee^{\pm i\phi}$, $Y_2^{\pm1}=\mp\sqrt{\tfrac{15}{8\pi}}\sin\theta\cos\theta\,\ee^{\pm i\phi}$, etc.
+\item Teorema de Wigner--Eckart en la convención de Zettili (la del formulario del curso):
+\[
+\mel{j',m'}{T^{(k)}_q}{j,m}=\cg{j}{m}{k}{q}{j'}{m'}\,\rme{j'}{T^{(k)}}{j}.
+\]
+\item Todos los resultados numéricos (coeficientes, integrales, Clebsch--Gordan, autovalores) fueron verificados simbólicamente con \texttt{sympy}.
+\end{itemize}
+\end{ojo}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section*{Prueba 1 --- Descomposición en armónicos esféricos}
+\addcontentsline{toc}{section}{Prueba 1 --- Descomposición en armónicos esféricos}
+
+\begin{enunciado}[Enunciado]
+$f(\theta,\phi)=N\sin^3\theta\cos\theta\cos\phi$ es la parte angular de un átomo de hidrógeno.
+(a) Muestre que al medir el momento angular orbital solo se obtienen valores de $l$ par.
+(b) ¿Cuál es la probabilidad de obtener $l=2$, $m=1$ en una medición simultánea de $L^2$ y $L_z$?
+\end{enunciado}
+
+\parte{a} \textbf{Argumento de paridad.} Bajo $\vec r\to-\vec r$: $\theta\to\pi-\theta$, $\phi\to\phi+\pi$, es decir
+\[
+\sin\theta\to\sin\theta,\qquad \cos\theta\to-\cos\theta,\qquad \cos\phi\to-\cos\phi
+\;\;\Longrightarrow\;\; f\to(+1)\,f .
+\]
+$f$ es \emph{par}. Como $\hat P\,Y_l^m=(-1)^l Y_l^m$ y los $Y_l^m$ son base completa, al desarrollar $f=\sum c_{lm}Y_l^m$ solo pueden sobrevivir términos con $(-1)^l=+1$, o sea $l$ par. Como una medición de $L^2$ solo entrega $\hbar^2 l(l+1)$ con $c_{lm}\neq0$, solo se obtienen $l$ pares.
+
+\textbf{Desarrollo explícito} (confirma lo anterior y sirve para (b)). Con $x=\cos\theta$, $\cos\phi=\tfrac12(\ee^{i\phi}+\ee^{-i\phi})$ $\Rightarrow$ solo $m=\pm1$. La parte en $\theta$ es $\sin\theta\,(x-x^3)$, y como $Y_l^{\pm1}\propto\sin\theta\,P_l'(x)$, basta escribir $x-x^3$ como combinación de $P_2'(x)=3x$ y $P_4'(x)\propto 7x^3-3x$:
+\[
+x-x^3=\tfrac47\,x-\tfrac17\,(7x^3-3x).
+\]
+Usando $\sin\theta\cos\theta\cos\phi=\sqrt{\tfrac{2\pi}{15}}\,(Y_2^{-1}-Y_2^{1})$ y $\sin\theta(7\cos^3\theta-3\cos\theta)\cos\phi=\tfrac43\sqrt{\tfrac{\pi}{5}}\,(Y_4^{-1}-Y_4^{1})$, y normalizando ($N^2\!\int\!|f/N|^2\dd\Omega=1$):
+\begin{resultado}
+\[
+N=\sqrt{\frac{315}{32\pi}},\qquad
+f=\sqrt{\tfrac37}\,\big(Y_2^{-1}-Y_2^{1}\big)-\sqrt{\tfrac1{14}}\,\big(Y_4^{-1}-Y_4^{1}\big).
+\]
+Solo aparecen $l=2$ y $l=4$ (pares), con $m=\pm1$.
+\end{resultado}
+
+\parte{b} La probabilidad es el módulo al cuadrado del coeficiente:
+\begin{resultado}
+\[
+P(l=2,m=1)=\Big|\!-\sqrt{\tfrac37}\Big|^2=\frac37\approx0.43 .
+\]
+Distribución completa: $P(2,\pm1)=\tfrac37$ cada uno, $P(4,\pm1)=\tfrac1{14}$ cada uno (suma $=1$ \checkmark). Así $P(l=2)=\tfrac67$, $P(l=4)=\tfrac17$.
+\end{resultado}
+\idea{Chequeo rápido: $\int_{-1}^{1}(1-x^2)^3x^2\dd x=\tfrac{32}{315}$ y $N^2\cdot\pi\cdot\tfrac{32}{315}=1$.}
+
+%=====================================================================
+\section*{Prueba 2 --- Exponenciales de matrices de Pauli}
+\addcontentsline{toc}{section}{Prueba 2 --- Exponenciales de matrices de Pauli}
+
+\begin{enunciado}[Enunciado]
+Encuentre $A,B,C,D$ (indicando si son escalares reales/complejos, vectores u otra cosa) tales que
+$\ee^{-i\alpha\sigma_x}=A\cos\alpha+B\sin\alpha$ \; y \; $\ee^{i\alpha\sigma_x}\sigma_z\ee^{-i\alpha\sigma_x}=C\sigma_x+D\sigma_y$.
+\end{enunciado}
+
+\parte{1} Como $\sigma_x^2=\mathbb 1$, separando la serie en potencias pares e impares:
+\[
+\ee^{-i\alpha\sigma_x}=\sum_n\frac{(-i\alpha)^n\sigma_x^n}{n!}=\mathbb 1\cos\alpha-i\sigma_x\sin\alpha .
+\]
+\begin{resultado}
+$A=\mathbb 1$ (matriz identidad $2\times2$, \emph{no} un escalar), \qquad $B=-i\sigma_x=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}$ (matriz anti-hermítica).
+\end{resultado}
+
+\parte{2} Usando $\sigma_z\sigma_x=i\sigma_y$, $\sigma_x\sigma_z=-i\sigma_y$, $\sigma_x\sigma_z\sigma_x=-\sigma_z$:
+\begin{align*}
+\ee^{i\alpha\sigma_x}\sigma_z\ee^{-i\alpha\sigma_x}
+&=(\cos\alpha+i\sigma_x\sin\alpha)\,\sigma_z\,(\cos\alpha-i\sigma_x\sin\alpha)\\
+&=\cos^2\!\alpha\,\sigma_z-i\sin\alpha\cos\alpha\,(\sigma_z\sigma_x-\sigma_x\sigma_z)+\sin^2\!\alpha\,\sigma_x\sigma_z\sigma_x\\
+&=\cos2\alpha\;\sigma_z+\sin2\alpha\;\sigma_y .
+\end{align*}
+¡El resultado \emph{no} contiene $\sigma_x$! (Rotar $\sigma_z$ en torno al eje $x$ en un ángulo $2\alpha$ lo deja en el plano $yz$.) Para escribirlo como $C\sigma_x+D\sigma_y$, $C$ no puede ser un escalar: debe cumplir $C\sigma_x=\cos2\alpha\,\sigma_z$, es decir $C=\cos2\alpha\,\sigma_z\sigma_x$.
+\begin{resultado}
+$C=i\cos(2\alpha)\,\sigma_y=\cos2\alpha\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ (matriz, ``otra cosa''), \qquad $D=\sin2\alpha$ (escalar real).
+\end{resultado}
+\idea{``Semiángulo'': $\ee^{-i\alpha\sigma_x}=\ee^{-i(2\alpha)\sigma_x/2}$ es una rotación en ángulo $2\alpha$; por eso aparecen $\cos2\alpha$ y $\sin2\alpha$. Esta era la trampa del problema.}
+
+%=====================================================================
+\section*{Prueba 3 --- Suma de momento angular $l=1\otimes s=\tfrac12$}
+\addcontentsline{toc}{section}{Prueba 3 --- Suma de momento angular}
+
+\begin{enunciado}[Enunciado]
+$\ket{\psi}=\ket{l=1,m_l=0}\ket{s=\tfrac12,m_s=\tfrac12}$. (a) Valores y probabilidades al medir $J^2$ y $J_z$. (b) $\langle J^2\rangle$. (c) $\langle\vec L\cdot\vec S\rangle$.
+\end{enunciado}
+
+\parte{a} $j\in\{\tfrac32,\tfrac12\}$ y $m_j=m_l+m_s=\tfrac12$. Con los Clebsch--Gordan
+\[
+\ket{\tfrac32,\tfrac12}=\sqrt{\tfrac13}\ket{1,1}\ket{\downarrow}+\sqrt{\tfrac23}\ket{1,0}\ket{\uparrow},\qquad
+\ket{\tfrac12,\tfrac12}=\sqrt{\tfrac23}\ket{1,1}\ket{\downarrow}-\sqrt{\tfrac13}\ket{1,0}\ket{\uparrow},
+\]
+invirtiendo:
+\[
+\ket{\psi}=\ket{1,0}\ket{\uparrow}=\sqrt{\tfrac23}\,\ket{j=\tfrac32,m_j=\tfrac12}-\sqrt{\tfrac13}\,\ket{j=\tfrac12,m_j=\tfrac12}.
+\]
+\begin{resultado}
+\begin{tabular}{lll}
+$J^2=\tfrac{15}{4}\hbar^2$ ($j=\tfrac32$) & $J_z=\tfrac12\hbar$ & probabilidad $\tfrac23$\\
+$J^2=\tfrac{3}{4}\hbar^2$ ($j=\tfrac12$) & $J_z=\tfrac12\hbar$ & probabilidad $\tfrac13$
+\end{tabular}\\[2pt]
+$J_z$ da $\hbar/2$ con certeza.
+\end{resultado}
+
+\parte{b}
+\[
+\langle J^2\rangle=\tfrac23\cdot\tfrac{15}{4}\hbar^2+\tfrac13\cdot\tfrac34\hbar^2=\tfrac{11}{4}\hbar^2 .
+\]
+Comprobación sin CG: $J^2=L^2+S^2+2L_zS_z+L_+S_-+L_-S_+$. En $\ket{1,0}\ket{\uparrow}$: $\langle L^2\rangle=2\hbar^2$, $\langle S^2\rangle=\tfrac34\hbar^2$, $\langle L_zS_z\rangle=0$ (pues $m_l=0$) y los términos escalera tienen valor esperado nulo (cambian $m_l$). Total $\tfrac{11}{4}\hbar^2$ \checkmark.
+\begin{resultado}
+$\langle J^2\rangle=\dfrac{11}{4}\hbar^2$
+\end{resultado}
+
+\parte{c} $\vec L\cdot\vec S=\tfrac12(J^2-L^2-S^2)$:
+\[
+\langle\vec L\cdot\vec S\rangle=\tfrac12\Big(\tfrac{11}{4}-2-\tfrac34\Big)\hbar^2=0 .
+\]
+\begin{resultado}
+$\langle\vec L\cdot\vec S\rangle=0$ \quad (consistente: $\langle L_zS_z\rangle=0$ y los términos escalera no contribuyen).
+\end{resultado}
+\idea{Ojo: $0$ es un valor esperado, \emph{no} un autovalor. $\vec L\cdot\vec S$ vale $+\tfrac12\hbar^2$ en $j=\tfrac32$ y $-\hbar^2$ en $j=\tfrac12$: $\tfrac23\cdot\tfrac12-\tfrac13\cdot1=0$.}
+
+%=====================================================================
+\section*{Prueba 4 --- Tensores irreducibles y Wigner--Eckart en $n=3$}
+\addcontentsline{toc}{section}{Prueba 4 --- Tensores irreducibles y Wigner--Eckart}
+
+\begin{enunciado}[Enunciado]
+Estados de hidrógeno con $n=3$ y $\hat F=5\cos^3\theta-3\cos\theta$.
+(a) Exprese $\hat F$ en tensores esféricos irreducibles ($k$, $q$).
+(b) Reglas de selección de $\mel{3l'm'}{F}{3lm}$ vía Wigner--Eckart.
+(c) Calcule uno por integración directa y obtenga el resto con Wigner--Eckart (dejar la integral radial indicada).
+\end{enunciado}
+
+\parte{a} Se reconoce el polinomio de Legendre $P_3(x)=\tfrac12(5x^3-3x)$, y $P_3(\cos\theta)=\sqrt{\tfrac{4\pi}{7}}\,Y_3^0$:
+\begin{resultado}
+\[
+\hat F=2P_3(\cos\theta)=4\sqrt{\frac{\pi}{7}}\;Y_3^0(\theta)\;\equiv\;T^{(3)}_0 .
+\]
+Un solo tensor irreducible: \textbf{rango $k=3$, componente $q=0$}.
+\end{resultado}
+
+\parte{b} Wigner--Eckart: $\mel{3l'm'}{T^{(3)}_0}{3lm}=\cg{l}{m}{3}{0}{l'}{m'}\,\rme{3l'}{T^{(3)}}{3l}$. Condiciones:
+\begin{enumerate}[nosep]
+\item $m'=m+q=m$ \;($\Delta m=0$).
+\item Triángulo: $|l-3|\le l'\le l+3$.
+\item Paridad: $Y_3^0$ es impar $\Rightarrow$ $(-1)^{l+l'+3}=1$, es decir $l+l'$ \emph{impar} ($\Delta l$ impar).
+\end{enumerate}
+Con $n=3$: $l,l'\in\{0,1,2\}$. Revisando pares con $l+l'$ impar: $(0,1)$ no cumple el triángulo ($0+1<3$); $(1,2)$ sí ($|1-2|\le3\le1+2$). Pares $(l,l')$ con $l=l'$ o $\{0,2\}$ se anulan por paridad.
+\begin{resultado}
+Solo son no nulos $\mel{3,2,m}{F}{3,1,m}$ y $\mel{3,1,m}{F}{3,2,m}$ con $m\in\{-1,0,1\}$: \textbf{6 elementos} (3 independientes, pues $F$ es real y hermítico).
+\end{resultado}
+
+\parte{c} Con $\psi_{3lm}=R_{3l}(r)Y_l^m$ y $F$ independiente de $r$:
+\[
+\mel{3,2,0}{F}{3,1,0}=I_r\int Y_2^{0*}\,F\,Y_1^0\,\dd\Omega,\qquad
+I_r\equiv\int_0^\infty R_{32}(r)R_{31}(r)\,r^2\dd r .
+\]
+(No es cero: $R_{32}$ y $R_{31}$ tienen distinto $l$, no son ortogonales entre sí.) La integral angular, con $Y_2^0=\sqrt{\tfrac{5}{16\pi}}(3x^2-1)$, $Y_1^0=\sqrt{\tfrac{3}{4\pi}}x$:
+\[
+2\pi\frac{\sqrt{15}}{8\pi}\int_{-1}^{1}(3x^2-1)(5x^3-3x)\,x\,\dd x
+=\frac{\sqrt{15}}{4}\int_{-1}^{1}(15x^6-14x^4+3x^2)\dd x=\frac{\sqrt{15}}{4}\cdot\frac{24}{35}=\frac{6\sqrt{15}}{35}.
+\]
+Reducido: con $\cg{1}{0}{3}{0}{2}{0}=-\sqrt{\tfrac37}$,
+\[
+\rme{32}{F}{31}=\frac{6\sqrt{15}/35}{-\sqrt{3/7}}\,I_r=-\frac{6\sqrt{35}}{35}\,I_r .
+\]
+Con $\cg{1}{\pm1}{3}{0}{2}{\pm1}=\tfrac{1}{\sqrt7}$:
+\[
+\mel{3,2,\pm1}{F}{3,1,\pm1}=\frac{1}{\sqrt7}\cdot\Big(-\frac{6\sqrt{35}}{35}\Big)I_r=-\frac{6\sqrt5}{35}I_r
+=-\frac{1}{\sqrt3}\mel{3,2,0}{F}{3,1,0}.
+\]
+\begin{resultado}
+\[
+\mel{3,2,0}{F}{3,1,0}=\frac{6\sqrt{15}}{35}I_r,\qquad
+\mel{3,2,\pm1}{F}{3,1,\pm1}=-\frac{6\sqrt5}{35}I_r,
+\]
+y por hermiticidad ($F$ real) $\mel{3,1,m}{F}{3,2,m}=\mel{3,2,m}{F}{3,1,m}$. Todos los demás son cero.
+\end{resultado}
+\idea{Para el examen: el cociente entre elementos con distinto $m$ es puramente un cociente de CG; no hay que volver a integrar. Verificado por integración directa de los tres casos.}
+
+%=====================================================================
+\section*{Prueba 5 --- Dos fermiones en el pozo infinito}
+\addcontentsline{toc}{section}{Prueba 5 --- Dos fermiones en el pozo infinito}
+
+\begin{enunciado}[Enunciado]
+Dos partículas idénticas de espín $\tfrac12$ en un pozo infinito $[0,L]$, sin interacción.
+(a) Estado fundamental (energía y función total). (b) Configuración $n=1,2$: estados, $S$ y degeneración.
+(c) Probabilidad de hallar ambas en $[0,L/2]$. (d) Lo mismo para partículas distinguibles; compare.
+\end{enunciado}
+
+Sea $E_1=\dfrac{\pi^2\hbar^2}{2mL^2}$, de modo que $E_n=n^2E_1$. Fermiones $\Rightarrow$ $\Psi$ total \emph{antisimétrica}:
+\[\Psi=(\text{espacial simétrica})\times(\text{singlete})\quad\text{o}\quad(\text{espacial antisimétrica})\times(\text{triplete}).\]
+
+\parte{a} Mínima energía: ambas en $n=1$. La parte espacial $\phi_1(x_1)\phi_1(x_2)$ es simétrica (y no se puede antisimetrizar: se anularía), así que el espín debe ser el singlete:
+\begin{resultado}
+\[
+E_0=2E_1=\frac{\pi^2\hbar^2}{mL^2},\qquad
+\Psi_0=\frac{2}{L}\sin\frac{\pi x_1}{L}\sin\frac{\pi x_2}{L}\;\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2}\quad(S=0).
+\]
+No degenerado.
+\end{resultado}
+
+\parte{b} $E=E_1+E_2=5E_1=\dfrac{5\pi^2\hbar^2}{2mL^2}$. Con $\psi_\pm(x_1,x_2)=\tfrac{1}{\sqrt2}\big[\phi_1(x_1)\phi_2(x_2)\pm\phi_2(x_1)\phi_1(x_2)\big]$:
+\begin{resultado}
+\begin{align*}
+S=0:&\quad \Psi_S=\psi_+(x_1,x_2)\,\tfrac{1}{\sqrt2}\big(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}\big)\\
+S=1:&\quad \Psi_{T,M}=\psi_-(x_1,x_2)\times\begin{cases}\ket{\uparrow\uparrow}&M=1\\ \tfrac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})&M=0\\ \ket{\downarrow\downarrow}&M=-1\end{cases}
+\end{align*}
+Degeneración $=1+3=\mathbf 4$.
+\end{resultado}
+
+\parte{c} Sumando sobre espines (la parte de espín está normalizada), solo importa $|\psi_\pm|^2$. Definiendo $a_{nm}=\int_0^{L/2}\phi_n\phi_m\,\dd x$:
+\[
+P_\pm=\int_0^{L/2}\!\!\int_0^{L/2}|\psi_\pm|^2=a_{11}a_{22}\pm a_{12}^2 .
+\]
+$a_{11}=a_{22}=\tfrac12$ (por simetría de $\sin^2$ respecto de $L/2$). Con $u=\pi x/L$:
+\[
+a_{12}=\frac2\pi\int_0^{\pi/2}\sin u\,\sin2u\,\dd u=\frac{4}{\pi}\int_0^{\pi/2}\sin^2u\cos u\,\dd u=\frac{4}{3\pi}.
+\]
+\begin{resultado}
+\[
+P_{S=0}=\frac14+\frac{16}{9\pi^2}\approx0.430,\qquad
+P_{S=1}=\frac14-\frac{16}{9\pi^2}\approx0.070\quad(\text{igual para los 3 estados del triplete}).
+\]
+\end{resultado}
+
+\parte{d} Distinguibles, $\Psi=\phi_1(x_1)\phi_2(x_2)$: $P=a_{11}a_{22}$.
+\begin{resultado}
+$P_{\rm dist}=\dfrac14=0.25$. \qquad $P_{S=1}<P_{\rm dist}<P_{S=0}$.
+\end{resultado}
+La diferencia es el \textbf{término de intercambio} $\pm a_{12}^2=\pm\tfrac{16}{9\pi^2}$, que no tiene análogo clásico y nace de (anti)simetrizar. En el singlete la parte espacial es simétrica: las partículas tienden a estar juntas (amplitud reforzada en $x_1\approx x_2$). En el triplete la parte espacial es antisimétrica, $\psi_-(x,x)=0$: ``hueco de intercambio'' (Pauli), tienden a separarse y es poco probable hallarlas en la misma mitad. No hay interacción: es un efecto puramente estadístico.
+
+%=====================================================================
+\section*{Prueba 6 --- Caja cúbica con perturbación $\lambda xy/L^2$}
+\addcontentsline{toc}{section}{Prueba 6 --- Caja cúbica, perturbación degenerada}
+
+\begin{enunciado}[Enunciado]
+Caja cúbica de lado $L$ (origen en un vértice), $H_0=\hat p^{\,2}/2m$ (en el enunciado aparece $\hat p$; es una errata), perturbación $H_p=\lambda xy/L^2$. Energías y funciones de onda del primer nivel excitado a primer orden.
+\end{enunciado}
+
+$\psi_{n_xn_yn_z}=\big(\tfrac2L\big)^{3/2}\sin\tfrac{n_x\pi x}{L}\sin\tfrac{n_y\pi y}{L}\sin\tfrac{n_z\pi z}{L}$, \;
+$E=\varepsilon\,(n_x^2+n_y^2+n_z^2)$ con $\varepsilon=\dfrac{\pi^2\hbar^2}{2mL^2}$.
+
+Primer excitado: $E^{(0)}=6\varepsilon$, \textbf{triplemente degenerado}:
+$\ket a=\ket{211}$, $\ket b=\ket{121}$, $\ket c=\ket{112}$. Hay que diagonalizar $H_p$ en este subespacio.
+
+\textbf{Integrales 1D} (el operador se factoriza en $x$, $y$, $z$):
+\[
+\mel{1}{x}{1}=\mel{2}{x}{2}=\frac L2,\qquad
+\mel{1}{x}{2}=\frac2L\int_0^L x\sin\frac{\pi x}{L}\sin\frac{2\pi x}{L}\dd x=-\frac{16L}{9\pi^2},\qquad
+\braket{n_z}{n_z'}=\delta_{n_zn_z'} .
+\]
+\textbf{Elementos de matriz}:
+\begin{itemize}[nosep]
+\item Diagonales: $\mel{a}{H_p}{a}=\frac{\lambda}{L^2}\cdot\frac L2\cdot\frac L2=\frac\lambda4$; igual para $b$ y $c$.
+\item $\mel{a}{H_p}{b}=\frac{\lambda}{L^2}\mel2x1\mel1y2\cdot1=\lambda\Big(\frac{16}{9\pi^2}\Big)^2=\frac{256\lambda}{81\pi^4}\equiv\Delta\approx0.0324\,\lambda$.
+\item $\mel{a}{H_p}{c}=\mel{b}{H_p}{c}=0$, porque contienen $\braket{1}{2}_z=0$.
+\end{itemize}
+\[
+H_p\big|_{\{a,b,c\}}=\begin{pmatrix}\lambda/4&\Delta&0\\ \Delta&\lambda/4&0\\ 0&0&\lambda/4\end{pmatrix}
+\quad\Rightarrow\quad
+E^{(1)}\in\Big\{\tfrac\lambda4+\Delta,\;\tfrac\lambda4-\Delta,\;\tfrac\lambda4\Big\}.
+\]
+\begin{resultado}
+\begin{align*}
+E_\pm&=\frac{3\pi^2\hbar^2}{mL^2}+\frac\lambda4\pm\frac{256\,\lambda}{81\pi^4},&
+\psi_\pm&=\tfrac{1}{\sqrt2}\big(\psi_{211}\pm\psi_{121}\big),\\
+E_c&=\frac{3\pi^2\hbar^2}{mL^2}+\frac\lambda4,&
+\psi_c&=\psi_{112}.
+\end{align*}
+La degeneración se rompe por completo (3 niveles distintos).
+\end{resultado}
+Forma explícita, usando $\sin2a\sin b\pm\sin a\sin2b=2\sin a\sin b(\cos a\pm\cos b)$:
+\[
+\psi_\pm=\sqrt2\Big(\frac2L\Big)^{3/2}\sin\frac{\pi x}{L}\sin\frac{\pi y}{L}\sin\frac{\pi z}{L}\Big[\cos\frac{\pi x}{L}\pm\cos\frac{\pi y}{L}\Big].
+\]
+\idea{$\psi_+$ concentra la probabilidad donde $x$ e $y$ están del mismo lado del centro: $\langle xy\rangle$ crece y su energía sube; $\psi_-$ al revés. Las funciones ``aproximadas'' pedidas son estas combinaciones correctas de orden cero; la corrección de primer orden propiamente tal, $\sum_{k\notin D}\ket k\mel{k}{H_p}{\psi^{(0)}}/(6\varepsilon-E_k)$, es una suma infinita sobre los otros niveles y no se pide explícitamente.}
+
+%=====================================================================
+\section*{Prueba 8 (Recuperativa) --- Dos fermiones $l=1$, $S=0$, perturbación $T^{(2)}_0$}
+\addcontentsline{toc}{section}{Prueba 8 --- Recuperativa: fermiones $l=1$ y $T^{(2)}_0$}
+
+\begin{enunciado}[Enunciado]
+Dos fermiones idénticos de espín $\tfrac12$ en un mismo nivel orbital con $l=1$, $H_0$ independiente del espín con energía $E_0$. Sector $S=0$, $M_L=0$. Perturbación $H_p=\lambda T^{(2)}_0$ (orbital, simétrica bajo intercambio). Energías a primer orden y estados normalizados; expresar en términos de lo que quede indeterminado.
+\end{enunciado}
+
+\textbf{1. Subespacio degenerado.} $S=0$ (singlete) es antisimétrico $\Rightarrow$ la parte orbital debe ser \emph{simétrica}. En $1\otimes1=0\oplus1\oplus2$ el estado $\ket{L,M}$ tiene simetría de intercambio $(-1)^{L}$ (pues $(-1)^{2l-L}$ con $l=1$): $L=0,2$ simétricos, $L=1$ antisimétrico. Con $M=0$, el subespacio degenerado (energía $E_0$) es
+\[
+\mathcal D=\big\{\ket{L=2,M=0},\;\ket{L=0,M=0}\big\}\otimes\ket{S=0,M_S=0},
+\]
+con, en la base $\ket{m_1,m_2}$,
+\[
+\ket{2,0}=\tfrac{1}{\sqrt6}\big(\ket{1,-1}+2\ket{0,0}+\ket{-1,1}\big),\qquad
+\ket{0,0}=\tfrac{1}{\sqrt3}\big(\ket{1,-1}-\ket{0,0}+\ket{-1,1}\big).
+\]
+($\ket{1,0}=\tfrac1{\sqrt2}(\ket{1,-1}-\ket{-1,1})$ queda fuera: antisimétrico.) Como $T^{(2)}_0$ es simétrico y no actúa en el espín, no saca al sistema del sector $S=0$ simétrico-orbital: el problema es $2\times2$.
+
+\textbf{2. Elementos de matriz (Wigner--Eckart).}
+\begin{itemize}[nosep]
+\item $\mel{0,0}{T^{(2)}_0}{0,0}=\cg{0}{0}{2}{0}{0}{0}\rme{0}{T}{0}=0$: $0\otimes2$ no contiene $L=0$ (falla el triángulo).
+\item $\mel{2,0}{T^{(2)}_0}{2,0}=\cg{2}{0}{2}{0}{2}{0}\rme{2}{T}{2}=-\sqrt{\tfrac27}\,\rme{2}{T}{2}\equiv a\in\mathbb R$.
+\item $\mel{2,0}{T^{(2)}_0}{0,0}=\cg{0}{0}{2}{0}{2}{0}\rme{2}{T}{0}=\rme{2}{T}{0}\equiv b$, \quad $\mel{0,0}{T^{(2)}_0}{2,0}=b^*$ (hermiticidad de $T^{(2)}_0$).
+\end{itemize}
+\begin{ojo}[¿Qué queda indeterminado y por qué?]
+El enunciado solo da las propiedades de transformación de $T^{(2)}$ (rango, componente, hermiticidad, simetría), no su forma explícita. Wigner--Eckart fija la dependencia en $M$ (los CG) pero \textbf{no} los elementos reducidos $\rme{2}{T^{(2)}}{2}$ y $\rme{2}{T^{(2)}}{0}$, que dependen de la parte radial/dinámica del operador. Por eso el resultado queda en términos de $a$ y $b$. Lo único que la simetría fija exactamente es el cero en $\mel{0,0}{T}{0,0}$. Con las fases estándar $b$ se puede tomar real.
+\end{ojo}
+
+\textbf{3. Diagonalización.} En la base $\{\ket{2,0},\ket{0,0}\}$:
+\[
+H_p=\lambda\begin{pmatrix}a&b\\ b^*&0\end{pmatrix},\qquad
+\det\begin{pmatrix}a-\mu&b\\ b^*&-\mu\end{pmatrix}=0\;\Rightarrow\;\mu^2-a\mu-|b|^2=0 .
+\]
+\begin{resultado}
+\[
+E_\pm=E_0+\lambda\left[\frac a2\pm\sqrt{\frac{a^2}{4}+|b|^2}\,\right],\qquad a=-\sqrt{\tfrac27}\rme{2}{T^{(2)}}{2},\quad b=\rme{2}{T^{(2)}}{0}.
+\]
+Estados normalizados ($\mu_\pm=a/2\pm\sqrt{a^2/4+|b|^2}$):
+\[
+\ket{\psi_\pm}=\frac{\mu_\pm\,\ket{L=2,0}+b^*\,\ket{L=0,0}}{\sqrt{\mu_\pm^2+|b|^2}}\;\otimes\;\frac{\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}}{\sqrt2}.
+\]
+Equivalente con ángulo de mezcla: $\tan2\vartheta=2|b|/a$, $b=|b|\ee^{i\delta}$,
+$\ket{\psi_+}=\cos\vartheta\ket{2,0}+\ee^{-i\delta}\sin\vartheta\ket{0,0}$,\;
+$\ket{\psi_-}=-\ee^{i\delta}\sin\vartheta\ket{2,0}+\cos\vartheta\ket{0,0}$.
+\end{resultado}
+\textbf{Caso particular $b=0$} (si $T$ no conecta $L=0$ con $L=2$): los estados quedan sin mezclar, $\ket{2,0}$ con $E_0+\lambda a$ y $\ket{0,0}$ con $E_0$ (sin corrección a primer orden). Traza: $E_++E_-=2E_0+\lambda a$ siempre.
+
+%=====================================================================
+\section*{Prueba 9 --- Oscilador con perturbación $Ax^2\ee^{-t/\tau}$}
+\addcontentsline{toc}{section}{Prueba 9 --- Perturbación dependiente del tiempo}
+
+\begin{enunciado}[Enunciado]
+Oscilador armónico 1D en $\ket0$; para $t\ge0$, $H_p=Ax^2\ee^{-t/\tau}$.
+(a) Probabilidad de transición a cada estado excitado para $t\gg\tau$, a primer orden; cuáles están permitidas y cuáles prohibidas.
+(b) Cualitativamente, ¿qué cambia a segundo orden?
+\end{enunciado}
+
+\parte{a} A primer orden,
+\[
+c_n^{(1)}(t)=\frac{1}{i\hbar}\int_0^t\mel{n}{H_p(t')}{0}\,\ee^{i\omega_{n0}t'}\dd t',\qquad \omega_{n0}=n\omega .
+\]
+\textbf{Elemento de matriz.} $x=\sqrt{\tfrac{\hbar}{2m\omega}}(a+a^\dagger)$ $\Rightarrow$ $x^2=\tfrac{\hbar}{2m\omega}\big(a^2+a^{\dagger2}+2a^\dagger a+1\big)$. Actuando sobre $\ket0$:
+\[
+x^2\ket0=\frac{\hbar}{2m\omega}\big(\ket0+\sqrt2\,\ket2\big)\;\Rightarrow\;\mel{n}{x^2}{0}=\frac{\hbar}{2m\omega}\big(\delta_{n0}+\sqrt2\,\delta_{n2}\big).
+\]
+\textbf{Reglas de selección a primer orden:}
+\begin{itemize}[nosep]
+\item $n$ impar ($1,3,5,\dots$): \textbf{prohibidas} por paridad ($x^2$ es par, $\ket0$ par, $\ket n$ impar).
+\item $n$ par $\ge4$: \textbf{prohibidas a primer orden}, porque $x^2$ solo cambia $n$ en $0,\pm2$.
+\item $n=2$: \textbf{única permitida}.
+\end{itemize}
+\textbf{Amplitud} ($t\gg\tau$ $\Rightarrow$ límite superior $\to\infty$):
+\[
+c_2^{(1)}=\frac{1}{i\hbar}\,\frac{\sqrt2\,\hbar A}{2m\omega}\int_0^\infty \ee^{-t/\tau}\ee^{2i\omega t}\dd t
+=\frac{A}{\sqrt2\,i\,m\omega}\;\frac{\tau}{1-2i\omega\tau}.
+\]
+\begin{resultado}
+\[
+P_{0\to2}=\big|c_2^{(1)}\big|^2=\frac{A^2}{2m^2\omega^2}\,\frac{\tau^2}{1+4\omega^2\tau^2},\qquad
+P_{0\to n}=0\ \ (n\neq2,\ n\ge1)\ \text{a primer orden}.
+\]
+\end{resultado}
+\textbf{Límites} (buena discusión para el examen):
+\begin{itemize}[nosep]
+\item $\omega\tau\ll1$ (pulso muy corto): $P\approx\dfrac{A^2\tau^2}{2m^2\omega^2}\to0$; el pulso no dura lo suficiente.
+\item $\omega\tau\gg1$: $P\to\dfrac{A^2}{8m^2\omega^4}$, \emph{no} tiende a cero. La perturbación se \emph{enciende de golpe} en $t=0$ (aproximación súbita) y luego se apaga lentamente (adiabáticamente). En efecto, el estado fundamental del oscilador con $\omega'^2=\omega^2+2A/m$ proyectado sobre su $\ket{2'}$ da, a primer orden, $|\braket{2'}{0}|^2=\big(\tfrac{\sqrt2 A}{4m\omega^2}\big)^2=\tfrac{A^2}{8m^2\omega^4}$ \checkmark.
+\item Validez: $P\ll1$ exige $A\ll m\omega^2$ (perturbación pequeña frente a la constante del resorte).
+\end{itemize}
+
+\parte{b} A segundo orden,
+\[
+c_n^{(2)}=\Big(\frac{1}{i\hbar}\Big)^2\sum_k\int_0^t\!\dd t'\!\int_0^{t'}\!\dd t''\,
+\mel{n}{H_p(t')}{k}\ee^{i\omega_{nk}t'}\mel{k}{H_p(t'')}{0}\ee^{i\omega_{k0}t''},
+\]
+es decir, transiciones en dos pasos $0\to k\to n$ por estados intermedios.
+\begin{itemize}[nosep]
+\item Desde $\ket0$, $x^2$ solo lleva a $k=0,2$; desde $\ket2$ lleva a $0,2,4$. Por lo tanto \textbf{se abre la transición $0\to4$} (vía $0\to2\to4$), con $P_{0\to4}\propto A^4$, suprimida en $(A/m\omega^2)^2$ respecto a $P_{0\to2}$. En general, $\ket{2k}$ aparece recién a orden $k$.
+\item La amplitud a $\ket2$ recibe correcciones (caminos $0\to0\to2$ y $0\to2\to2$), pequeñas frente a la de primer orden.
+\item Las transiciones a $n$ \textbf{impar siguen prohibidas a todo orden}: $H_p$ conmuta con la paridad, y todos los estados intermedios accesibles son pares. Es una regla de selección \emph{exacta} (simetría), a diferencia de la prohibición de $n\ge4$ par, que es solo \emph{aproximada} (artefacto del primer orden).
+\end{itemize}
+
+\end{document}
