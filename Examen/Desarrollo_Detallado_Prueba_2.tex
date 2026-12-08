@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{morado}{RGB}{95,45,130}
+
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{resultado}{enhanced,breakable,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{formulario}[1][]{enhanced,breakable,colback=morado!4,colframe=morado,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\F}[1]{\textcolor{morado}{\textbf{[F#1]}}}
+\newcommand{\uno}{\mathbb 1}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\AtBeginDocument{\spanishplainpercent}
+
+\title{\textbf{Prueba 2 --- Desarrollo completo paso a paso}\\[2pt]\large usando solo el material que se entrega en la prueba}
+\author{Mecánica Cuántica II}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{enunciado}[Enunciado]
+Encuentre $A,B,C,D$, indicando si se trata de un escalar real o complejo, un vector u otra cosa, de modo que las siguientes expresiones sean matemáticamente correctas:
+\begin{itemize}[nosep]
+\item $\ee^{-i\alpha\sigma_x}=A\cos\alpha+B\sin\alpha$ \hfill (1.0 pto)
+\item $\ee^{i\alpha\sigma_x}\,\sigma_z\,\ee^{-i\alpha\sigma_x}=C\sigma_x+D\sigma_y$ \hfill (1.0 pto)
+\end{itemize}
+donde los $\sigma_i$ son las matrices de Pauli y $\alpha$ es un semiángulo arbitrario.
+\end{enunciado}
+
+%=====================================================================
+\section{Qué nos da el formulario}
+
+\begin{formulario}[Lo que vamos a usar del formulario oficial]
+\begin{itemize}[nosep]
+\item \F{22} Matrices de Pauli:
+$\sigma_x=\mat0110$, \; $\sigma_y=\mat0{-i}i0$, \; $\sigma_z=\mat100{-1}$.
+\item \F{8} $\ee^x=\sum_{n=0}^\infty\frac{x^n}{n!}$; \; \F{9} $\sin x=\sum_n(-1)^n\frac{x^{2n+1}}{(2n+1)!}$; \; \F{10} $\cos x=\sum_n(-1)^n\frac{x^{2n}}{(2n)!}$.
+\item \F{19} $[J_i,J_j]=i\hbar\,\epsilon_{ijk}J_k$, que para espín $\tfrac12$ ($\vec S=\tfrac\hbar2\vec\sigma$) da las reglas de conmutación de los $\sigma_i$.
+\item \F{12} y \F{15}: matriz de rotación $R_x$ y rotación finita $R_{\hat n}(\phi)=\ee^{-\frac i\hbar\phi\,\hat n\cdot\vec J}$ (versión corregida). Las usaremos para \emph{interpretar} y \emph{chequear} el resultado.
+\item \textbf{[PDG]} $d^{1/2}_{1/2,1/2}=\cos\frac\theta2$, $d^{1/2}_{1/2,-1/2}=-\sin\frac\theta2$: sirve para comprobar el método de la serie.
+\end{itemize}
+\end{formulario}
+
+\begin{ojo}[Erratas del formulario que tocan este problema]
+\begin{itemize}[nosep]
+\item \F{15} dice $R_n=\ee^{-\frac i\hbar\phi L}$: debe ser la componente a lo largo del eje, $\hat n\cdot\vec J$. Para espín $\tfrac12$ es $\ee^{-\frac i2\phi\,\hat n\cdot\vec\sigma}$.
+\item \F{12}--\F{14} mezclan convenciones. Aquí usamos la versión corregida (activa), en la que $R_x(\phi)=\begin{pmatrix}1&0&0\\0&\cos\phi&-\sin\phi\\0&\sin\phi&\cos\phi\end{pmatrix}$ y un operador vectorial rota como $U^\dagger V_iU=\sum_jR_{ij}V_j$.
+\end{itemize}
+\end{ojo}
+
+El formulario \textbf{no} trae los productos $\sigma_i\sigma_j$ ni la fórmula $\ee^{i\alpha\hat n\cdot\vec\sigma}=\cos\alpha+i\hat n\cdot\vec\sigma\sin\alpha$. Las obtenemos multiplicando matrices.
+
+%=====================================================================
+\section{Paso 0: álgebra de Pauli a partir de \F{22}}
+
+Multiplicamos las matrices de \F{22} fila por columna.
+
+\textbf{Cuadrados:}
+\[
+\sigma_x^2=\mat0110\mat0110=\mat{0\cdot0+1\cdot1}{0\cdot1+1\cdot0}{1\cdot0+0\cdot1}{1\cdot1+0\cdot0}=\mat1001=\uno,
+\]
+\[
+\sigma_y^2=\mat0{-i}i0\mat0{-i}i0=\mat{(-i)(i)}{0}{0}{(i)(-i)}=\uno,\qquad
+\sigma_z^2=\mat100{-1}\mat100{-1}=\uno .
+\]
+
+\textbf{Productos cruzados que necesitamos:}
+\[
+\sigma_z\sigma_x=\mat100{-1}\mat0110=\mat01{-1}0,\qquad
+\sigma_x\sigma_z=\mat0110\mat100{-1}=\mat0{-1}10 .
+\]
+Comparando con $i\sigma_y=i\mat0{-i}i0=\mat01{-1}0$:
+\[
+\boxed{\sigma_z\sigma_x=i\sigma_y,\qquad \sigma_x\sigma_z=-i\sigma_y.}
+\]
+También:
+\[
+\sigma_y\sigma_x=\mat0{-i}i0\mat0110=\mat{-i}00{i}=-i\sigma_z,\qquad
+\sigma_x\sigma_y=\mat0110\mat0{-i}i0=\mat i00{-i}=i\sigma_z .
+\]
+\textbf{Conmutadores} (consistentes con \F{19} y $\vec S=\tfrac\hbar2\vec\sigma$, que da $[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k$):
+\[
+[\sigma_x,\sigma_z]=\sigma_x\sigma_z-\sigma_z\sigma_x=-i\sigma_y-i\sigma_y=-2i\sigma_y,\qquad
+[\sigma_x,\sigma_y]=i\sigma_z-(-i\sigma_z)=2i\sigma_z .
+\]
+\textbf{Un producto triple útil:}
+\[
+\sigma_x\sigma_z\sigma_x=(\sigma_x\sigma_z)\sigma_x=-i\,\sigma_y\sigma_x=-i(-i\sigma_z)=-\sigma_z .
+\]
+
+%=====================================================================
+\section{Primera expresión: $\ee^{-i\alpha\sigma_x}=A\cos\alpha+B\sin\alpha$}
+
+\subsection{Qué significa la exponencial de una matriz}
+Una función de un operador se define por su serie de Taylor. Usando \F{8} con $x\to-i\alpha\sigma_x$:
+\[
+\ee^{-i\alpha\sigma_x}=\sum_{n=0}^\infty\frac{(-i\alpha)^n\,\sigma_x^n}{n!} .
+\]
+
+\subsection{Potencias de $\sigma_x$}
+Como $\sigma_x^2=\uno$ (Paso 0):
+\[
+\sigma_x^{2n}=(\sigma_x^2)^n=\uno,\qquad \sigma_x^{2n+1}=\sigma_x^{2n}\sigma_x=\sigma_x .
+\]
+Conviene separar la serie en términos pares ($n\to2n$) e impares ($n\to2n+1$).
+
+\subsection{Potencias de $(-i)$}
+\[
+(-i)^{2n}=\big[(-i)^2\big]^n=(-1)^n,\qquad (-i)^{2n+1}=(-i)^{2n}(-i)=-i\,(-1)^n .
+\]
+
+\subsection{Separación y reconocimiento de las series}
+\begin{align*}
+\ee^{-i\alpha\sigma_x}
+&=\sum_{n=0}^\infty\frac{(-i)^{2n}\alpha^{2n}}{(2n)!}\,\sigma_x^{2n}+\sum_{n=0}^\infty\frac{(-i)^{2n+1}\alpha^{2n+1}}{(2n+1)!}\,\sigma_x^{2n+1}\\
+&=\uno\underbrace{\sum_{n=0}^\infty(-1)^n\frac{\alpha^{2n}}{(2n)!}}_{\cos\alpha\ \F{10}}\;-\;i\sigma_x\underbrace{\sum_{n=0}^\infty(-1)^n\frac{\alpha^{2n+1}}{(2n+1)!}}_{\sin\alpha\ \F{9}}
+\end{align*}
+\[
+\boxed{\;\ee^{-i\alpha\sigma_x}=\uno\cos\alpha-i\sigma_x\sin\alpha=\mat{\cos\alpha}{-i\sin\alpha}{-i\sin\alpha}{\cos\alpha}\;}
+\]
+
+\subsection{Identificación de $A$ y $B$}
+$A$ y $B$ no pueden depender de $\alpha$, y $\cos\alpha$, $\sin\alpha$ son funciones linealmente independientes. Entonces la identificación es única:
+\begin{resultado}
+\[
+A=\uno=\mat1001\qquad\text{(matriz identidad $2\times2$: ``otra cosa'', \emph{no} un escalar)}
+\]
+\[
+B=-i\sigma_x=\mat0{-i}{-i}0\qquad\text{(matriz $2\times2$ compleja, anti-hermítica: $B^\dagger=-B$)}
+\]
+\end{resultado}
+\begin{ojo}[Por qué $A$ no es el escalar $1$]
+El lado izquierdo es una matriz $2\times2$, así que el derecho también debe serlo. Si $A$ fuera el número $1$, estaríamos sumando un número con una matriz, y eso no está definido. Hay que escribir $\uno$.
+\end{ojo}
+
+\subsection{Chequeos}
+\begin{itemize}[nosep]
+\item $\alpha=0$: $\ee^{0}=\uno$ \checkmark.
+\item Unitaria: $\det=\cos^2\alpha-(-i\sin\alpha)^2=\cos^2\alpha+\sin^2\alpha=1$, y $(\ee^{-i\alpha\sigma_x})^\dagger=\uno\cos\alpha+i\sigma_x\sin\alpha=\ee^{i\alpha\sigma_x}$ (inversa) \checkmark.
+\item Interpretación con \F{15}: $\vec S=\tfrac\hbar2\vec\sigma$ $\Rightarrow$ $\ee^{-i\alpha\sigma_x}=\ee^{-\frac i\hbar(2\alpha)S_x}=R_x(2\alpha)$. Es una rotación en ángulo $\phi=2\alpha$ en torno a $x$; por eso $\alpha$ es un \emph{semiángulo}.
+\item \textbf{Chequeo con la tabla PDG.} El mismo método de la serie aplicado a $\sigma_y$ da $\ee^{-i\beta\sigma_y/2}=\uno\cos\frac\beta2-i\sigma_y\sin\frac\beta2$. Como $-i\sigma_y=\mat0{-1}10$:
+\[
+\ee^{-i\beta\sigma_y/2}=\mat{\cos\frac\beta2}{-\sin\frac\beta2}{\sin\frac\beta2}{\cos\frac\beta2}.
+\]
+Esta es exactamente la $d^{1/2}(\beta)=\langle\tfrac12,m'|\ee^{-i\beta J_y/\hbar}|\tfrac12,m\rangle$ de la tabla: $d^{1/2}_{1/2,1/2}=\cos\frac\beta2$ y $d^{1/2}_{1/2,-1/2}=-\sin\frac\beta2$ \checkmark. El método es el correcto.
+\end{itemize}
+
+%=====================================================================
+\section{Segunda expresión: $\ee^{i\alpha\sigma_x}\sigma_z\ee^{-i\alpha\sigma_x}=C\sigma_x+D\sigma_y$}
+
+Abreviamos $c\equiv\cos\alpha$, $s\equiv\sin\alpha$. Del resultado anterior (cambiando $\alpha\to-\alpha$):
+\[
+U\equiv\ee^{-i\alpha\sigma_x}=c\,\uno-is\,\sigma_x,\qquad U^\dagger=\ee^{i\alpha\sigma_x}=c\,\uno+is\,\sigma_x .
+\]
+Lo hacemos de \textbf{tres maneras}. En la prueba basta una, pero conviene saber las tres para chequear.
+
+\subsection{Método 1: álgebra de Pauli}
+\begin{align*}
+U^\dagger\sigma_zU&=(c+is\,\sigma_x)\,\sigma_z\,(c-is\,\sigma_x)\\
+&=c^2\sigma_z-ics\,\sigma_z\sigma_x+ics\,\sigma_x\sigma_z+(is)(-is)\,\sigma_x\sigma_z\sigma_x .
+\end{align*}
+Término a término, con el Paso 0:
+\begin{itemize}[nosep]
+\item $-ics\,\sigma_z\sigma_x=-ics\,(i\sigma_y)=+cs\,\sigma_y$.
+\item $+ics\,\sigma_x\sigma_z=ics\,(-i\sigma_y)=+cs\,\sigma_y$.
+\item $(is)(-is)=-i^2s^2=+s^2$, y $\sigma_x\sigma_z\sigma_x=-\sigma_z$ $\Rightarrow$ $-s^2\sigma_z$.
+\end{itemize}
+\[
+U^\dagger\sigma_zU=(c^2-s^2)\,\sigma_z+2cs\,\sigma_y .
+\]
+Con las identidades trigonométricas $c^2-s^2=\cos2\alpha$, $2cs=\sin2\alpha$:
+\[
+\boxed{\;\ee^{i\alpha\sigma_x}\sigma_z\ee^{-i\alpha\sigma_x}=\cos2\alpha\;\sigma_z+\sin2\alpha\;\sigma_y\;}
+\]
+
+\subsection{Método 2: multiplicación explícita de matrices}
+Primero $\sigma_zU$:
+\[
+\sigma_zU=\mat100{-1}\mat{c}{-is}{-is}{c}=\mat{c}{-is}{is}{-c} .
+\]
+Luego $U^\dagger(\sigma_zU)$:
+\[
+\mat{c}{is}{is}{c}\mat{c}{-is}{is}{-c}
+=\mat{c\cdot c+is\cdot is}{\;c(-is)+is(-c)}{is\cdot c+c\cdot is}{\;is(-is)+c(-c)}
+=\mat{c^2-s^2}{-2ics}{2ics}{s^2-c^2}.
+\]
+Descomponemos en matrices de Pauli:
+\[
+\mat{c^2-s^2}{-2ics}{2ics}{-(c^2-s^2)}=(c^2-s^2)\mat100{-1}+2cs\mat0{-i}i0=\cos2\alpha\,\sigma_z+\sin2\alpha\,\sigma_y\ \checkmark
+\]
+
+\subsection{Método 3: ecuación diferencial en $\alpha$ (usa los conmutadores)}
+Definimos $F(\alpha)=U^\dagger\sigma_zU$ y $G(\alpha)=U^\dagger\sigma_yU$. Derivando $U^\dagger=\ee^{i\alpha\sigma_x}$ y $U=\ee^{-i\alpha\sigma_x}$:
+\[
+F'=U^\dagger(i\sigma_x\sigma_z-i\sigma_z\sigma_x)U=i\,U^\dagger[\sigma_x,\sigma_z]U=i(-2i)\,U^\dagger\sigma_yU=2G,
+\]
+\[
+G'=i\,U^\dagger[\sigma_x,\sigma_y]U=i(2i)\,U^\dagger\sigma_zU=-2F .
+\]
+Entonces $F''=2G'=-4F$: un oscilador con frecuencia $2$. Las condiciones iniciales son $F(0)=\sigma_z$ y $F'(0)=2G(0)=2\sigma_y$. La solución es
+\[
+F(\alpha)=\sigma_z\cos2\alpha+\sigma_y\sin2\alpha\ \checkmark
+\]
+(Este método muestra de dónde sale el $2\alpha$: de que $[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k$.)
+
+\subsection{La trampa: el resultado no tiene $\sigma_x$}
+Se pide escribir el resultado como $C\sigma_x+D\sigma_y$, pero el resultado es $\cos2\alpha\,\sigma_z+\sin2\alpha\,\sigma_y$: \textbf{no aparece $\sigma_x$}. Si $C$ fuera un número, $C\sigma_x$ sería proporcional a $\sigma_x$ y nunca podría producir $\sigma_z$. (Las $\sigma_i$ junto a $\uno$ son linealmente independientes.) Hay dos opciones:
+\begin{itemize}
+\item \textbf{Si $C$ y $D$ fueran escalares:} habría que tener $C=0$ y $\cos2\alpha=0$. Eso solo funciona para valores particulares de $\alpha$, y $\alpha$ es arbitrario. \emph{No sirve.}
+\item \textbf{$C$ es una matriz} (``otra cosa''): exigimos $D=\sin2\alpha$ (para el término en $\sigma_y$) y
+\[
+C\sigma_x=\cos2\alpha\,\sigma_z .
+\]
+Multiplicamos por la derecha por $\sigma_x$ y usamos $\sigma_x^2=\uno$:
+\[
+C=\cos2\alpha\;\sigma_z\sigma_x=\cos2\alpha\,(i\sigma_y)=i\cos2\alpha\;\sigma_y=\cos2\alpha\mat01{-1}0 .
+\]
+\end{itemize}
+Comprobación: $C\sigma_x=i\cos2\alpha\,\sigma_y\sigma_x=i\cos2\alpha(-i\sigma_z)=\cos2\alpha\,\sigma_z$ \checkmark.
+
+\begin{resultado}
+\[
+C=i\cos(2\alpha)\,\sigma_y=\cos2\alpha\mat01{-1}0\qquad\text{(matriz $2\times2$ real antisimétrica: ``otra cosa'')}
+\]
+\[
+D=\sin2\alpha\qquad\text{(escalar real)}
+\]
+\end{resultado}
+\begin{ojo}[Sobre la unicidad]
+Si se permite que \emph{ambos} sean matrices, la descomposición no es única: también se podría tomar $C=0$ y $D=\sin2\alpha+\cos2\alpha\,\sigma_z\sigma_y=\sin2\alpha-i\cos2\alpha\,\sigma_x$. Lo natural, y lo que se espera, es dejar $D$ escalar y meter en $C$ la parte matricial \emph{inevitable}. Conviene escribir en la prueba que se eligió así.
+\end{ojo}
+
+%=====================================================================
+\section{Interpretación y chequeo con el formulario (rotaciones)}
+
+Por \F{15}, $U=\ee^{-i\alpha\sigma_x}=\ee^{-\frac i\hbar(2\alpha)S_x}$ es la rotación en ángulo $2\alpha$ alrededor de $x$. Un operador vectorial transforma como $U^\dagger\sigma_iU=\sum_jR_{ij}\sigma_j$: el vector $(\sigma_x,\sigma_y,\sigma_z)$ rota como un vector clásico. Para $\sigma_z$ se usa la \textbf{fila $z$} de $R_x(2\alpha)$ (\F{12}, versión corregida):
+\[
+R_x(2\alpha)=\begin{pmatrix}1&0&0\\0&\cos2\alpha&-\sin2\alpha\\[1pt]\mathbf{0}&\boldsymbol{\sin2\alpha}&\boldsymbol{\cos2\alpha}\end{pmatrix}
+\quad\Longrightarrow\quad
+U^\dagger\sigma_zU=0\cdot\sigma_x+\sin2\alpha\,\sigma_y+\cos2\alpha\,\sigma_z\ \checkmark
+\]
+(Con la $R_x$ del formulario original, que está en forma pasiva, sale lo mismo leyendo la \emph{columna} $z$ en vez de la fila. Una convención es la transpuesta de la otra.)
+Rotar $\sigma_z$ en torno a $x$ lo mantiene en el plano $yz$. Por eso es imposible que aparezca $\sigma_x$ con coeficiente escalar.
+
+\textbf{Casos particulares:}
+\begin{itemize}[nosep]
+\item $\alpha=0$: $\sigma_z$ (sin rotación) \checkmark.
+\item $\alpha=\pi/4$ (rotación de $90^\circ$): $\sigma_y$.
+\item $\alpha=\pi/2$ (rotación de $180^\circ$): $-\sigma_z$, que coincide con $\sigma_x\sigma_z\sigma_x=-\sigma_z$, pues $U(\pi/2)=-i\sigma_x$ \checkmark.
+\end{itemize}
+
+%=====================================================================
+\section{Cómo escribirlo en la prueba (versión de 1 plana)}
+\begin{enumerate}[nosep]
+\item Con \F{22}: $\sigma_x^2=\uno$, $\sigma_z\sigma_x=i\sigma_y$, $\sigma_x\sigma_z=-i\sigma_y$, $\sigma_x\sigma_z\sigma_x=-\sigma_z$ (mostrar las multiplicaciones).
+\item Serie \F{8} separada en pares e impares, más \F{9} y \F{10}: $\ee^{-i\alpha\sigma_x}=\uno\cos\alpha-i\sigma_x\sin\alpha$. Por lo tanto $A=\uno$ (matriz) y $B=-i\sigma_x$ (matriz compleja).
+\item $(c+is\sigma_x)\sigma_z(c-is\sigma_x)=(c^2-s^2)\sigma_z+2cs\,\sigma_y=\cos2\alpha\,\sigma_z+\sin2\alpha\,\sigma_y$.
+\item No hay $\sigma_x$ $\Rightarrow$ $C$ no puede ser escalar. $C\sigma_x=\cos2\alpha\,\sigma_z\Rightarrow C=i\cos2\alpha\,\sigma_y$ (matriz), y $D=\sin2\alpha$ (escalar real).
+\item Chequeo: rotación de $\hat z$ en $2\alpha$ alrededor de $x$ con \F{12}.
+\end{enumerate}
+
+\end{document}

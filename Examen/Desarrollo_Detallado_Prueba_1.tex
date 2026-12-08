@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black]{hyperref}
+
+\definecolor{azul}{RGB}{28,69,135}
+\definecolor{verde}{RGB}{30,110,70}
+\definecolor{rojo}{RGB}{150,40,40}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{morado}{RGB}{95,45,130}
+\definecolor{naranjo}{RGB}{170,90,0}
+\definecolor{teal}{RGB}{0,110,120}
+
+\newtcolorbox{enunciado}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{resultado}{enhanced,breakable,colback=verde!5,colframe=verde,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt}
+\newtcolorbox{ojo}[1][]{enhanced,breakable,colback=rojo!4,colframe=rojo,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{material}[2][]{enhanced,breakable,colback=#2!4,colframe=#2,
+  fonttitle=\bfseries,title={#1},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\F}[1]{\textcolor{morado}{\textbf{[F#1]}}}
+\newcommand{\Sch}[1]{\textcolor{naranjo}{\textbf{[S#1]}}}
+\newcommand{\PDG}{\textcolor{teal}{\textbf{[PDG]}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\AtBeginDocument{\spanishplainpercent}
+
+\title{\textbf{Prueba 1 --- Desarrollo completo paso a paso}\\[2pt]\large usando solo el material que se entrega en la prueba}
+\author{Mecánica Cuántica II}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{enunciado}[Enunciado]
+La función $f(\theta,\phi)=N\sin^3\theta\cos\theta\cos\phi$ representa la parte angular de un átomo de hidrógeno.
+\begin{itemize}[nosep]
+\item[(a)] Muestre que tras una medición del momento angular orbital solo se pueden obtener valores de $l$ par. (1.0 pto)
+\item[(b)] ¿Cuál es la probabilidad de que en una medición simultánea de $L^2$ y $L_z$ el sistema se encuentre en el estado con $l=2$ y $m=1$? (1.0 pto)
+\end{itemize}
+\end{enunciado}
+
+%=====================================================================
+\section{El material disponible}
+
+Usaremos tres fuentes y las citaremos así: \F{n} es el formulario oficial del curso \textbf{en su versión corregida} (\texttt{Formulario\_Oficial\_Corregido.pdf}), \Sch{n} el capítulo 28 del Schaum (Legendre) y \PDG{} la tabla de Clebsch--Gordan, armónicos esféricos y funciones $d$.
+
+\begin{material}[Formulario oficial (corregido)]{morado}
+\begin{itemize}[nosep]
+\item \F{2} $Y_l^m=(-1)^m\sqrt{\tfrac{2l+1}{4\pi}\tfrac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,\ee^{im\phi}$ para $m\ge0$, con $P_l^m$ de \Sch{28.50}.
+\item \F{4} $Y_l^{-m}=(-1)^m(Y_l^m)^*$. \qquad \F{5} $\int_0^{2\pi}\ee^{i(m'-m)\phi}\dd\phi=2\pi\delta_{mm'}$.
+\item \F{6} $\int\dd\Omega\,(Y_{l'}^{m'})^*Y_l^m=\delta_{ll'}\delta_{mm'}$. \qquad \S1.6: $f=\sum C_{lm}Y_l^m$, $C_{lm}=\int\dd\Omega\,(Y_l^m)^*f$.
+\end{itemize}
+\end{material}
+
+\begin{material}[Schaum, cap.~28 (Legendre)]{naranjo}
+\begin{itemize}[nosep]
+\item \Sch{28.5} $P_2=\tfrac12(3x^2-1)$, \; \Sch{28.6} $P_3=\tfrac12(5x^3-3x)$, \; \Sch{28.7} $P_4=\tfrac18(35x^4-30x^2+3)$.
+\item \Sch{28.31} $P_n(-x)=(-1)^nP_n(x)$.
+\item \Sch{28.50} $P_n^m(x)=(1-x^2)^{m/2}\dfrac{\dd^m}{\dd x^m}P_n(x)$. \quad \Sch{28.54} $P_2^1=3x(1-x^2)^{1/2}$, \; \Sch{28.56} $P_3^1=\tfrac32(5x^2-1)(1-x^2)^{1/2}$.
+\item \Sch{28.62--28.63} $\int_{-1}^1P_n^mP_l^m\dd x=0$ si $n\ne l$; \; $\int_{-1}^1(P_n^m)^2\dd x=\dfrac{2}{2n+1}\dfrac{(n+m)!}{(n-m)!}$.
+\item \Sch{28.64--28.65} Serie ortogonal: $F(x)=\sum_{k\ge m}A_kP_k^m(x)$, \; $A_k=\dfrac{2k+1}{2}\dfrac{(k-m)!}{(k+m)!}\displaystyle\int_{-1}^1F(x)P_k^m(x)\dd x$.
+\end{itemize}
+\end{material}
+
+\begin{material}[Tabla PDG]{teal}
+$Y_2^1=-\sqrt{\tfrac{15}{8\pi}}\sin\theta\cos\theta\,\ee^{i\phi}$ (y $Y_1^m$, $Y_2^m$ en general), \; $Y_l^{-m}=(-1)^mY_l^{m*}$.
+\end{material}
+
+\begin{ojo}[Lo que cambió respecto al formulario original]
+\begin{enumerate}[nosep]
+\item \textbf{\S1.6:} el original escribe $C_{lm}=\int Y_l^mf$, sin conjugar. Lo correcto (y lo que trae la versión corregida) es $C_{lm}=\int(Y_l^m)^*f$. Sale de multiplicar $f=\sum C_{l'm'}Y_{l'}^{m'}$ por $(Y_l^m)^*$, integrar y usar \F{6}.
+\item \textbf{\F{2}:} el original no trae el factor $(-1)^m$. Como el Schaum define $P_l^m$ \emph{sin} ese factor, hay que ponerlo en \F{2} para que los $Y_l^m$ coincidan con los de la tabla \PDG{} (fase de Condon--Shortley). Con el formulario corregido \emph{todo} queda en la misma convención: por ejemplo, \F{2} con $l=2$, $m=1$ da exactamente el $Y_2^1$ de la tabla (lo comprobamos en el Paso~2).
+\end{enumerate}
+Las probabilidades $|C_{lm}|^2$ no dependen de esta convención; lo que sí depende de ella es el signo de cada $C_{lm}$.
+\end{ojo}
+
+\textbf{Notación:} $x=\cos\theta$, $\sin\theta=\sqrt{1-x^2}$ (válido pues $\sin\theta\ge0$ en $[0,\pi]$), y $\dd x=-\sin\theta\,\dd\theta$. Por lo tanto
+\[
+\int_0^\pi G(\cos\theta)\,\sin\theta\,\dd\theta=\int_{-1}^{1}G(x)\,\dd x .
+\]
+
+%=====================================================================
+\section{Paso 1: la parte en $\phi$ fija $m=\pm1$}
+
+\[
+\cos\phi=\frac{\ee^{i\phi}+\ee^{-i\phi}}{2}\quad\Longrightarrow\quad f=\frac N2\sin^3\theta\cos\theta\,\big(\ee^{i\phi}+\ee^{-i\phi}\big).
+\]
+Por \F{2}, $Y_l^m\propto\ee^{im\phi}$, así que la integral en $\phi$ de $C_{lm}$ es
+\[
+\int_0^{2\pi}\ee^{-im\phi}\,\frac{\ee^{i\phi}+\ee^{-i\phi}}{2}\,\dd\phi=\frac12\Big[\int_0^{2\pi}\ee^{i(1-m)\phi}\dd\phi+\int_0^{2\pi}\ee^{i(-1-m)\phi}\dd\phi\Big]\overset{\F{5}}{=}\pi(\delta_{m,1}+\delta_{m,-1}).
+\]
+\begin{resultado}
+Solo aparecen $m=+1$ y $m=-1$: basta trabajar con los $Y_l^{\pm1}$, es decir con los $P_l^1$.
+\end{resultado}
+
+%=====================================================================
+\section{Paso 2: la parte en $\theta$ escrita en $x$}
+
+\[
+\sin^3\theta\cos\theta=(1-x^2)^{3/2}\,x\equiv F(x),\qquad f=N\,F(\cos\theta)\cos\phi .
+\]
+Observación clave para lo que viene:
+\[
+F(x)=\sqrt{1-x^2}\,\underbrace{(1-x^2)\,x}_{\text{polinomio impar de grado 3}} .
+\]
+Los $P_k^1$ que vamos a necesitar se obtienen de \Sch{28.50} con $m=1$, $P_k^1=\sqrt{1-x^2}\,P_k'(x)$:
+\begin{itemize}[nosep]
+\item $k=2$: \Sch{28.54}, $P_2^1=3x\sqrt{1-x^2}$ (o derivando \Sch{28.5}: $P_2'=3x$).
+\item $k=3$: \Sch{28.56}, $P_3^1=\tfrac32(5x^2-1)\sqrt{1-x^2}$.
+\item $k=4$: no está tabulado, así que derivamos \Sch{28.7}:
+\[
+P_4'=\frac18(140x^3-60x)=\frac{5}{2}(7x^3-3x)\quad\Longrightarrow\quad P_4^1=\frac52(7x^3-3x)\sqrt{1-x^2}.
+\]
+\end{itemize}
+
+\textbf{Los $Y_l^{1}$ con \F{2} corregido.} Definimos $K_l\equiv\sqrt{\tfrac{2l+1}{4\pi}\tfrac{(l-1)!}{(l+1)!}}$, de modo que $Y_l^1=-K_l\,P_l^1(\cos\theta)\,\ee^{i\phi}$. Entonces
+\[
+K_2=\sqrt{\frac{5}{4\pi}\cdot\frac{1!}{3!}}=\sqrt{\frac{5}{24\pi}},\qquad K_4=\sqrt{\frac{9}{4\pi}\cdot\frac{3!}{5!}}=\sqrt{\frac{9}{80\pi}},
+\]
+\[
+Y_2^1=-\sqrt{\frac{5}{24\pi}}\cdot3\cos\theta\sin\theta\,\ee^{i\phi}=-\sqrt{\frac{45}{24\pi}}\sin\theta\cos\theta\,\ee^{i\phi}=-\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,\ee^{i\phi},
+\]
+que es \emph{exactamente} el $Y_2^1$ de la tabla \PDG{} \checkmark. Y
+\[
+Y_4^1=-\sqrt{\frac{9}{80\pi}}\cdot\frac52\sin\theta(7\cos^3\theta-3\cos\theta)\,\ee^{i\phi}=-\frac38\sqrt{\frac5\pi}\,\sin\theta(7\cos^3\theta-3\cos\theta)\,\ee^{i\phi}
+\]
+(pues $\frac52\sqrt{\frac{9}{80\pi}}=\frac{15}{2\cdot4\sqrt{5\pi}}=\frac{3\sqrt5}{8\sqrt\pi}$). Por \F{4}, $Y_l^{-1}=-(Y_l^1)^*=+K_lP_l^1\ee^{-i\phi}$.
+
+%=====================================================================
+\section{Parte (a): solo valores de $l$ pares}
+
+\subsection{Método 1: paridad (el argumento de la prueba)}
+\textbf{Paridad de $P_l^m$.} De \Sch{28.31}, $P_l(-x)=(-1)^lP_l(x)$. Derivando $m$ veces respecto a $x$, cada derivada aporta un signo (regla de la cadena con $u=-x$):
+\[
+\frac{\dd^m}{\dd x^m}\big[P_l(-x)\big]=(-1)^m P_l^{(m)}(-x)=(-1)^l P_l^{(m)}(x)\quad\Longrightarrow\quad P_l^{(m)}(-x)=(-1)^{l+m}P_l^{(m)}(x).
+\]
+El factor $(1-x^2)^{m/2}$ es par, así que por \Sch{28.50}:
+\[
+P_l^m(-x)=(-1)^{l+m}P_l^m(x).
+\]
+\textbf{Paridad de $Y_l^m$.} La inversión espacial $\vec r\to-\vec r$ es $\theta\to\pi-\theta$, $\phi\to\phi+\pi$. Entonces $x=\cos\theta\to-x$ y $\ee^{im\phi}\to\ee^{im\pi}\ee^{im\phi}=(-1)^m\ee^{im\phi}$. Con \F{2}:
+\[
+Y_l^m(\pi-\theta,\phi+\pi)=(-1)^{l+m}(-1)^m\,Y_l^m(\theta,\phi)=(-1)^{l}\,Y_l^m(\theta,\phi)
+\]
+(usando $(-1)^{2m}=1$).
+
+\textbf{Paridad de $f$.} $\sin(\pi-\theta)=\sin\theta$, $\cos(\pi-\theta)=-\cos\theta$, $\cos(\phi+\pi)=-\cos\phi$:
+\[
+f(\pi-\theta,\phi+\pi)=N\sin^3\theta\,(-\cos\theta)\,(-\cos\phi)=+f(\theta,\phi).
+\]
+\textbf{Conclusión.} Escribimos $f=\sum C_{lm}Y_l^m$ y aplicamos la inversión a ambos lados: $f=\sum C_{lm}(-1)^lY_l^m$. Restando ambas expresiones:
+\[
+0=\sum_{l,m}C_{lm}\big[1-(-1)^l\big]Y_l^m .
+\]
+Por \F{6} los $Y_l^m$ son linealmente independientes, así que cada coeficiente se anula: $C_{lm}[1-(-1)^l]=0$. Para $l$ impar el corchete vale 2, luego $C_{lm}=0$.
+\begin{resultado}
+$f$ es par y $Y_l^m$ tiene paridad $(-1)^l$ $\Rightarrow$ $C_{lm}=0$ para todo $l$ impar. Al medir $L^2$ solo se obtiene $\hbar^2l(l+1)$ con $l$ par. \hfill$\blacksquare$
+\end{resultado}
+
+\subsection{Método 2: desarrollo explícito con la serie de Schaum}
+Este método además nos dice \emph{cuáles} $l$ aparecen, y lo reutilizamos en (b). Desarrollamos $F(x)$ en la serie ortogonal \Sch{28.64} con $m=1$:
+\[
+F(x)=\sum_{k\ge1}A_kP_k^1(x),\qquad A_k=\frac{2k+1}{2}\,\frac{(k-1)!}{(k+1)!}\int_{-1}^1F(x)\,P_k^1(x)\,\dd x\quad\Sch{28.65}.
+\]
+Con $\frac{(k-1)!}{(k+1)!}=\frac{1}{k(k+1)}$. El integrando es
+\[
+F\,P_k^1=(1-x^2)^{3/2}x\cdot(1-x^2)^{1/2}P_k'(x)=(1-x^2)^2\,x\,P_k'(x).
+\]
+\begin{itemize}
+\item \textbf{$k$ impar:} $P_k$ es impar \Sch{28.31}, así que $P_k'$ es \emph{par}. Entonces $(1-x^2)^2\,x\,P_k'$ es par$\cdot$impar$\cdot$par $=$ \emph{impar}, y su integral en $[-1,1]$ es cero. Por lo tanto $A_k=0$ para todo $k$ impar.
+\item \textbf{$k\ge5$:} $F=\sqrt{1-x^2}\times$(polinomio de grado 3), y $\sqrt{1-x^2}\,x$, $\sqrt{1-x^2}\,x^3$ se escriben con $P_2^1$ y $P_4^1$ (lo comprobamos abajo). Por ortogonalidad \Sch{28.62}, $A_k=0$ para $k\ge5$.
+\end{itemize}
+
+\textbf{Cálculo de $A_2$} ($P_2'=3x$, $\frac{2k+1}{2k(k+1)}=\frac{5}{12}$):
+\[
+\int_{-1}^1(1-x^2)^2x\cdot3x\,\dd x=3\int_{-1}^1(x^2-2x^4+x^6)\dd x=3\cdot2\Big(\frac13-\frac25+\frac17\Big)
+\]
+\[
+=6\cdot\frac{35-42+15}{105}=\frac{48}{105}=\frac{16}{35},
+\]
+\[
+A_2=\frac{5}{12}\cdot\frac{16}{35}=\frac{80}{420}=\frac{4}{21}.
+\]
+\textbf{Cálculo de $A_4$} ($P_4'=\tfrac52(7x^3-3x)$, $\frac{2k+1}{2k(k+1)}=\frac{9}{40}$):
+\[
+\int_{-1}^1(1-x^2)^2x\cdot\tfrac52(7x^3-3x)\,\dd x=\frac52\int_{-1}^1(1-2x^2+x^4)(7x^4-3x^2)\dd x .
+\]
+Expandimos: $(1-2x^2+x^4)(7x^4-3x^2)=7x^4-3x^2-14x^6+6x^4+7x^8-3x^6=7x^8-17x^6+13x^4-3x^2$. Entonces
+\[
+\int_{-1}^1(7x^8-17x^6+13x^4-3x^2)\dd x=2\Big(\frac79-\frac{17}{7}+\frac{13}{5}-1\Big)=2\cdot\frac{245-765+819-315}{315}=-\frac{32}{315},
+\]
+\[
+A_4=\frac{9}{40}\cdot\frac52\cdot\Big(-\frac{32}{315}\Big)=-\frac{9\cdot5\cdot32}{40\cdot2\cdot315}=-\frac{1440}{25200}=-\frac{2}{35}.
+\]
+\textbf{Comprobación} de que la serie se cierra con $k=2,4$:
+\[
+A_2P_2^1+A_4P_4^1=\sqrt{1-x^2}\Big[\frac4{21}\cdot3x-\frac2{35}\cdot\frac52(7x^3-3x)\Big]=\sqrt{1-x^2}\Big[\frac47x-x^3+\frac37x\Big]=\sqrt{1-x^2}\,(x-x^3)=F\ \checkmark
+\]
+\begin{resultado}
+\[
+\sin^3\theta\cos\theta=\frac4{21}P_2^1(\cos\theta)-\frac2{35}P_4^1(\cos\theta)
+\]
+Solo aparecen $l=2$ ($L^2=6\hbar^2$) y $l=4$ ($L^2=20\hbar^2$): ambos pares. \hfill$\blacksquare$
+\end{resultado}
+
+%=====================================================================
+\section{Normalización de $f$}
+
+\[
+1=\int|f|^2\dd\Omega=N^2\underbrace{\int_0^{2\pi}\cos^2\phi\,\dd\phi}_{=\pi}\;\int_{-1}^1F(x)^2\dd x,
+\qquad\text{pues }\cos^2\phi=\tfrac12(1+\cos2\phi).
+\]
+\textbf{Forma directa:} $F^2=(1-x^2)^3x^2$ y $(1-x^2)^3=1-3x^2+3x^4-x^6$:
+\[
+\int_{-1}^1(x^2-3x^4+3x^6-x^8)\dd x=2\Big(\frac13-\frac35+\frac37-\frac19\Big)=2\cdot\frac{105-189+135-35}{315}=\frac{32}{315}.
+\]
+\textbf{Chequeo con Schaum} (Parseval, usando \Sch{28.62--28.63}):
+\[
+\int(P_2^1)^2=\frac25\cdot\frac{3!}{1!}=\frac{12}{5},\qquad\int(P_4^1)^2=\frac29\cdot\frac{5!}{3!}=\frac{40}{9},
+\]
+\[
+\int F^2=A_2^2\cdot\frac{12}5+A_4^2\cdot\frac{40}9=\frac{16}{441}\cdot\frac{12}{5}+\frac{4}{1225}\cdot\frac{40}{9}=\frac{192}{2205}+\frac{160}{11025}=\frac{960+160}{11025}=\frac{1120}{11025}=\frac{32}{315}\ \checkmark
+\]
+\begin{resultado}
+\[
+N^2\cdot\pi\cdot\frac{32}{315}=1\quad\Longrightarrow\quad N=\sqrt{\frac{315}{32\pi}}.
+\]
+\end{resultado}
+
+%=====================================================================
+\section{Parte (b): probabilidad de $l=2$, $m=1$}
+
+$P(l,m)=|C_{lm}|^2$ con $f$ normalizada.
+
+\subsection{Método 1: a partir de los $A_k$ (sin integrar de nuevo)}
+\textbf{Pasar de $P_l^1\cos\phi$ a $Y_l^{\pm1}$.} Del Paso~2 (con \F{2} corregido y \F{4}):
+\[
+Y_l^1=-K_lP_l^1\ee^{i\phi}\ \Rightarrow\ P_l^1\ee^{i\phi}=-\frac{Y_l^1}{K_l},\qquad
+Y_l^{-1}=+K_lP_l^1\ee^{-i\phi}\ \Rightarrow\ P_l^1\ee^{-i\phi}=+\frac{Y_l^{-1}}{K_l}.
+\]
+Sumando:
+\[
+P_l^1\cos\phi=\frac{P_l^1\ee^{i\phi}+P_l^1\ee^{-i\phi}}{2}=\frac{Y_l^{-1}-Y_l^{1}}{2K_l}.
+\]
+\textbf{Expansión completa:}
+\[
+f=N\cos\phi\,\big[A_2P_2^1+A_4P_4^1\big]=\frac{NA_2}{2K_2}\big(Y_2^{-1}-Y_2^{1}\big)+\frac{NA_4}{2K_4}\big(Y_4^{-1}-Y_4^{1}\big).
+\]
+Leemos $C_{21}=-\dfrac{NA_2}{2K_2}$:
+\[
+C_{21}=-\frac{1}{2}\sqrt{\frac{315}{32\pi}}\cdot\frac{4}{21}\cdot\sqrt{\frac{24\pi}{5}}=-\frac{2}{21}\sqrt{\frac{315\cdot24}{32\cdot5}}=-\frac{2}{21}\sqrt{\frac{189}{4}}=-\frac{\sqrt{189}}{21}=-\frac{3\sqrt{21}}{21}=-\frac{\sqrt{21}}{7}.
+\]
+(Cuentas: $\frac{315\cdot24}{32\cdot5}=\frac{7560}{160}=\frac{189}{4}$, y $189=9\cdot21$.)
+\begin{resultado}
+\[
+P(l=2,m=1)=|C_{21}|^2=\frac{21}{49}=\boxed{\frac37\approx0.43}
+\]
+\end{resultado}
+
+\subsection{Método 2: integral directa (el camino más corto en la prueba)}
+Con $(Y_2^1)^*=-\sqrt{\tfrac{15}{8\pi}}\sin\theta\cos\theta\,\ee^{-i\phi}$ (de \F{2} corregido, o directamente de la tabla \PDG):
+\[
+C_{21}=-\sqrt{\frac{15}{8\pi}}\,N\underbrace{\int_0^{2\pi}\ee^{-i\phi}\cos\phi\,\dd\phi}_{(i)}\underbrace{\int_0^\pi\sin\theta\cos\theta\cdot\sin^3\theta\cos\theta\cdot\sin\theta\,\dd\theta}_{(ii)} .
+\]
+(i): $\ee^{-i\phi}\cos\phi=\tfrac12(1+\ee^{-2i\phi})$ y, por \F{5}, $\int_0^{2\pi}\ee^{-2i\phi}\dd\phi=0$. Luego (i) $=\pi$.
+
+(ii): $\sin^5\theta\cos^2\theta=(1-x^2)^2x^2\cdot\sin\theta$:
+\[
+\int_{-1}^1(x^2-2x^4+x^6)\dd x=\frac{16}{105}.
+\]
+\[
+C_{21}=-\sqrt{\frac{15}{8\pi}}\sqrt{\frac{315}{32\pi}}\cdot\pi\cdot\frac{16}{105}=-\frac{15\sqrt{21}}{16\pi}\cdot\frac{16\pi}{105}=-\frac{\sqrt{21}}{7}.
+\]
+(Cuentas: $\frac{15\cdot315}{8\cdot32}=\frac{4725}{256}$, $4725=225\cdot21$.) Coincide con el Método 1, \emph{incluido el signo}, porque ahora todo está en la misma convención \checkmark.
+
+\subsection{Distribución completa y chequeo}
+Del Método 1: $C_{2,\mp1}=\pm\frac{NA_2}{2K_2}$, es decir $C_{21}=-\frac{\sqrt{21}}{7}$, $C_{2,-1}=+\frac{\sqrt{21}}{7}$, y
+\[
+C_{4,-1}=\frac{NA_4}{2K_4}=-\frac{1}{35}\sqrt{\frac{315}{32\pi}\cdot\frac{80\pi}{9}}=-\frac{1}{35}\sqrt{\frac{175}{2}}=-\frac{1}{35}\cdot\frac{5\sqrt7}{\sqrt2}=-\frac{1}{\sqrt{14}},\qquad C_{41}=+\frac1{\sqrt{14}} .
+\]
+\begin{resultado}
+\[
+f=\sqrt{\tfrac37}\,\big(Y_2^{-1}-Y_2^{1}\big)-\sqrt{\tfrac1{14}}\,\big(Y_4^{-1}-Y_4^{1}\big)
+\]
+\end{resultado}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$(l,m)$ & $(2,1)$ & $(2,-1)$ & $(4,1)$ & $(4,-1)$\\
+\midrule
+$P=|C_{lm}|^2$ & $3/7$ & $3/7$ & $1/14$ & $1/14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\frac37+\frac37+\frac1{14}+\frac1{14}=\frac{6+6+1+1}{14}=1\ \checkmark
+\]
+\textbf{Atajo útil:} la probabilidad de cada $l$ es proporcional a $A_l^2\int(P_l^1)^2$:
+$\frac{192}{2205}:\frac{160}{11025}=960:160=6:1$. Entonces $P(l=2)=\frac67$, $P(l=4)=\frac17$, y cada uno se reparte en partes iguales entre $m=\pm1$ (porque $\cos\phi$ tiene el mismo peso en $\ee^{\pm i\phi}$). Así $P(2,1)=\frac12\cdot\frac67=\frac37$.
+
+%=====================================================================
+\section{Cómo escribirlo en la prueba (1 plana)}
+\begin{enumerate}[nosep]
+\item $\cos\phi=\tfrac12(\ee^{i\phi}+\ee^{-i\phi})$ y \F{5} $\Rightarrow$ solo $m=\pm1$.
+\item \textbf{(a)} Por \Sch{28.31} y \Sch{28.50}, $P_l^m(-x)=(-1)^{l+m}P_l^m(x)$; con \F{2}, $Y_l^m\to(-1)^lY_l^m$ bajo $\theta\to\pi-\theta$, $\phi\to\phi+\pi$. $f\to+f$ $\Rightarrow$ $C_{lm}=0$ para $l$ impar.
+\item $F(x)=(1-x^2)^{3/2}x=\frac4{21}P_2^1-\frac2{35}P_4^1$ (serie \Sch{28.65}; los $k$ impares dan integrando impar).
+\item $N^2\pi\frac{32}{315}=1$.
+\item \textbf{(b)} $C_{21}=\int(Y_2^1)^*f\,\dd\Omega$ con $Y_2^1$ de \PDG: $-\sqrt{\tfrac{15}{8\pi}}\,N\cdot\pi\cdot\tfrac{16}{105}=-\tfrac{\sqrt{21}}{7}$ $\Rightarrow$ $P=\tfrac37$.
+\end{enumerate}
+
+\begin{ojo}[Integrales que conviene tener automatizadas]
+\[
+\int_{-1}^1x^{2n}\dd x=\frac{2}{2n+1},\qquad \int_{-1}^1(\text{impar})\,\dd x=0,\qquad \int_0^{2\pi}\cos^2\phi\,\dd\phi=\pi,
+\]
+\[
+\sin^{2k}\theta\,\sin\theta\,\dd\theta\;\to\;(1-x^2)^k\,\dd x\quad\text{(con los límites invertidos, el signo se absorbe)}.
+\]
+\end{ojo}
+
+\end{document}

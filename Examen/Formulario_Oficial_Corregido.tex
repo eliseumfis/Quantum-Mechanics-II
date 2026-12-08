@@ -1,0 +1,347 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=1.6cm,columnsep=0.8cm]{geometry}
+\usepackage{amsmath,amssymb,bbm}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\titleformat{\section}{\large\bfseries\sffamily}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+% correcciones
+\newcommand{\cor}[1]{\textcolor{BrickRed}{#1}}
+\newcommand{\nota}[1]{\textsuperscript{\textcolor{BrickRed}{\bfseries[#1]}}}
+\newcommand{\obs}[1]{{\footnotesize\color{BrickRed}#1}}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\uno}{\mathbbm 1}
+
+\begin{document}
+\twocolumn[{\centering
+{\LARGE\bfseries MECÁNICA CUÁNTICA 2}\\[2pt]
+{\large Formulario oficial --- versión corregida}\\[3pt]
+{\small En \cor{rojo}: lo corregido o agregado. \nota{n}: ver la tabla de erratas al final. Se conserva la numeración original.}\\[8pt]}]
+
+%=====================================================================
+\section{Armónicos Esféricos}
+\subsection{Ecuación diferencial de armónicos esféricos}
+\begin{equation}
+\left[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right)+\frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}+l(l+1)\right]u=0
+\end{equation}
+
+\subsection{Funciones de armónicos esféricos}
+\begin{equation}
+Y_l^m(\theta,\phi)\equiv\cor{(-1)^m}\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,\ee^{im\phi}\nota{1}
+\end{equation}
+\cor{para $m\ge0$, con $P_l^m(x)=(1-x^2)^{m/2}\frac{\dd^m}{\dd x^m}P_l(x)$ (Schaum 28.50). Para $m<0$ usar (4).}
+Donde $P_l^m(\cos\theta)$ son los polinomios asociados de Legendre de $\cos\theta$. Recordar que $l$ son números enteros desde el 0 en adelante, y $-l\le m\le l$ limita los posibles valores de $m$ (también enteros).
+
+\subsection{Fórmulas de recurrencia}
+Para $l$: usar las fórmulas de recurrencia de los polinomios asociados de Legendre:
+\begin{equation}
+(l+1-m)P_{l+1}^m(x)-(2l+1)xP_l^m(x)+(\cor{l}+m)P_{l-1}^m(x)=0\nota{2}
+\end{equation}
+Para $m$:\nota{3}
+\[
+\cor{L_\pm=\hbar\,\ee^{\pm i\phi}\Big(\pm\partial_\theta+i\cot\theta\,\partial_\phi\Big)}
+\]
+\[
+\cor{L_\pm Y_l^m=\hbar\sqrt{(l\mp m)(l\pm m+1)}\;Y_l^{m\pm1}}
+\]
+\begin{align*}
+&\cor{\Rightarrow\ \ee^{\pm i\phi}\big(\pm\partial_\theta-m\cot\theta\big)Y_l^m}\\
+&\qquad\cor{=\sqrt{(l\mp m)(l\pm m+1)}\;Y_l^{m\pm1}}
+\end{align*}
+También:
+\begin{equation}
+Y_l^{-m}=(-1)^m\big(Y_l^m\big)^*
+\end{equation}
+Y
+\begin{equation}
+\int_0^{2\pi}\ee^{i(m'-m)\phi}\,\dd\phi=2\pi\,\delta_{mm'}
+\end{equation}
+
+\subsection{Ortogonalidad}
+\begin{equation}
+\int_0^{2\pi}\!\dd\phi\int_0^\pi\!\dd\theta\,\big(Y_{l'}^{m'}\big)^*Y_l^m\sin\theta=\delta_{ll'}\delta_{mm'}
+\end{equation}
+
+\subsection{Clausura}
+\begin{equation}
+\sum_{m=-l}^{l}\big|Y_l^m(\theta,\phi)\big|^2=\frac{2l+1}{4\pi}
+\end{equation}
+\begin{align*}
+&\sum_{l=0}^\infty\sum_{m=-l}^{l}\big(Y_l^m(\theta_1,\phi_1)\big)^*Y_l^m(\theta_2,\phi_2)\\
+&\quad=\frac{1}{\sin\theta}\,\delta(\theta_2-\theta_1)\,\delta(\phi_2-\phi_1)\\
+&\quad=\delta(\cos\theta_2-\cos\theta_1)\,\delta(\phi_2-\phi_1)
+\end{align*}
+
+\subsection{Expansión en base de armónicos esféricos}
+Toda función $f(\theta,\phi)$ puede expandirse en la base de armónicos esféricos:
+\[
+f(\theta,\phi)=\sum_{l,m}C_{lm}Y_l^m
+\]
+\[
+C_{lm}=\int_0^{2\pi}\!\dd\phi\int_0^\pi\!\dd\theta\,\sin\theta\,\big(Y_l^m\big)^{\cor{*}}f(\theta,\phi)\nota{4}
+\]
+\cor{Si $f$ está normalizada, $P(l,m)=|C_{lm}|^2$ y $\sum_{l,m}|C_{lm}|^2=1$.}
+
+%=====================================================================
+\section{Series Importantes}
+\subsection{Serie de $\ee^x$}
+\begin{equation}
+\ee^x=\sum_{n=0}^\infty\frac{x^n}{n!}
+\end{equation}
+\subsection{Serie de $\sin(x)$}
+\begin{equation}
+\sin(x)=\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{(2n+1)!}
+\end{equation}
+\subsection{Serie de $\cos(x)$}
+\begin{equation}
+\cos(x)=\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{(2n)!}
+\end{equation}
+\subsection{Serie de $\ln(x+1)$}
+\begin{equation}
+\cor{\ln(1+x)}=\sum_{n=0}^\infty(-1)^n\frac{x^{n+1}}{n+1}\qquad\cor{(-1<x\le1)}\nota{5}
+\end{equation}
+
+%=====================================================================
+\section{Rotaciones}
+\subsection{Rotaciones Infinitesimales}
+En Mecánica Clásica (\cor{convención activa, la consistente con (15)}):\nota{6}
+\begin{equation}
+R_x=\begin{pmatrix}1&0&0\\0&\cos x&\cor{-}\sin x\\0&\cor{+}\sin x&\cos x\end{pmatrix}
+\end{equation}
+\begin{equation}
+R_y=\begin{pmatrix}\cos x&0&\sin x\\0&1&0\\-\sin x&0&\cos x\end{pmatrix}
+\end{equation}
+\begin{equation}
+R_z=\begin{pmatrix}\cos x&\cor{-}\sin x&0\\\cor{+}\sin x&\cos x&0\\0&0&1\end{pmatrix}
+\end{equation}
+\[
+\cor{R_x(\varepsilon)R_y(\varepsilon)-R_y(\varepsilon)R_x(\varepsilon)=R_z(\varepsilon^2)-\uno+\mathcal O(\varepsilon^3)}\nota{7}
+\]
+
+\subsection{Rotaciones Finitas}
+\begin{equation}
+R_{\hat n}(\phi)=\ee^{-\frac i\hbar\phi\,\cor{\hat n\cdot\vec J}}\nota{8}
+\end{equation}
+\cor{Espín $\tfrac12$: $\ee^{-\frac i2\phi\,\hat n\cdot\vec\sigma}=\uno\cos\tfrac\phi2-i\,\hat n\cdot\vec\sigma\sin\tfrac\phi2$.}
+
+\subsection{Ángulos de Euler}
+\begin{equation}
+R(\alpha,\beta,\gamma)=R_z(\alpha)R_y(\beta)R_z(\gamma)
+\end{equation}
+
+\subsection{Representación Matricial del operador de Rotación}
+\begin{equation}
+D^{(j)}_{\cor{m',m}}=\big\langle j,m'\big|R(\alpha,\beta,\gamma)\big|j,m\big\rangle\nota{9}
+\end{equation}
+\begin{equation}
+d^{(j)}_{\cor{m',m}}=\big\langle j,m'\big|\ee^{-i\beta\frac{J_y}{\hbar}}\big|j,m\big\rangle
+\end{equation}
+\cor{$D^{(j)}_{m'm}=\ee^{-i(m'\alpha+m\gamma)}\,d^{(j)}_{m'm}(\beta)$.}
+
+%=====================================================================
+\section{Momento Angular}
+\subsection{Conmutación}
+\begin{equation}
+[J_i,J_j]=\epsilon_{ijk}\,i\hbar J_k
+\end{equation}
+\subsection{Operadores de Subida y Bajada: Definición}
+\begin{equation}
+J_\pm=J_x\pm iJ_y
+\end{equation}
+\subsection{Operadores de Subida y Bajada: Efecto en estados propios}
+\begin{equation}
+J_\pm\ket{j,m}=\hbar\sqrt{j(j+1)-m(m\pm1)}\,\ket{j,m\pm1}
+\end{equation}
+\subsection{Matrices de Pauli}
+\begin{equation}
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}\quad
+\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}\quad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\end{equation}
+\cor{$\vec S=\tfrac\hbar2\vec\sigma$;\; $\sigma_i\sigma_j=\delta_{ij}\uno+i\epsilon_{ijk}\sigma_k$.}
+
+%=====================================================================
+\section{Suma de Momento Angular}
+\subsection{Separación de espacios}
+\begin{equation}
+\ket{r,s}=\ket r\otimes\ket s\ \Rightarrow\ \hat A=\hat A_r\otimes\uno_s+\uno_r\otimes\hat A_s
+\end{equation}
+\obs{(Vale para operadores \emph{aditivos}, como $\vec J=\vec L+\vec S$; no para un operador cualquiera.)}\nota{10}
+
+\subsection{Operadores para base}
+\begin{align}
+[J_{1i},J_{2\cor{j}}]&=0\\
+[J_{1i},J_{1j}]&=\hbar i\,\epsilon_{ijk}J_{1k}\\
+[J_{\cor{2}i},J_{\cor{2}j}]&=\hbar i\,\epsilon_{ijk}J_{\cor{2}k}\nota{11}\\
+\Rightarrow[J_i,J_j]&=\hbar i\,\epsilon_{ijk}J_k
+\end{align}
+Opción de base 1, $J_1^2,J_2^2,J_{1z},J_{2z}$:
+\begin{equation}
+\ket{j_1,j_2;m_1,m_2}
+\end{equation}
+Opción de base 2, $J_1^2,J_2^2,J^2,J_z$:
+\begin{equation}
+\ket{j_1,j_2;J,M}
+\end{equation}
+Cambio de base:
+\begin{multline}
+\ket{j_1,j_2;J,M}=\\\sum_{m_1}\sum_{m_2}\ket{j_1,j_2;m_1,m_2}\langle j_1,j_2;m_1,m_2|j_1,j_2;J,M\rangle
+\end{multline}
+\cor{Con $|j_1-j_2|\le J\le j_1+j_2$ y $M=m_1+m_2$; coeficientes en la tabla PDG.}
+
+%=====================================================================
+\section{Teorema de Wigner-Eckart}
+\subsection{Wigner-Eckart}
+\begin{equation}
+\mel{j',m'}{\hat T^{(k)}_q}{j,m}=\langle j,k;m,q\cor{|}j',m'\rangle\,\langle j'\|\hat T^{(k)}\|j\rangle\nota{12}
+\end{equation}
+\cor{$\Rightarrow$ nulo salvo que $m'=m+q$ y $|j-k|\le j'\le j+k$.}
+
+%=====================================================================
+\section{Partículas Idénticas}
+\subsection*{7.0.1. Determinante de Slater}
+{\setlength{\arraycolsep}{2pt}\small
+\begin{equation}
+\Psi_s(\xi_1,\dots,\xi_N)=\frac{1}{\sqrt{\cor{N!}}}
+\begin{vmatrix}
+\Psi_{n_1}(\xi_1)&\Psi_{n_1}(\xi_2)&\dots&\Psi_{n_1}(\xi_N)\\
+\Psi_{n_2}(\xi_1)&\Psi_{n_2}(\xi_2)&\dots&\Psi_{n_2}(\xi_N)\\
+\vdots&\vdots&\ddots&\vdots\\
+\Psi_{n_N}(\xi_1)&\Psi_{n_N}(\xi_2)&\dots&\Psi_{n_N}(\xi_N)
+\end{vmatrix}\nota{13}
+\end{equation}}
+Que determina la solución antisimétrica del set.
+
+%=====================================================================
+\section{Métodos de aproximación de estados estacionarios}
+Perturbaciones, desde:
+\begin{equation}
+(\hat H_0+\hat H_p)\ket{\psi_n}=(\hat H_0+\lambda\hat w)\ket{\psi_n}=E_n\ket{\psi_n}
+\end{equation}
+\subsection{Método Perturbativo, caso no degenerado}
+Primer orden:
+\begin{equation}
+E_n=E_n^{(0)}+\lambda\mel{\phi_n}{\hat w}{\phi_n}
+\end{equation}
+\begin{equation}
+\ket{\psi_n}=\ket{\phi_n}+\lambda\sum_{m\ne n}\frac{\mel{\phi_m}{\hat w}{\phi_n}}{E_n^{(0)}-E_m^{(0)}}\ket{\phi_m}
+\end{equation}
+Segundo orden:
+\begin{equation}
+E_n=E_n^{(0)}+\lambda\mel{\phi_n}{\hat w}{\phi_n}+\lambda^2\sum_{m\ne n}\frac{|\mel{\phi_m}{\hat w}{\phi_n}|^2}{E_n^{(0)}-E_m^{(0)}}
+\end{equation}
+\begin{multline}
+\ket{\psi_n}=\ket{\phi_n}+\lambda\sum_{m\ne n}\frac{\mel{\phi_m}{\hat w}{\phi_n}}{E_n^{(0)}-E_m^{(0)}}\ket{\phi_m}\\
++\lambda^2\Bigg(\sum_{m\ne n}\sum_{l\ne n}\frac{\mel{\phi_m}{\hat w}{\phi_l}\mel{\phi_l}{\hat w}{\phi_n}}{(E_n^{(0)}-E_m^{(0)})(E_n^{(0)}-E_l^{(0)})}\\
+-\sum_{m\ne n}\frac{\mel{\phi_m}{\hat w}{\phi_n}\mel{\phi_n}{\hat w}{\phi_n}}{(E_n^{(0)}-E_m^{(0)})^2}\Bigg)\ket{\phi_m}\\
+\cor{-\frac{\lambda^2}{2}\sum_{m\ne n}\frac{|\mel{\phi_m}{\hat w}{\phi_n}|^2}{(E_n^{(0)}-E_m^{(0)})^2}\ket{\phi_n}}\nota{14}
+\end{multline}
+
+\subsection{Método Perturbativo, caso degenerado}
+\begin{equation}
+\ket{\psi_n}=\sum_{\alpha=1}^f a_\alpha\ket{\phi_{n_\alpha}}
+\end{equation}
+\begin{equation}
+\sum_{\alpha=1}^f\Big[\mel{\phi_{n\beta}}{\hat H_p}{\phi_{n\alpha}}-\delta_{\alpha\beta}\big(E_n-E_n^{(0)}\big)\Big]a_\alpha=0
+\end{equation}
+\cor{$\Leftrightarrow\ \det\big[\mel{\phi_{n\beta}}{\hat H_p}{\phi_{n\alpha}}-(E_n-E_n^{(0)})\delta_{\alpha\beta}\big]=0$.}
+
+\subsection{Método Variacional \obs{(no entra en el examen)}}
+\begin{equation}
+E=E(\alpha_n)=\frac{\langle\psi_{test}|\hat H|\psi_{test}\rangle}{\langle\psi_{test}|\psi_{test}\rangle}
+\end{equation}
+Entonces, para obtener $\alpha_n$:
+\begin{equation}
+\frac{\partial}{\partial\alpha_n}E(\alpha_n)=0
+\end{equation}
+
+\subsection{Wentzel--Kramers--Brillouin \obs{(no entra en el examen)}}
+{\footnotesize
+\begin{equation}
+\psi_{WKB}=\begin{cases}
+\dfrac{(-1)^nC_3}{\sqrt{|p(x)|}}\,\ee^{-\frac1\hbar\int_x^{x_1}|p(x')|\dd x'} & x<x_1\\[8pt]
+\dfrac{2(-1)^nC_3}{\sqrt{p(x)}}\sin\!\Big(\frac1\hbar\int_{x_1}^x|p(x')|\dd x'+\alpha\Big) & \\[-2pt]
+\quad\text{or} & x_1<x<x_2\\[-2pt]
+\dfrac{2C_3}{\sqrt{p(x)}}\sin\!\Big(\frac1\hbar\int_x^{x_2}|p(x')|\dd x'+\beta\Big) & \\[8pt]
+\dfrac{C_3}{\sqrt{|p(x)|}}\,\ee^{-\frac1\hbar\int_{x_2}^{x}|p(x')|\dd x'} & x>x_2
+\end{cases}
+\end{equation}}
+Y la cuantización de la energía termina dada por:
+\begin{equation}
+\oint p(x)\,\cor{\dd x}=2\int_{x_1}^{x_2}p(x)\,\dd x=\Big(n+1-\cor{\frac{\alpha+\beta}{\pi}}\Big)h\nota{15}
+\end{equation}
+Donde $\alpha,\beta=(0,\frac\pi4)$ dependiendo si es una pared rígida o no, respectivamente.
+
+%=====================================================================
+\section{Aproximación Perturbativa de potenciales dependientes del tiempo}
+\subsection{Probabilidad de Transición}
+\begin{equation}
+P_{if}=|\mel{\psi_f}{\hat U_I}{\psi_i}|^2=|c_f^{(0)}+c_f^{(1)}+c_f^{(2)}+\dots|^2
+\end{equation}
+Donde:
+\begin{equation}
+c_f^{(0)}=\delta_{if}
+\end{equation}
+\begin{equation}
+c_f^{(1)}=\Big(-\frac i\hbar\Big)\int_{t_i}^t\mel{\psi_f}{\hat V(t')}{\psi_i}\,\ee^{i\omega_{fi}t'}\dd t'
+\end{equation}
+\begin{multline}
+c_f^{(2)}=\Big(-\frac i\hbar\Big)^2\sum_n\int_{t_i}^t\mel{\psi_f}{\hat V(t_1)}{\psi_n}\ee^{i\omega_{fn}t_1}\dd t_1\\
+\times\int_{t_i}^{t_1}\mel{\psi_n}{\hat V(t_2)}{\psi_{\cor{i}}}\ee^{i\omega_{ni}t_2}\dd t_2\nota{16}
+\end{multline}
+\begin{equation}
+\omega_{fi}=\frac{E_f-E_i}{\hbar}
+\end{equation}
+
+%=====================================================================
+\onecolumn
+\section*{Tabla de erratas}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}c c X X@{}}
+\toprule
+\textbf{Nota} & \textbf{Ec.} & \textbf{Dice el original} & \textbf{Corrección y por qué} \\
+\midrule
+{[1]} & (2) & $Y_l^m=\sqrt{\cdots}\,P_l^m\ee^{im\phi}$, sin $(-1)^m$ &
+Falta la fase de Condon--Shortley $(-1)^m$ (para $m\ge0$, con $P_l^m$ del Schaum, que no la incluye). Sin ella, $Y_l^m$ tiene el signo opuesto al de la tabla PDG para $m$ impar, y es inconsistente con (21) y con los CG de la tabla: $L_+Y_l^m$ daría $-\hbar\sqrt{\cdots}\,Y_l^{m+1}$. Las probabilidades $|C_{lm}|^2$ no cambian, pero los signos de las combinaciones sí. \\
+{[2]} & (3) & $(n+m)P^m_{l-1}$ & $(l+m)P^m_{l-1}$: no existe ningún $n$ (coincide con Schaum 28.60). \\
+{[3]} & §1.3 & ``$(\partial_\theta\pm\cot\theta)Y_l^m=\mp\hbar\sqrt{\cdots}\,\ee^{\mp i\phi}Y^{m\pm1}_l$'' &
+Expresión mal transcrita: le falta el $\partial_\phi$ (o el factor $m$), el $\hbar$ no puede estar en un lado sin el otro, y la fase $\ee^{\pm i\phi}$ está en el lado equivocado. Forma correcta: $L_\pm=\hbar\ee^{\pm i\phi}(\pm\partial_\theta+i\cot\theta\,\partial_\phi)$ y $L_\pm Y_l^m=\hbar\sqrt{(l\mp m)(l\pm m+1)}\,Y_l^{m\pm1}$ (verificado con la convención de la tabla PDG). \\
+{[4]} & §1.6 & $C_{lm}=\int Y_l^m f$ & Falta el conjugado: $C_{lm}=\int (Y_l^m)^*f$. Sale de multiplicar la expansión por $(Y_l^m)^*$ e integrar con (6). Sin el conjugado se obtiene (salvo signo) $C_{l,-m}$. \\
+{[5]} & (11) & ``$\sin(x)=\sum(-1)^n\frac{x^{n+1}}{n+1}$'' & Es la serie de $\ln(1+x)$, válida para $-1<x\le1$. \\
+{[6]} & (12)--(14) & $R_x$, $R_z$ con $+\sin$ arriba a la derecha; $R_y$ con la otra convención &
+Las tres matrices no usan la misma convención: $R_x$ y $R_z$ están en forma pasiva (giro de ejes) y $R_y$ en forma activa. Para que sean consistentes con $R=\ee^{-i\phi\hat n\cdot\vec J/\hbar}$ (rotación activa de estados) se usa la forma activa en las tres. En ella, $U^\dagger V_iU=\sum_jR_{ij}V_j$ para un operador vectorial. \\
+{[7]} & §3.1 & ``$[R_x,R_y]_\phi=R_z(\phi)-1\ /\ \phi\to0$'' & Relación correcta a segundo orden: $R_x(\varepsilon)R_y(\varepsilon)-R_y(\varepsilon)R_x(\varepsilon)=R_z(\varepsilon^2)-\uno+\mathcal O(\varepsilon^3)$ (verificada con las matrices activas). Es el origen de $[J_x,J_y]=i\hbar J_z$. \\
+{[8]} & (15) & $R_n=\ee^{-\frac i\hbar\phi L}$ & Debe ser la componente a lo largo del eje, $\hat n\cdot\vec J$ (o $\hat n\cdot\vec L$ si es solo orbital). \\
+{[9]} & (17)--(18) & $D^{(j)}_{m,m'}=\langle j,m'|R|j,m\rangle$ & Los índices están invertidos respecto al elemento de matriz. Lo estándar (y lo que usa la tabla PDG con $d^j_{m'm}$) es $D^{(j)}_{m'm}=\langle j,m'|R|j,m\rangle$. \\
+{[10]} & (23) & $\hat A=\hat A_r\otimes\uno+\uno\otimes\hat A_s$ & Solo vale para operadores aditivos (por ejemplo $\vec J=\vec L+\vec S$). Un operador general en $\mathcal H_r\otimes\mathcal H_s$ no tiene esa forma (por ejemplo $\vec L\cdot\vec S$). \\
+{[11]} & (24), (26) & $[J_{1i},J_{2i}]=0$; (26) repite (25) & Las componentes de espacios distintos conmutan para todo $i,j$: $[J_{1i},J_{2j}]=0$. La ec.~(26) debe ser la del segundo momento: $[J_{2i},J_{2j}]=i\hbar\epsilon_{ijk}J_{2k}$. \\
+{[12]} & (31) & $\langle j,k;m,q;|\,|j',m'\rangle$ & Sobra un ``;''. Es el coeficiente de Clebsch--Gordan $\langle j,k;m,q|j',m'\rangle$ (convención de Zettili, sin $1/\sqrt{2j'+1}$). \\
+{[13]} & (32) & $1/\sqrt N$ & Debe ser $1/\sqrt{N!}$: el determinante tiene $N!$ términos ortogonales. \\
+{[14]} & (37) & sin el término en $\ket{\phi_n}$ & Si se pide $\langle\psi_n|\psi_n\rangle=1$ a orden $\lambda^2$, se agrega $-\frac{\lambda^2}{2}\sum_{m\ne n}\frac{|w_{mn}|^2}{(E_n^{(0)}-E_m^{(0)})^2}\ket{\phi_n}$. Sin él, la fórmula corresponde a la ``normalización intermedia'' $\langle\phi_n|\psi_n\rangle=1$. \\
+{[15]} & (43) & $\oint p(x)=(n+1-\alpha-\beta)h$ & Falta el $\dd x$, y $\alpha,\beta$ son fases: deben dividirse por $\pi$. Con $\alpha=\beta=\pi/4$ (paredes suaves) da $(n+\frac12)h$, y con $\alpha=\beta=0$ (paredes rígidas) da $(n+1)h$. \\
+{[16]} & (47) & $\langle\psi_n|\hat V(t_2)|\psi_n\rangle$ & Debe ser $\langle\psi_n|\hat V(t_2)|\psi_i\rangle$: la amplitud de segundo orden es el camino $i\to n\to f$. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Además:} en §1.5 la clausura y en (45) $c_f^{(0)}=\delta_{if}$ están correctas (en el original aparece ``$\delta if$''). El resto de las ecuaciones no listadas se revisó y está correcto.
+
+\end{document}
