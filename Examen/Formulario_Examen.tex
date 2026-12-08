@@ -1,0 +1,441 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{mathpazo}
+\usepackage[a4paper,landscape,margin=1.0cm,top=1.3cm,bottom=0.85cm,headheight=12pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{multicol}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\mel}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\rme}[3]{\langle #1\| #2\| #3\rangle}
+\newcommand{\cg}[6]{\langle #1,#2;#3,#4|#5,#6\rangle}
+\newcommand{\T}[2]{T^{(#1)}_{#2}}
+\newcommand{\hb}{\hbar}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vJ}{\vec J}\newcommand{\vL}{\vec L}\newcommand{\vS}{\vec S}
+
+\setlength{\columnsep}{12pt}
+\setlength{\columnseprule}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\setlist{nosep,leftmargin=*}
+
+\titleformat{\section}{\normalsize\bfseries\color{NavyBlue}}{}{0pt}{}[\vspace{-3pt}\color{NavyBlue}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{3pt}{1pt}
+\titleformat{\subsection}{\small\bfseries\color{BrickRed}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+
+\newtcolorbox{caja}[1][]{enhanced,colback=NavyBlue!4,colframe=NavyBlue!70,boxrule=0.4pt,arc=1pt,
+  left=2pt,right=2pt,top=1pt,bottom=1pt,fonttitle=\bfseries\footnotesize,title={#1}}
+\newtcolorbox{truco}[1][]{enhanced,colback=BrickRed!4,colframe=BrickRed!70,boxrule=0.4pt,arc=1pt,
+  left=2pt,right=2pt,top=1pt,bottom=1pt,fonttitle=\bfseries\footnotesize,title={#1}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\bfseries Mecánica Cuántica II --- Formulario para el examen}
+\rhead{\footnotesize Sin WKB ni variacional \;|\; Convención de Zettili \;|\; pág. \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+\footnotesize
+\begin{multicols*}{3}
+
+%=====================================================================
+\section{1. Momento angular: formalismo general}
+$[J_i,J_j]=i\hb\,\epsilon_{ijk}J_k$,\; $[J^2,J_i]=0$,\; $J_\pm=J_x\pm iJ_y$,\; $J_\pm^\dagger=J_\mp$.
+\[
+J^2\ket{jm}=\hb^2j(j+1)\ket{jm},\qquad J_z\ket{jm}=\hb m\ket{jm},\quad -j\le m\le j
+\]
+\[
+J_\pm\ket{jm}=\hb\sqrt{j(j+1)-m(m\pm1)}\,\ket{j,m\pm1}
+\]
+$J_x=\tfrac12(J_++J_-)$, $J_y=\tfrac1{2i}(J_+-J_-)$, \; $J^2=J_\mp J_\pm+J_z^2\pm\hb J_z$.\\
+$[J_z,J_\pm]=\pm\hb J_\pm$,\; $[J_+,J_-]=2\hb J_z$.\\
+En $\ket{jm}$: $\langle J_x\rangle=\langle J_y\rangle=0$,\; $\langle J_x^2\rangle=\langle J_y^2\rangle=\tfrac{\hb^2}{2}[j(j+1)-m^2]$.\\
+$\Delta J_x\Delta J_y\ge\tfrac{\hb}{2}|\langle J_z\rangle|$.
+
+\subsection{Matrices $j=1$ (base $m=1,0,-1$)}
+\[
+J_x=\tfrac{\hb}{\sqrt2}\!\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}\!,\;
+J_y=\tfrac{\hb}{\sqrt2\,i}\!\begin{pmatrix}0&1&0\\-1&0&1\\0&-1&0\end{pmatrix}\!,\;
+J_z=\hb\!\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}
+\]
+
+\subsection{Espín $\tfrac12$ y matrices de Pauli} $\vS=\tfrac{\hb}{2}\vec\sigma$
+\[
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}\!,\;
+\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}\!,\;
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+$\sigma_i\sigma_j=\delta_{ij}\mathbb 1+i\epsilon_{ijk}\sigma_k$ \;$\Rightarrow$\; $\sigma_x\sigma_y=i\sigma_z$, $\sigma_y\sigma_z=i\sigma_x$, $\sigma_z\sigma_x=i\sigma_y$.\\
+$\{\sigma_i,\sigma_j\}=2\delta_{ij}$, $\sigma_i^2=\mathbb 1$, $\mathrm{Tr}\,\sigma_i=0$, $\det\sigma_i=-1$, $\sigma_x\sigma_y\sigma_z=i$.\\
+$(\vec\sigma\!\cdot\!\vec a)(\vec\sigma\!\cdot\!\vec b)=\vec a\!\cdot\!\vec b+i\vec\sigma\!\cdot\!(\vec a\times\vec b)$, \; $(\hat n\!\cdot\!\vec\sigma)^2=\mathbb 1$.
+\[
+\ee^{\pm i\alpha\,\hat n\cdot\vec\sigma}=\mathbb 1\cos\alpha\pm i\,(\hat n\!\cdot\!\vec\sigma)\sin\alpha
+\]
+Autoestado de $\hat n\!\cdot\!\vec\sigma$ con $\hat n=(\theta,\phi)$:
+$\ket{+\hat n}=\cos\tfrac\theta2\ket\uparrow+\ee^{i\phi}\sin\tfrac\theta2\ket\downarrow$,\;
+$\ket{-\hat n}=-\ee^{-i\phi}\sin\tfrac\theta2\ket\uparrow+\cos\tfrac\theta2\ket\downarrow$.\\
+Matriz general $2\times2$: $M=\tfrac12[(\mathrm{Tr}M)\mathbb 1+\sum_i\mathrm{Tr}(M\sigma_i)\sigma_i]$.
+
+\begin{truco}[Conjugar con exponenciales (Prueba 2)]
+BCH: $\ee^{A}B\ee^{-A}=B+[A,B]+\tfrac1{2!}[A,[A,B]]+\dots$\\
+$\ee^{i\alpha\sigma_x}\sigma_z\ee^{-i\alpha\sigma_x}=\cos2\alpha\,\sigma_z+\sin2\alpha\,\sigma_y$\\
+$\ee^{i\alpha\sigma_x}\sigma_y\ee^{-i\alpha\sigma_x}=\cos2\alpha\,\sigma_y-\sin2\alpha\,\sigma_z$\\
+(cíclico $x\to y\to z$). ``Semiángulo'' $\alpha$ = rotación en $2\alpha$. Si el resultado no calza con la forma pedida, el coeficiente es una \emph{matriz}.
+\end{truco}
+
+%=====================================================================
+\section{2. Momento angular orbital}
+$\vL=\vec r\times\vec p$, \; $L_z=-i\hb\,\partial_\phi$, \; $L_\pm=\hb\,\ee^{\pm i\phi}\big(\pm\partial_\theta+i\cot\theta\,\partial_\phi\big)$
+\[
+L^2=-\hb^2\Big[\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\frac{1}{\sin^2\theta}\partial_\phi^2\Big]
+\]
+$l$ entero. $[L_i,x_j]=i\hb\epsilon_{ijk}x_k$, $[L_i,p_j]=i\hb\epsilon_{ijk}p_k$, $[L_i,r^2]=[L_i,p^2]=0$.
+
+\subsection{Armónicos esféricos (Condon--Shortley)}
+$\int Y_{l'}^{m'*}Y_l^m\dd\Omega=\delta_{ll'}\delta_{mm'}$,\; $Y_l^{-m}=(-1)^mY_l^{m*}$,\\
+Paridad: $Y_l^m(\pi-\theta,\phi+\pi)=(-1)^lY_l^m$.
+$Y_0^0=\tfrac{1}{\sqrt{4\pi}}$,\; $Y_1^0=\sqrt{\tfrac{3}{4\pi}}\cos\theta$,\; $Y_1^{\pm1}=\mp\sqrt{\tfrac{3}{8\pi}}\sin\theta\,\ee^{\pm i\phi}$\
+$Y_2^0=\sqrt{\tfrac{5}{16\pi}}(3\cos^2\theta-1)$,\; $Y_2^{\pm1}=\mp\sqrt{\tfrac{15}{8\pi}}\sin\theta\cos\theta\,\ee^{\pm i\phi}$\
+$Y_2^{\pm2}=\sqrt{\tfrac{15}{32\pi}}\sin^2\theta\,\ee^{\pm2i\phi}$,\; $Y_3^0=\sqrt{\tfrac{7}{16\pi}}(5\cos^3\theta-3\cos\theta)$\
+$Y_3^{\pm1}=\mp\sqrt{\tfrac{21}{64\pi}}\sin\theta(5\cos^2\theta-1)\ee^{\pm i\phi}$\
+$Y_4^0=\tfrac{3}{16\sqrt\pi}(35\cos^4\theta-30\cos^2\theta+3)$\
+$Y_4^{\pm1}=\mp\tfrac38\sqrt{\tfrac5\pi}\sin\theta(7\cos^3\theta-3\cos\theta)\ee^{\pm i\phi}$
+
+General: $Y_l^m=(-1)^m\sqrt{\tfrac{2l+1}{4\pi}\tfrac{(l-m)!}{(l+m)!}}P_l^m(\cos\theta)\ee^{im\phi}$ ($m\ge0$), $P_l^m=(1-x^2)^{m/2}\tfrac{\dd^m}{\dd x^m}P_l$, \; $\int_{-1}^1(P_l^m)^2\dd x=\tfrac{2}{2l+1}\tfrac{(l+m)!}{(l-m)!}$.
+
+\subsection{Legendre}
+$P_0=1$, $P_1=x$, $P_2=\tfrac12(3x^2-1)$, $P_3=\tfrac12(5x^3-3x)$, $P_4=\tfrac18(35x^4-30x^2+3)$.\\
+$Y_l^0=\sqrt{\tfrac{2l+1}{4\pi}}P_l(\cos\theta)$, \; $\int_{-1}^1P_lP_{l'}\dd x=\tfrac{2}{2l+1}\delta_{ll'}$.\\
+$x^2=\tfrac13P_0+\tfrac23P_2$, \; $x^3=\tfrac35P_1+\tfrac25P_3$, \; $x^4=\tfrac15P_0+\tfrac47P_2+\tfrac8{35}P_4$.\\
+Adición: $P_l(\hat r\cdot\hat r')=\tfrac{4\pi}{2l+1}\sum_mY_l^{m*}(\hat r')Y_l^m(\hat r)$.\\
+Recurrencia: $\cos\theta\,Y_l^m=\sqrt{\tfrac{(l+1)^2-m^2}{(2l+1)(2l+3)}}Y_{l+1}^m+\sqrt{\tfrac{l^2-m^2}{(2l-1)(2l+1)}}Y_{l-1}^m$.
+
+\subsection{Cartesianas $\to$ $Y_l^m$ (dividir por $r$, $r^2$)}
+$\tfrac xr=\sqrt{\tfrac{2\pi}3}(Y_1^{-1}-Y_1^1)$,\; $\tfrac yr=i\sqrt{\tfrac{2\pi}3}(Y_1^{-1}+Y_1^1)$,\; $\tfrac zr=\sqrt{\tfrac{4\pi}3}Y_1^0$.\\
+Con $k=\sqrt{2\pi/15}$:\;
+$\tfrac{xy}{r^2}=-ik(Y_2^2-Y_2^{-2})$,\;
+$\tfrac{xz}{r^2}=k(Y_2^{-1}-Y_2^1)$,\\
+$\tfrac{yz}{r^2}=ik(Y_2^{-1}+Y_2^1)$,\;
+$\tfrac{x^2-y^2}{r^2}=\sqrt{\tfrac{8\pi}{15}}(Y_2^2+Y_2^{-2})$,\;
+$\tfrac{3z^2-r^2}{r^2}=\sqrt{\tfrac{16\pi}{5}}Y_2^0$.
+
+\begin{truco}[Descomponer $f(\theta,\phi)$ (Prueba 1)]
+1) $\cos\phi,\sin\phi\Rightarrow m=\pm1$; $\cos2\phi\Rightarrow m=\pm2$.\;
+2) Paridad de $f$ ($\cos\theta\to-\cos\theta$, $\ee^{im\phi}\to(-1)^m\ee^{im\phi}$) $\Rightarrow$ $l$ par/impar.\;
+3) Grado máximo en $\cos\theta,\sin\theta$ acota $l$.\;
+4) Escribir el polinomio en $x$ como combinación de $P_l^{m}$; normalizar; $P(l,m)=|c_{lm}|^2$.\\
+Ej.: $\sin^3\theta\cos\theta\cos\phi\Rightarrow P(2,\pm1)=\tfrac37$, $P(4,\pm1)=\tfrac1{14}$.
+\end{truco}
+
+%=====================================================================
+\section{3. Rotaciones}
+$\hat R(\hat n,\theta)=\ee^{-i\theta\,\hat n\cdot\vJ/\hb}$; \; espín $\tfrac12$: $\ee^{-i\theta\hat n\cdot\vec\sigma/2}=\cos\tfrac\theta2-i\,\hat n\!\cdot\!\vec\sigma\sin\tfrac\theta2$ \; ($\hat R(2\pi)=-\mathbb 1$).\\
+Euler: $\hat R(\alpha,\beta,\gamma)=\ee^{-i\alpha J_z/\hb}\ee^{-i\beta J_y/\hb}\ee^{-i\gamma J_z/\hb}$,
+\[
+D^{j}_{m'm}=\mel{jm'}{\hat R}{jm}=\ee^{-i(m'\alpha+m\gamma)}d^j_{m'm}(\beta),\quad d^j_{m'm}=\mel{jm'}{\ee^{-i\beta J_y/\hb}}{jm}
+\]
+\[
+d^{1/2}=\begin{pmatrix}\cos\frac\beta2&-\sin\frac\beta2\\ \sin\frac\beta2&\cos\frac\beta2\end{pmatrix},\quad
+d^1=\begin{pmatrix}\frac{1+\cos\beta}2&-\frac{\sin\beta}{\sqrt2}&\frac{1-\cos\beta}2\\ \frac{\sin\beta}{\sqrt2}&\cos\beta&-\frac{\sin\beta}{\sqrt2}\\ \frac{1-\cos\beta}2&\frac{\sin\beta}{\sqrt2}&\frac{1+\cos\beta}2\end{pmatrix}
+\]
+$d^j_{m'm}(\beta)=(-1)^{m'-m}d^j_{mm'}(\beta)=d^j_{-m,-m'}(\beta)$.\;
+$D^{l}_{m0}(\alpha,\beta,0)=\sqrt{\tfrac{4\pi}{2l+1}}\,Y_l^{m*}(\beta,\alpha)$.\\
+Rotar un estado: $\ket{\psi'}=\hat R\ket\psi=\sum_{m'}\ket{jm'}D^j_{m'm}$ si $\ket\psi=\ket{jm}$.\\
+Vector: $\hat R^\dagger V_i\hat R=\sum_jR_{ij}V_j$. Rotación en $\theta$ sobre $z$: $\ee^{i\theta J_z/\hb}J_x\ee^{-i\theta J_z/\hb}=J_x\cos\theta-J_y\sin\theta$.
+
+%=====================================================================
+\section{4. Suma de momento angular}
+$\vJ=\vJ_1+\vJ_2$; \; $|j_1-j_2|\le j\le j_1+j_2$, \; $m=m_1+m_2$, \; $\sum_j(2j+1)=(2j_1+1)(2j_2+1)$.
+\[
+\ket{jm}=\sum_{m_1m_2}\cg{j_1}{m_1}{j_2}{m_2}{j}{m}\ket{j_1m_1}\ket{j_2m_2}
+\]
+CG reales; $\sum_{m_1m_2}|\text{CG}|^2=1$; inversa: $\ket{j_1m_1}\ket{j_2m_2}=\sum_j\cg{j_1}{m_1}{j_2}{m_2}{j}{m}\ket{jm}$.\\
+$\cg{j_1}{m_1}{j_2}{m_2}{j}{m}=(-1)^{j_1+j_2-j}\cg{j_2}{m_2}{j_1}{m_1}{j}{m}=(-1)^{j_1+j_2-j}\cg{j_1}{-m_1}{j_2}{-m_2}{j}{-m}$.\\
+Si $j_1=j_2$: $\ket{jm}$ tiene simetría de intercambio $(-1)^{2j_1-j}$.\\
+Receta: $\ket{j_1{+}j_2,j_1{+}j_2}=\ket{j_1j_1}\ket{j_2j_2}$; bajar con $J_-=J_{1-}+J_{2-}$; el siguiente $j$ se construye ortogonal con fase $\cg{j_1}{j_1}{j_2}{j-j_1}{j}{j}>0$.\\
+$\vJ_1\!\cdot\!\vJ_2=\tfrac12(J^2-J_1^2-J_2^2)=J_{1z}J_{2z}+\tfrac12(J_{1+}J_{2-}+J_{1-}J_{2+})$.\\
+$\vL\!\cdot\!\vS\ket{(ls)jm}=\tfrac{\hb^2}{2}[j(j+1)-l(l+1)-s(s+1)]\ket{(ls)jm}$.
+
+\subsection{$\tfrac12\otimes\tfrac12=0\oplus1$}
+$\ket{1,1}=\ket{\uparrow\uparrow}$, $\ket{1,0}=\tfrac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})$, $\ket{1,-1}=\ket{\downarrow\downarrow}$ (simétricos)\\
+$\ket{0,0}=\tfrac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})$ (antisimétrico). \;
+$\vS_1\!\cdot\!\vS_2=\tfrac{\hb^2}2[S(S{+}1)-\tfrac32]$: $\tfrac{\hb^2}4$ (triplete), $-\tfrac{3\hb^2}4$ (singlete).
+
+\subsection{$l\otimes\tfrac12$ (fórmula general)}
+\[
+\ket{l{\pm}\tfrac12,m}=\pm\sqrt{\tfrac{l\pm m+\frac12}{2l+1}}\ket{m{-}\tfrac12}\ket\uparrow+\sqrt{\tfrac{l\mp m+\frac12}{2l+1}}\ket{m{+}\tfrac12}\ket\downarrow
+\]
+$l=1$: $\ket{\tfrac32,\tfrac12}=\sqrt{\tfrac13}\ket{1}\ket\downarrow+\sqrt{\tfrac23}\ket{0}\ket\uparrow$,\;
+$\ket{\tfrac12,\tfrac12}=\sqrt{\tfrac23}\ket{1}\ket\downarrow-\sqrt{\tfrac13}\ket{0}\ket\uparrow$,\\
+$\ket{\tfrac32,-\tfrac12}=\sqrt{\tfrac23}\ket{0}\ket\downarrow+\sqrt{\tfrac13}\ket{-1}\ket\uparrow$,\;
+$\ket{\tfrac12,-\tfrac12}=\sqrt{\tfrac13}\ket{0}\ket\downarrow-\sqrt{\tfrac23}\ket{-1}\ket\uparrow$.
+
+\subsection{$1\otimes1=0\oplus1\oplus2$ \; (notación $\ket{m_1,m_2}$)}
+$\ket{2,\pm2}=\ket{\pm1,\pm1}$,\; $\ket{2,\pm1}=\tfrac1{\sqrt2}(\ket{\pm1,0}+\ket{0,\pm1})$,\\
+$\ket{2,0}=\tfrac1{\sqrt6}(\ket{1,-1}+2\ket{0,0}+\ket{-1,1})$,\\
+$\ket{1,\pm1}=\pm\tfrac1{\sqrt2}(\ket{\pm1,0}-\ket{0,\pm1})$,\; $\ket{1,0}=\tfrac1{\sqrt2}(\ket{1,-1}-\ket{-1,1})$,\\
+$\ket{0,0}=\tfrac1{\sqrt3}(\ket{1,-1}-\ket{0,0}+\ket{-1,1})$. \; $L=2,0$ simétricos; $L=1$ antisimétrico.
+
+\subsection{CG útiles}
+$\cg{l}{m}{1}{0}{l{+}1}{m}=\sqrt{\tfrac{(l-m+1)(l+m+1)}{(2l+1)(l+1)}}$,\;
+$\cg{l}{m}{1}{0}{l}{m}=\tfrac{m}{\sqrt{l(l+1)}}$,\\
+$\cg{l}{m}{1}{0}{l{-}1}{m}=-\sqrt{\tfrac{(l-m)(l+m)}{l(2l+1)}}$.\\
+$\cg{j}{m}{0}{0}{j}{m}=1$,\; $\cg{1}{0}{2}{0}{1}{0}=-\sqrt{\tfrac25}$,\; $\cg{1}{\pm1}{2}{0}{1}{\pm1}=\tfrac1{\sqrt{10}}$,\\
+$\cg{2}{0}{2}{0}{2}{0}=-\sqrt{\tfrac27}$,\; $\cg{2}{0}{2}{0}{0}{0}=\tfrac1{\sqrt5}$,\; $\cg{1}{0}{3}{0}{2}{0}=-\sqrt{\tfrac37}$,\; $\cg{1}{\pm1}{3}{0}{2}{\pm1}=\tfrac1{\sqrt7}$.
+
+\begin{truco}[Medir $J^2$, $J_z$ en $\ket{l,m_l}\ket{s,m_s}$ (Prueba 3)]
+Invertir CG $\Rightarrow$ $P(j)=|\text{CG}|^2$, $J_z=\hb(m_l+m_s)$ seguro.\\
+Atajo: $\langle J^2\rangle=\hb^2[l(l{+}1)+s(s{+}1)+2m_lm_s]$, \; $\langle\vL\!\cdot\!\vS\rangle=\hb^2m_lm_s$ en estados producto (los términos escalera no contribuyen).
+\end{truco}
+
+%=====================================================================
+\section{5. Operadores tensoriales y Wigner--Eckart}
+Tensor irreducible de rango $k$, componentes $q=-k..k$:
+\[
+[J_z,\T kq]=\hb q\,\T kq,\qquad [J_\pm,\T kq]=\hb\sqrt{k(k+1)-q(q\pm1)}\,\T k{q\pm1}
+\]
+Equivale a $\hat R^\dagger\T kq\hat R=\sum_{q'}D^{k*}_{qq'}\T k{q'}$. \; Escalar: $k=0$. Vector: $k=1$,\\
+$V_{\pm1}=\mp\tfrac1{\sqrt2}(V_x\pm iV_y)$, $V_0=V_z$; \; $\vec A\cdot\vec B=\sum_q(-1)^qA_qB_{-q}$.\\
+Ejemplos: $Y_k^q(\hat r)$, $r_q=r\sqrt{\tfrac{4\pi}3}Y_1^q$, $J_q$. \;
+Hermiticidad usual: $(\T kq)^\dagger=(-1)^q\T k{-q}$.\\
+Producto: $\T kq=\sum_{q_1q_2}\cg{k_1}{q_1}{k_2}{q_2}{k}{q}X^{(k_1)}_{q_1}Z^{(k_2)}_{q_2}$.\\
+Cartesiano rango 2: $T_{ij}=\underbrace{\tfrac13\delta_{ij}\mathrm{Tr}T}_{k=0}+\underbrace{\tfrac12(T_{ij}-T_{ji})}_{k=1}+\underbrace{\tfrac12(T_{ij}+T_{ji})-\tfrac13\delta_{ij}\mathrm{Tr}T}_{k=2}$ ($1+3+5$).
+
+\begin{caja}[Teorema de Wigner--Eckart (Zettili)]
+\[
+\mel{\alpha'j'm'}{\T kq}{\alpha jm}=\cg{j}{m}{k}{q}{j'}{m'}\,\rme{\alpha'j'}{T^{(k)}}{\alpha j}
+\]
+Sakurai: $\rme{}{}{}_{\rm S}=\sqrt{2j+1}\,\rme{}{}{}_{\rm Z}$. Toda la dependencia en $m,m',q$ está en el CG; el reducido contiene la física (radial).
+\end{caja}
+\textbf{Reglas de selección:} $m'=m+q$; \; $|j-k|\le j'\le j+k$; \; paridad: $\pi_{l'}\pi_T\pi_l=+1$ (para $Y_k$: $l+k+l'$ par).\\
+Reducidos: $\rme{j}{J}{j}=\hb\sqrt{j(j+1)}$;\\
+$\rme{l'}{Y_k}{l}=\sqrt{\tfrac{(2l+1)(2k+1)}{4\pi(2l'+1)}}\cg{l}{0}{k}{0}{l'}{0}$.\\
+Gaunt: \(\int Y_{l'}^{m'*}Y_k^qY_l^m\dd\Omega=\rme{l'}{Y_k}{l}\,\cg{l}{m}{k}{q}{l'}{m'}\).\\
+Proyección ($k=1$, mismo $j$): $\mel{jm'}{V_q}{jm}=\dfrac{\mel{jm}{\vJ\!\cdot\!\vec V}{jm}}{\hb^2j(j+1)}\mel{jm'}{J_q}{jm}$.\\
+Dipolo eléctrico ($\vec r$): $\Delta l=\pm1$, $\Delta m=0,\pm1$. Cuadrupolo ($Y_2$): $\Delta l=0,\pm2$, $l+l'\ge2$, $\Delta m\le2$.
+
+\begin{truco}[Receta W--E (Prueba 4)]
+1) Escribir el operador como $\sum c\,Y_k^q$ (ej.: $5\cos^3\theta-3\cos\theta=4\sqrt{\pi/7}\,Y_3^0$).\;
+2) Reglas: $\Delta m=q$, triángulo, paridad.\;
+3) Calcular \emph{un} elemento por integración ($m$ más simple); el resto: cociente de CG.\;
+4) Integral radial $\int R_{n'l'}R_{nl}\,r^{2+p}\dd r$ suele quedar indicada.
+\end{truco}
+
+%=====================================================================
+\section{6. Ecuación de Schrödinger 3D y potenciales centrales}
+$\psi=R_{nl}(r)Y_l^m$, $u=rR$:\;
+$-\tfrac{\hb^2}{2\mu}u''+\big[V+\tfrac{\hb^2l(l+1)}{2\mu r^2}\big]u=Eu$, \; $u(0)=0$.\\
+$p^2=-\hb^2\tfrac1{r^2}\partial_r(r^2\partial_r)+\tfrac{L^2}{r^2}$.\; $\int_0^\infty r^n\ee^{-br}\dd r=\tfrac{n!}{b^{n+1}}$.
+
+\subsection{Hidrógeno}
+$E_n=-\dfrac{\mu e^4}{2\hb^2(4\pi\epsilon_0)^2n^2}=-\dfrac{13.6\text{ eV}}{n^2}$, \; $a_0=\dfrac{4\pi\epsilon_0\hb^2}{\mu e^2}=0.529$\,Å.\\
+$l=0..n-1$; degeneración $n^2$ ($2n^2$ con espín). Paridad $(-1)^l$.\\
+\begin{tabular}{@{}l@{\;\;}l@{}}
+$R_{10}=2a^{-3/2}\ee^{-r/a}$ & $R_{20}=\tfrac{1}{\sqrt2}a^{-3/2}\big(1-\tfrac{r}{2a}\big)\ee^{-r/2a}$\\
+$R_{21}=\tfrac{1}{2\sqrt6}a^{-3/2}\tfrac ra\,\ee^{-r/2a}$ & $R_{30}=\tfrac{2}{3\sqrt3}a^{-3/2}\big(1-\tfrac{2r}{3a}+\tfrac{2r^2}{27a^2}\big)\ee^{-r/3a}$\\
+$R_{31}=\tfrac{8}{27\sqrt6}a^{-3/2}\tfrac ra\big(1-\tfrac r{6a}\big)\ee^{-r/3a}$ & $R_{32}=\tfrac{4}{81\sqrt{30}}a^{-3/2}\tfrac{r^2}{a^2}\ee^{-r/3a}$
+\end{tabular}\\[1pt]
+$\langle r\rangle=\tfrac a2[3n^2-l(l+1)]$,\; $\langle r^2\rangle=\tfrac{a^2n^2}{2}[5n^2+1-3l(l+1)]$,\; $\langle \tfrac1r\rangle=\tfrac1{n^2a}$,\\
+$\langle \tfrac1{r^2}\rangle=\tfrac{1}{n^3a^2(l+\frac12)}$,\; $\langle\tfrac1{r^3}\rangle=\tfrac{1}{n^3a^3l(l+\frac12)(l+1)}$.\; Stark: $\mel{200}{z}{210}=-3a_0$.
+
+\subsection{Oscilador isótropo 3D}
+$E=\hb\omega(N+\tfrac32)$, $N=n_x+n_y+n_z=2n_r+l$; $l=N,N-2,\dots$; degeneración $\tfrac{(N+1)(N+2)}{2}$.
+
+%=====================================================================
+\section{7. Campos magnéticos: Zeeman y Landau}
+$H=\dfrac{(\vec p-q\vec A)^2}{2m}+q\varphi$, \; $\vec B=\nabla\times\vec A$; \; gauge simétrico $\vec A=\tfrac12\vec B\times\vec r$.\\
+Electrón ($q=-e$), $\vec B=B\hat z$:\;
+$H=\tfrac{p^2}{2m}+V+\tfrac{eB}{2m}L_z+\tfrac{e^2B^2}{8m}(x^2+y^2)$ (último: diamagnético).\\
+$\vec\mu_L=-\tfrac{e}{2m}\vL$, \; $\vec\mu_S=-g_s\tfrac{e}{2m}\vS$, $g_s\simeq2$; \; $\mu_B=\tfrac{e\hb}{2m}=5.79\times10^{-5}$ eV/T; \; $H_Z=-\vec\mu\cdot\vec B$.
+
+\subsection{Zeeman}
+Normal (sin espín): $\Delta E=\mu_BBm_l$ (3 líneas, $\Delta m=0,\pm1$).\\
+Débil (anómalo, $\vec B$ pequeño frente a espín-órbita): $\Delta E=g_J\mu_BBm_j$,
+\[
+g_J=1+\frac{j(j+1)+s(s+1)-l(l+1)}{2j(j+1)}
+\]
+Fuerte (Paschen--Back): $\Delta E=\mu_BB(m_l+2m_s)$.\\
+Espín-órbita: $H_{SO}=\tfrac{1}{2m^2c^2}\tfrac1r\tfrac{\dd V}{\dd r}\vL\!\cdot\!\vS$; estructura fina H: $E_{fs}=-\tfrac{E_n^2}{2mc^2}\big[\tfrac{4n}{j+1/2}-3\big]$.
+
+\subsection{Niveles de Landau}
+Gauge de Landau $\vec A=(0,Bx,0)$: $\psi=\ee^{i(k_yy+k_zz)}\phi(x)$, oscilador centrado en $x_0=-\tfrac{\hb k_y}{qB}$.
+\[
+E_{n,k_z}=\hb\omega_c\big(n+\tfrac12\big)+\frac{\hb^2k_z^2}{2m},\qquad \omega_c=\frac{|q|B}{m}
+\]
+Degeneración por unidad de área: $|q|B/h$ (por nivel). Con espín (electrón, $g=2$): $E=\hb\omega_c(n+\tfrac12\pm\tfrac12)+\dots$
+
+%=====================================================================
+\section{8. Partículas idénticas}
+$\hat P_{12}\psi(1,2)=\psi(2,1)$, autovalores $\pm1$; $[\hat P_{12},H]=0$.\\
+Bosones (espín entero): simétrica. Fermiones (semientero): antisimétrica.
+\[
+\psi_{S/A}=\tfrac{1}{\sqrt2}[\psi_a(1)\psi_b(2)\pm\psi_b(1)\psi_a(2)]\;(a\ne b),\qquad \psi_S=\psi_a(1)\psi_a(2)
+\]
+$N$ fermiones: determinante de Slater $\tfrac1{\sqrt{N!}}\det[\psi_{a_i}(j)]$ $\Rightarrow$ Pauli.\\
+Total = espacial $\times$ espín. Fermiones $\tfrac12$: (espacial S)$\times$singlete o (espacial A)$\times$triplete.\\
+Dos espines $s$: estado de espín total $S$ tiene simetría $(-1)^{2s-S}$.\\
+Dos electrones equivalentes $(nl)^2$: $L+S$ par. $(np)^2$: $^1S$, $^3P$, $^1D$.\\
+Conteo $N$ partículas en $g$ estados: bosones $\binom{N+g-1}{N}$, fermiones $\binom{g}{N}$, distinguibles $g^N$.
+
+\subsection{Intercambio}
+$\langle(x_1-x_2)^2\rangle_\pm=\langle x^2\rangle_a+\langle x^2\rangle_b-2\langle x\rangle_a\langle x\rangle_b\mp2|\langle x\rangle_{ab}|^2$\\
+(S: se acercan; A: se alejan). Interacción $V(1,2)$:
+$E_\pm=E_a+E_b+J\pm K$, \;$J=\iint|\psi_a(1)|^2|\psi_b(2)|^2V$, \;$K=\iint\psi_a^*(1)\psi_b^*(2)V\psi_b(1)\psi_a(2)$.\\
+Espín: singlete (esp.\ S) $E=E_0+J+K$; triplete (esp.\ A) $E=E_0+J-K$.\\
+Probabilidad en región $\mathcal R$: $P_\pm=a_{aa}a_{bb}\pm|a_{ab}|^2$, $a_{ij}=\int_{\mathcal R}\psi_i^*\psi_j$.
+
+\subsection{Pozo infinito $[0,L]$}
+$\phi_n=\sqrt{\tfrac2L}\sin\tfrac{n\pi x}L$, $E_n=\tfrac{n^2\pi^2\hb^2}{2mL^2}$.\;
+$\mel nxn=\tfrac L2$, \; $\mel n{x^2}n=L^2\big(\tfrac13-\tfrac1{2n^2\pi^2}\big)$,\\
+$\mel nxm=-\tfrac{8Lnm}{\pi^2(n^2-m^2)^2}$ ($n+m$ impar), $0$ ($n+m$ par, $n\ne m$). $\mel1x2=-\tfrac{16L}{9\pi^2}$.\\
+Mitad izquierda: $\int_0^{L/2}\phi_n^2=\tfrac12$, \; $\int_0^{L/2}\phi_1\phi_2=\tfrac{4}{3\pi}$.
+
+%=====================================================================
+\section{9. Perturbaciones independientes del tiempo}
+$H=H_0+H'$, \; $H_0\ket{n^{(0)}}=E_n^{(0)}\ket{n^{(0)}}$.
+\begin{caja}[No degenerado]
+\[
+E_n^{(1)}=\mel{n}{H'}{n},\qquad E_n^{(2)}=\sum_{m\ne n}\frac{|\mel{m}{H'}{n}|^2}{E_n^{(0)}-E_m^{(0)}}
+\]
+\[
+\ket{n^{(1)}}=\sum_{m\ne n}\frac{\mel{m}{H'}{n}}{E_n^{(0)}-E_m^{(0)}}\ket{m}
+\]
+\end{caja}
+$E^{(2)}_{\rm fund}\le0$ siempre. Validez: $|H'_{mn}|\ll|E_n^{(0)}-E_m^{(0)}|$.\\
+Hellmann--Feynman: $\partial E_n/\partial\lambda=\mel{n}{\partial H/\partial\lambda}{n}$.
+\begin{caja}[Degenerado ($g$ estados con $E^{(0)}$)]
+Diagonalizar $W_{ij}=\mel{i}{H'}{j}$ en el subespacio: $\det(W-E^{(1)}\mathbb 1)=0$. Autovectores = ``estados buenos'' (orden cero).\\
+$2\times2$: $E^{(1)}_\pm=\tfrac{W_{aa}+W_{bb}}2\pm\sqrt{\big(\tfrac{W_{aa}-W_{bb}}2\big)^2+|W_{ab}|^2}$,\\
+$\ket{\pm}=\dfrac{W_{ab}\ket a+(E^{(1)}_\pm-W_{aa})\ket b}{\sqrt{|W_{ab}|^2+(E^{(1)}_\pm-W_{aa})^2}}$.\\
+Si $W_{aa}=W_{bb}$: $E^{(1)}=W_{aa}\pm|W_{ab}|$, $\ket\pm=\tfrac1{\sqrt2}(\ket a\pm\ee^{-i\delta}\ket b)$, $W_{ab}=|W_{ab}|\ee^{i\delta}$.
+\end{caja}
+\textbf{Atajo:} si $A$ hermítico conmuta con $H_0$ y $H'$, y distingue los estados degenerados, sus autoestados ya son los buenos. Usar simetrías (paridad, $L_z$, $J^2$, intercambio) y W--E para anular elementos.\\
+Stark ($n=2$, $H'=e\mathcal Ez$): mezcla $\ket{200},\ket{210}$: $E^{(1)}=\pm3ea_0\mathcal E$; $\ket{21\pm1}$ sin cambio.
+
+\subsection{Oscilador 1D}
+$x=\sqrt{\tfrac{\hb}{2m\omega}}(a+a^\dagger)$, \; $p=i\sqrt{\tfrac{m\omega\hb}{2}}(a^\dagger-a)$, \; $a\ket n=\sqrt n\ket{n-1}$, $a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$.\\
+$\mel{n{+}1}xn=\sqrt{\tfrac{\hb}{2m\omega}}\sqrt{n+1}$;\;
+$\mel n{x^2}n=\tfrac{\hb}{2m\omega}(2n+1)$,\; $\mel{n{+}2}{x^2}n=\tfrac{\hb}{2m\omega}\sqrt{(n+1)(n+2)}$;\\
+$\mel n{x^4}n=\big(\tfrac{\hb}{2m\omega}\big)^2(6n^2+6n+3)$;\; $\mel{n{+}1}{x^3}n=3\big(\tfrac{\hb}{2m\omega}\big)^{3/2}(n+1)^{3/2}$.\\
+$\psi_0=\big(\tfrac{m\omega}{\pi\hb}\big)^{1/4}\ee^{-m\omega x^2/2\hb}$. \; $H'=\lambda x$: $E_n^{(2)}=-\tfrac{\lambda^2}{2m\omega^2}$ (exacto).
+
+\begin{truco}[Caja cúbica (Prueba 6)]
+$E=\varepsilon(n_x^2+n_y^2+n_z^2)$, $\varepsilon=\tfrac{\pi^2\hb^2}{2mL^2}$; 1.$^{\rm er}$ excitado $6\varepsilon$, deg.\ 3. Operadores separables: factorizar $\mel{}{xy}{}=\mel{}{x}{}\mel{}{y}{}\braket{n_z}{n_z'}$.
+$H'=\lambda xy/L^2$: $E=6\varepsilon+\tfrac\lambda4\pm\tfrac{256\lambda}{81\pi^4}$, $6\varepsilon+\tfrac\lambda4$.
+\end{truco}
+
+%=====================================================================
+\section{10. Esquemas de la mecánica cuántica}
+$U(t)=\ee^{-iHt/\hb}$ ($H$ indep.\ de $t$).\\
+Schrödinger: estados evolucionan, operadores fijos.\\
+Heisenberg: $A_H=U^\dagger AU$, \; $\dfrac{\dd A_H}{\dd t}=\dfrac1{i\hb}[A_H,H]+\Big(\dfrac{\partial A}{\partial t}\Big)_H$.\\
+Interacción ($H=H_0+V$): $\ket{\psi_I}=\ee^{iH_0t/\hb}\ket{\psi_S}$, $V_I=\ee^{iH_0t/\hb}V\ee^{-iH_0t/\hb}$,
+\[
+i\hb\frac{\dd}{\dd t}\ket{\psi_I}=V_I\ket{\psi_I},\qquad i\hb\frac{\dd A_I}{\dd t}=[A_I,H_0]
+\]
+Dyson: $U_I=1+\tfrac1{i\hb}\int_{t_0}^t V_I(t_1)\dd t_1+\tfrac{1}{(i\hb)^2}\int^t\!\dd t_1\!\int^{t_1}\!\dd t_2V_I(t_1)V_I(t_2)+\dots$\\
+Oscilador (Heisenberg): $x_H=x\cos\omega t+\tfrac{p}{m\omega}\sin\omega t$.
+
+%=====================================================================
+\section{11. Perturbaciones dependientes del tiempo}
+$\ket{\psi(t)}=\sum_nc_n(t)\ee^{-iE_nt/\hb}\ket n$, \; $i\hb\dot c_n=\sum_kV_{nk}(t)\ee^{i\omega_{nk}t}c_k$, \; $\omega_{nk}=\tfrac{E_n-E_k}{\hb}$.
+\begin{caja}[Primer y segundo orden ($c_i(0)=1$)]
+\[
+c_f^{(1)}(t)=\frac1{i\hb}\int_0^t V_{fi}(t')\,\ee^{i\omega_{fi}t'}\dd t',\qquad P_{i\to f}=|c_f^{(1)}|^2
+\]
+\[
+c_f^{(2)}=\Big(\frac1{i\hb}\Big)^2\sum_k\int_0^t\!\dd t'\!\int_0^{t'}\!\dd t''\,V_{fk}(t')\ee^{i\omega_{fk}t'}V_{ki}(t'')\ee^{i\omega_{ki}t''}
+\]
+\end{caja}
+Si $V_{fi}=0$, la transición está prohibida a 1.$^{\rm er}$ orden, pero puede aparecer a 2.$^\circ$ vía $i\to k\to f$. Si la prohibición es por \emph{simetría} de $V$ (paridad, $\Delta m$), lo es a todo orden.
+
+\subsection{Pulsos típicos (integrales)}
+$\int_0^\infty\ee^{-t/\tau}\ee^{i\omega t}\dd t=\dfrac{\tau}{1-i\omega\tau}$ $\Rightarrow$ $|\cdot|^2=\dfrac{\tau^2}{1+\omega^2\tau^2}$.\\
+$\int_{-\infty}^\infty\ee^{-t^2/\tau^2}\ee^{i\omega t}\dd t=\sqrt\pi\,\tau\,\ee^{-\omega^2\tau^2/4}$.\;
+$\int_{-\infty}^\infty\tfrac{\ee^{i\omega t}}{t^2+\tau^2}\dd t=\tfrac\pi\tau\ee^{-|\omega|\tau}$.\\
+Ej.\ (Prueba 9) $Ax^2\ee^{-t/\tau}$ en oscilador: solo $0\to2$, $P=\tfrac{A^2}{2m^2\omega^2}\tfrac{\tau^2}{1+4\omega^2\tau^2}$.
+
+\subsection{Perturbación constante ($V$ encendida en $t=0$)}
+\[
+P_{i\to f}(t)=\frac{4|V_{fi}|^2}{\hb^2}\,\frac{\sin^2(\omega_{fi}t/2)}{\omega_{fi}^2}
+\]
+$\tfrac{\sin^2(xt/2)}{x^2}\xrightarrow{t\to\infty}\tfrac{\pi t}{2}\delta(x)$; \; ancho $\Delta\omega\sim2\pi/t$ ($\Delta E\,\Delta t\sim h$).
+
+\subsection{Perturbación armónica $V=F\ee^{-i\omega t}+F^\dagger\ee^{i\omega t}$}
+\[
+P_{i\to f}\simeq\frac{4|F_{fi}|^2}{\hb^2}\frac{\sin^2[(\omega_{fi}\mp\omega)t/2]}{(\omega_{fi}\mp\omega)^2}
+\]
+($-$: absorción $E_f=E_i+\hb\omega$; $+$: emisión estimulada, con $F^\dagger_{fi}$).
+\begin{caja}[Regla de oro de Fermi]
+\[
+\Gamma_{i\to f}=\frac{2\pi}{\hb}|V_{fi}|^2\rho(E_f)\qquad\Big(\text{armónica: }\tfrac{2\pi}{\hb}|F_{fi}|^2\delta(E_f-E_i\mp\hb\omega)\Big)
+\]
+\end{caja}
+
+\subsection{Sistema de dos niveles (exacto, Rabi)}
+$V_{12}=\gamma\ee^{i\omega t}$: $P_{1\to2}=\dfrac{|\gamma|^2/\hb^2}{\Omega^2}\sin^2\Omega t$, \; $\Omega=\sqrt{\tfrac{|\gamma|^2}{\hb^2}+\tfrac{(\omega-\omega_{21})^2}{4}}$.
+
+\subsection{Súbita y adiabática}
+\textbf{Súbita} ($T\ll\hb/\Delta E$): el estado no alcanza a cambiar; $P_{i\to f'}=|\braket{f'}{i}|^2$ con $\ket{f'}$ autoestados del $H$ \emph{nuevo}.\\
+Ej.: pozo $L\to2L$; tritio$\to$He$^+$ ($Z=1\to2$): $|\braket{1s,Z{=}2}{1s,Z{=}1}|^2=\big(\tfrac{2\sqrt{Z Z'}}{Z+Z'}\big)^6=\tfrac{512}{729}$.\\
+\textbf{Adiabática} ($\hb|\mel m{\dot H}n|\ll(E_n-E_m)^2$): permanece en el autoestado instantáneo $\ket{n(t)}$,
+$\ket{\psi}=\ee^{i\theta_n}\ee^{i\gamma_n}\ket{n(t)}$, $\theta_n=-\tfrac1\hb\int_0^tE_n\dd t'$, $\gamma_n=i\oint\braket{n}{\nabla_Rn}\cdot\dd\vec R$ (Berry).
+
+%=====================================================================
+\section{12. Interacción átomo--radiación}
+$H'=\tfrac{e}{m}\vec A\cdot\vec p$ (electrón, Coulomb gauge); aproximación dipolar ($\ee^{i\vec k\cdot\vec r}\approx1$, $ka_0\ll1$): $H'\to e\vec{\mathcal E}\cdot\vec r$, \; $\mel f{\vec p}i=im\omega_{fi}\mel f{\vec r}i$.\\
+Reglas E1: $\Delta l=\pm1$, $\Delta m=0,\pm1$, $\Delta s=0$, paridad cambia; ($\Delta m=0$: luz $\parallel z$; $\pm1$: circular).\\
+$\vec d=-e\mel f{\vec r}i$.\; Einstein: $A=\dfrac{\omega^3|\vec d|^2}{3\pi\epsilon_0\hb c^3}$, $B=\dfrac{\pi|\vec d|^2}{3\epsilon_0\hb^2}$, $\dfrac AB=\dfrac{\hb\omega^3}{\pi^2c^3}$.\\
+Vida media $\tau=1/\sum A$; H $2p\to1s$: $A\simeq6.3\times10^8$ s$^{-1}$, $\tau\simeq1.6$ ns. \; $2s\to1s$ prohibida E1 (metaestable).
+
+%=====================================================================
+\section{13. Oscilaciones de neutrinos}
+$\begin{pmatrix}\nu_e\\\nu_\mu\end{pmatrix}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}\begin{pmatrix}\nu_1\\\nu_2\end{pmatrix}$; \; $E_i\simeq pc+\tfrac{m_i^2c^4}{2pc}$.
+\[
+\begin{aligned}P(\nu_e\to\nu_\mu)&=\sin^22\theta\,\sin^2\!\Big(\frac{\Delta m^2c^4L}{4\hb cE}\Big)\\&=\sin^22\theta\,\sin^2\!\Big(1.27\,\frac{\Delta m^2[\mathrm{eV}^2]\,L[\mathrm{km}]}{E[\mathrm{GeV}]}\Big)\end{aligned}
+\]
+$P(\nu_e\to\nu_e)=1-P(\nu_e\to\nu_\mu)$; longitud de oscilación $L_{\rm osc}=\tfrac{4\pi\hb cE}{\Delta m^2c^4}$. Requiere $\Delta m^2\ne0$ y $\theta\ne0$. Es un sistema de dos niveles.
+
+%=====================================================================
+\section{14. Espectroscopía hadrónica (modelo de quarks)}
+Mesones $q\bar q$: $\tfrac12\otimes\tfrac12=0\oplus1$; $L=0$: pseudoescalares ($\pi,K,\eta$; $J^P=0^-$) y vectoriales ($\rho,\omega,K^*$; $1^-$). $P=(-1)^{L+1}$, $C=(-1)^{L+S}$.\\
+Bariones $qqq$: $\tfrac12\otimes\tfrac12\otimes\tfrac12=\tfrac32\oplus\tfrac12\oplus\tfrac12$. Función total = espacio$\times$espín$\times$sabor$\times$color, antisimétrica; color siempre antisimétrico $\Rightarrow$ espacio$\times$espín$\times$sabor simétrica ($\Delta^{++}=uuu$, $J=\tfrac32$).\\
+Isospín: $u,d$ doblete ($I=\tfrac12$); $\pi$ triplete, $N$ doblete, $\Delta$ cuadruplete (mismas reglas que espín).\\
+Hiperfino: $M=\sum m_i+A\sum_{i<j}\tfrac{\vS_i\cdot\vS_j}{m_im_j\hb^2}$; mesón: $\vS_1\!\cdot\!\vS_2=\tfrac14\hb^2$ ($S=1$), $-\tfrac34\hb^2$ ($S=0$).\\
+Barión ($m_i$ iguales): $\sum_{i<j}\vS_i\!\cdot\!\vS_j=\tfrac{\hb^2}{2}[S(S+1)-\tfrac94]$: $\tfrac34\hb^2$ ($S=\tfrac32$), $-\tfrac34\hb^2$ ($S=\tfrac12$).\; $\mu_p/\mu_n=-\tfrac32$.
+
+%=====================================================================
+\section{15. Mecánica cuántica supersimétrica}
+Superpotencial $W(x)$; $A=\tfrac{\hb}{\sqrt{2m}}\tfrac{\dd}{\dd x}+W$, \; $A^\dagger=-\tfrac{\hb}{\sqrt{2m}}\tfrac{\dd}{\dd x}+W$.
+\[
+H_{1,2}=-\frac{\hb^2}{2m}\frac{\dd^2}{\dd x^2}+V_{1,2},\qquad V_{1,2}=W^2\mp\frac{\hb}{\sqrt{2m}}W'
+\]
+$H_1=A^\dagger A$, $H_2=AA^\dagger$; \; $H_1$ con $E_0^{(1)}=0$ (desplazar $H$ por $-E_0$):\\
+$W=-\tfrac{\hb}{\sqrt{2m}}\tfrac{\psi_0'}{\psi_0}$, \; $\psi_0\propto\exp\big(-\tfrac{\sqrt{2m}}{\hb}\int^xW\dd x'\big)$.
+\begin{caja}[Espectros compañeros]
+$E_n^{(2)}=E_{n+1}^{(1)}$, \; $\psi_n^{(2)}=\dfrac{A\psi^{(1)}_{n+1}}{\sqrt{E^{(1)}_{n+1}}}$, \; $\psi^{(1)}_{n+1}=\dfrac{A^\dagger\psi^{(2)}_n}{\sqrt{E^{(2)}_n}}$. $H_2$ no tiene el estado fundamental de $H_1$.
+\end{caja}
+Oscilador: $W=\sqrt{\tfrac m2}\,\omega x$, $V_{1,2}=\tfrac12m\omega^2x^2\mp\tfrac12\hb\omega$.\\
+Pozo $[0,L]$: $W=-\tfrac{\hb\pi}{\sqrt{2m}L}\cot\tfrac{\pi x}L$, $V_2=\tfrac{\hb^2\pi^2}{2mL^2}\big(\tfrac{2}{\sin^2(\pi x/L)}-1\big)$.
+
+%=====================================================================
+\section{16. Constantes y chequeos}
+$\hb c=197.3$ MeV\,fm $=1973$ eV\,Å; $\alpha=\tfrac{e^2}{4\pi\epsilon_0\hb c}\simeq\tfrac1{137}$; $m_ec^2=0.511$ MeV; $E_1=-\tfrac12\alpha^2m_ec^2$.
+\textbf{Checklist:} normalizar ($\sum P=1$); paridad y $\Delta m$ antes de integrar; degeneración $\Rightarrow$ diagonalizar; fermiones: espacial$\times$espín antisimétrica; reducidos desconocidos como parámetros; revisar límites.
+
+\end{multicols*}
+\end{document}
